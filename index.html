@@ -2395,6 +2395,16 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
         { title: "PDF 1 — संविधान व राजव्यवस्था नोट्स", sub: "अनुच्छेद, मौलिक अधिकार व संसद", file: "pdf/books/polity/pdf1.pdf" },
         { title: "PDF 2 — राज्यपाल, मुख्यमंत्री, पंचायती राज व आयोग", sub: "राजस्थान पॉलिटी विशेष", file: "pdf/books/polity/pdf2.pdf" }
       ]
+    },
+    {
+      id: "teaching_aptitude",
+      name: "शिक्षण अभिरुचि",
+      icon: "🧠",
+      color: "#0f766e",
+      desc: "शिक्षण अभिवृत्ति व अभिरुचि नोट्स",
+      files: [
+        { title: "PDF 1 — शिक्षण अभिरुचि नोट्स", sub: "लेज़र क्लासेज़ झालावाड़ · BSTC व REET विशेष", file: "pdf/books/teaching-aptitude/pdf1.pdf" }
+      ]
     }
   ];
 
@@ -2438,6 +2448,8 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
       "#pdfv .pv-bar{display:flex;align-items:center;gap:.5rem;padding:.6rem .75rem;background:#0a1450;color:#fff}" +
       "#pdfv .pv-x{flex:none;width:2.4rem;height:2.4rem;border:0;border-radius:50%;background:#fff;color:#0a1450;font-size:1.1rem;cursor:pointer}" +
       "#pdfv .pv-t{flex:1;min-width:0;font:600 .9rem/1.3 system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+      "#pdfv .pv-dl{flex:none;display:inline-flex;align-items:center;gap:.3rem;padding:.55rem .9rem;border-radius:999px;background:#ffc83d;color:#0a1450;font:800 .9rem system-ui,sans-serif;text-decoration:none}" +
+      "#pdfv .pv-dl[hidden]{display:none}" +
       "#pdfv .pv-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:.5rem}" +
       "#pdfv canvas{display:block;width:100%;height:auto;margin:0 auto .5rem;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}" +
       "#pdfv .pv-msg{color:#fff;text-align:center;padding:2rem 1rem;font:600 1rem/1.6 system-ui,sans-serif}";
@@ -2446,19 +2458,29 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     var bar = el("div", "pv-bar");
     var x = el("button", "pv-x", "✕"); x.type = "button"; x.setAttribute("aria-label", "बंद करें");
     var t = el("div", "pv-t");
+    var dl = el("a", "pv-dl", "⬇ Download");
     var body = el("div", "pv-body");
-    bar.appendChild(x); bar.appendChild(t);
+    bar.appendChild(x); bar.appendChild(t); bar.appendChild(dl);
     v.appendChild(bar); v.appendChild(body);
     document.body.appendChild(v);
     x.addEventListener("click", closePdf);
-    pv = { root: v, title: t, body: body, token: 0 };
+    pv = { root: v, title: t, dl: dl, body: body, token: 0 };
   }
   function closePdf() { if (!pv) return; pv.token++; pv.root.hidden = true; pv.body.innerHTML = ""; document.documentElement.style.overflow = ""; }
-  function openPdf(href, title) {
+  function openPdf(href, title, allowDownload) {
     if (!pv) buildViewer();
     var tok = ++pv.token;
     var file = href.split("/").pop();
     pv.title.textContent = title || file;
+    if (allowDownload === false) {
+      pv.dl.hidden = true;
+      pv.dl.removeAttribute("href");
+      pv.dl.removeAttribute("download");
+    } else {
+      pv.dl.hidden = false;
+      pv.dl.href = href;
+      pv.dl.setAttribute("download", file);
+    }
     pv.body.innerHTML = ""; pv.body.scrollTop = 0;
     pv.body.appendChild(el("div", "pv-msg", "⏳ PDF खुल रही है..."));
     pv.root.hidden = false;
@@ -2530,7 +2552,7 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
       a.style.setProperty("--i", k);
       a.addEventListener("click", function (e) {
         e.preventDefault();
-        openPdf(item.file, item.title);
+        openPdf(item.file, item.title, false);
       });
       a.appendChild(el("span", "np-pdf", "PDF " + (k + 1)));
       var wrap = el("span", "t");
