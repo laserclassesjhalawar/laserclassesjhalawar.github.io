@@ -363,8 +363,8 @@ img { display: block; max-width: 100%; height: auto; background: var(--rule); ob
 /* Admin ka review reply button + reply box */
 .rc-replybtn { display: inline-block; margin-top: .4rem; padding: .2rem .55rem; border: 1px dashed var(--rule); border-radius: 999px; background: transparent; color: var(--soft); font: 600 .68rem var(--body); cursor: pointer; }
 .rc-replybtn:hover { background: #fff3cd; border-color: #ffe08a; color: #7a4b00; }
-.rc-reply { margin-top: .4rem; padding: .4rem .55rem; border-radius: 10px; background: #eef1ff; border-left: 3px solid var(--ink); font-size: .72rem; line-height: 1.5; color: var(--ink); }
-.rc-reply strong { display: inline; font-size: .72rem; }
+.rc-reply { margin-top: .5rem; padding: .5rem .6rem; border-radius: 10px; background: #eef1ff; border-left: 3px solid var(--ink); font-size: .78rem; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
+.rc-reply strong { display: inline; font-size: .78rem; }
 
 .review-card .rc-text { margin-bottom: .2rem; font-style: italic; font-size: .76rem; line-height: 1.42; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
 .review-card .rc-text.expanded { -webkit-line-clamp: unset; line-clamp: unset; display: block; overflow: visible; }
@@ -2840,6 +2840,18 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     who.appendChild(av); who.appendChild(info);
     c.appendChild(who);
     c.appendChild(el("p", "rc-text", "“" + d.text + "”"));
+
+    // Owner's reply is stored as a `reply` string field on this same review document.
+    // Firestore public-read rules for approved reviews allow visitors to receive it.
+    var replyText = typeof d.reply === "string" ? d.reply.trim() : "";
+    if (replyText) {
+      var replyBox = el("div", "rc-reply");
+      var replyLabel = el("strong", "", "Laser Classes का जवाब: ");
+      replyBox.appendChild(replyLabel);
+      replyBox.appendChild(document.createTextNode(replyText));
+      c.appendChild(replyBox);
+    }
+
     var more = el("button", "rc-more", "पूरा पढ़ें ⌄"); more.type = "button"; more.hidden = true;
     c.appendChild(more);
     return c;
@@ -3009,16 +3021,13 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
   if (rg) {
     Array.prototype.forEach.call(rg.querySelectorAll(".review-card"), enhanceCard);
     new MutationObserver(function (ms) {
-      var added = false;
       ms.forEach(function (m) {
         Array.prototype.forEach.call(m.addedNodes, function (n) {
           if (n.nodeType === 1 && n.classList && n.classList.contains("review-card")) {
             enhanceCard(n);
-            added = true;
           }
         });
       });
-      if (added) applyRepliesToAllCards();
     }).observe(rg, { childList: true });
   }
 })();
