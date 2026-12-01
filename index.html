@@ -6,7 +6,7 @@
 <!-- Google Search Console Verification Code -->
 <meta name="google-site-verification" content="nF_-Q7GA-H8xggOuZWw_pdYYdxaed26bpoUiKyUfBJI" />
 
-<title>Laser Classes Jhalawar | REET, BSTC, CET Coaching in Jhalawar</title>
+<title>Laser Classes Jhalawar | REET, BSTC, CET Coaching</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="favicon.png">
@@ -35,7 +35,13 @@
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "Laser Classes Jhalawar",
-  "alternateName": ["Laser Classes", "Laser Coaching Jhalawar", "Laser Classes झालावाड़"],
+  "alternateName": [
+    "LaserClasses",
+    "Laser Classes",
+    "Laser Coaching Jhalawar",
+    "Laser Classes झालावाड़",
+    "laserclassesjhalawar.github.io"
+  ],
   "url": "https://laserclassesjhalawar.github.io/"
 }
 </script>
@@ -686,9 +692,84 @@ details p { padding-top: .5rem; color: var(--soft); }
 @media (min-width: 48rem) { .contact .buttons { display: flex; flex-wrap: wrap; gap: .75rem; } .contact .buttons .btn { padding: .7rem 1.35rem; font-size: 1rem; } }
 .map { display: block; width: 100%; height: 18rem; border: 1px solid var(--rule); margin-top: 1.25rem; border-radius: 6px; }
 
-/* ===== Footer & floating WhatsApp ===== */
-footer { padding: 2.5rem 0 2rem; color: var(--soft); font-size: .95rem; }
-footer .about { font-size: .85rem; line-height: 1.6; margin-bottom: .75rem; }
+/* ===== Footer: Institution details, contact and About Us ===== */
+footer {
+  background: #060d36;
+  color: #b9c3e8;
+  border-radius: 24px 24px 0 0;
+  padding: 2rem 1.5rem 1.6rem;
+  margin-top: 2.5rem;
+  font-size: .95rem;
+}
+.footer-inner { max-width: 1180px; margin: 0 auto; }
+.footer-section { margin-bottom: 1.35rem; }
+.footer-heading {
+  color: #ffd45e;
+  font: 800 clamp(1.2rem, 2.4vw, 1.55rem)/1.3 var(--head);
+  margin: 0 0 .65rem;
+}
+.footer-line { margin: .45rem 0; line-height: 1.75; overflow-wrap: anywhere; }
+.footer-line strong { color: #dce4ff; }
+.footer-line a { color: #ffd45e; text-decoration: none; }
+.footer-line a:hover { text-decoration: underline; }
+
+.footer-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: .9rem;
+}
+.footer-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 42px;
+  padding: .58rem .9rem;
+  border: 1px solid rgba(185,195,232,.28);
+  border-radius: 999px;
+  color: #f4f6ff;
+  background: rgba(255,255,255,.07);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .9rem;
+  transition: transform .2s ease, background .2s ease, border-color .2s ease;
+}
+.footer-social-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,.14);
+  border-color: rgba(255,212,94,.65);
+}
+.footer-social-btn .ic { width: 18px; height: 18px; }
+.footer-wa { border-color: rgba(37,211,102,.55); }
+.footer-yt { border-color: rgba(255,70,70,.5); }
+.footer-ig { border-color: rgba(220,90,160,.5); }
+.footer-map { border-color: rgba(100,160,255,.5); }
+@media (max-width: 600px) {
+  .footer-social-links { gap: .5rem; }
+  .footer-social-btn { min-height: 40px; padding: .52rem .75rem; font-size: .84rem; }
+}
+
+.footer-about {
+  margin: 0;
+  color: #b9c3e8;
+  font-size: .96rem;
+  line-height: 1.9;
+  text-wrap: pretty;
+}
+.footer-divider { border: 0; border-top: 1px solid rgba(185,195,232,.2); margin: 1.4rem 0 1rem; }
+.footer-admin { text-align: center; margin: 0 0 .65rem; line-height: 1.8; overflow-wrap: anywhere; }
+.footer-admin strong { color: #ffd45e; }
+.footer-admin a { color: #ffd45e; text-decoration: underline; text-underline-offset: 3px; }
+.footer-copy { text-align: center; margin: 0; color: #aab4d8; line-height: 1.7; }
+@media (max-width: 47.99rem) {
+  footer { padding: 1.5rem 1rem 1.25rem; border-radius: 18px 18px 0 0; }
+  .footer-section { margin-bottom: 1.15rem; }
+  .footer-line { font-size: .9rem; line-height: 1.7; }
+  .footer-about { font-size: .9rem; line-height: 1.8; }
+  .footer-admin { font-size: .78rem; }
+  .footer-copy { font-size: .82rem; }
+}
 .wa { position: fixed; right: 1rem; bottom: 1rem; z-index: 10; display: inline-flex; align-items: center; gap: .4rem; background: rgba(255,255,255,.6); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--ink); border: 1px solid rgba(37,211,102,.6); font-weight: 600; text-decoration: none; padding: .7rem 1.15rem; border-radius: 999px; box-shadow: 0 1px 1px rgba(255,255,255,.6) inset, 0 6px 16px rgba(0,0,0,.2); }
 .wa:hover { background: #e9fff1; }
 
@@ -822,7 +903,7 @@ details[open] { background: #fff; box-shadow: var(--sh); }
 #contact p a { color: #ffd45e; }
 #contact .btn { color: var(--ink); }
 .map { border-radius: 16px; border: 0; }
-footer { background: #060d36; color: #aab4e3; border-radius: 24px 24px 0 0; padding: 1.6rem 1.2rem 2rem; margin-top: 2.5rem; font-size: .9rem; }
+/* Footer appearance is defined in the dedicated footer styles above. */
 
 /* WhatsApp popup (naam + exam) */
 #waModal:not([hidden]) { animation: fadeBg .3s ease both; }
@@ -2008,31 +2089,54 @@ ul.why { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
       <details><summary>फीस और किस्तों (Installment) की क्या सुविधा है?</summary><p>कोर्स के अनुसार उचित फीस रखी गई है। विस्तृत जानकारी के लिए आप हमें WhatsApp या कॉल कर सकते हैं।</p></details>
     </section>
 
-    <!-- CONTACT -->
-    <section id="contact" class="contact">
-      <h2>संपर्क करें</h2>
-      <p><strong>पता:</strong> यूनियन बैंक के सामने तांगा अड्डा मंगलपुरा, झालावाड़, राजस्थान</p>
-      <p><strong>फ़ोन:</strong> <a href="tel:+918875472511">88754 72511</a> · <a href="tel:+919252120834">92521 20834</a></p>
-      <p><strong>ऑफ़िस समय:</strong> सुबह 7 से शाम 7 बजे (रविवार: केवल टेस्ट एवं डाउट सत्र)</p>
-      <div class="buttons">
-        <a class="btn openWaBtn" href="https://wa.me/918875472511?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%B8%E0%A4%B0%2C%20%E0%A4%AE%E0%A5%88%E0%A4%82%20Laser%20Classes%20%E0%A4%95%E0%A5%80%20%E0%A4%B5%E0%A5%87%E0%A4%AC%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%9F%20%E0%A4%B8%E0%A5%87%20%E0%A4%86%E0%A4%AF%E0%A4%BE%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%95%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%B8%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%94%E0%A4%B0%20%E0%A4%AB%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%A1%E0%A5%87%E0%A4%AE%E0%A5%8B%20%E0%A4%95%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%B8%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp करें</a>
-        <a class="btn alt" href="https://youtube.com/@laserclasses" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-yt"/></svg>YouTube देखें</a>
-        <a class="btn alt" href="https://maps.app.goo.gl/fHx7DEpm4M8mp63F8" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Maps पर देखें</a>
-        <a class="btn alt" href="https://www.instagram.com/laser_classes_jhalawar" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg>Instagram देखें</a>
-      </div>
-      <iframe class="map" title="Laser Classes Jhalawar - Best Coaching in Jhalawar Map" loading="lazy" src="https://www.google.com/maps?q=Laserclassesjhalawar,+Jhalawar&output=embed"></iframe>
-    </section>
+
   </main>
 
   <footer>
-    <p class="about">Laser Classes Jhalawar (Laser Coaching Jhalawar), झालावाड़ (राजस्थान) की बेस्ट कोचिंग में से एक है। यहाँ REET, BSTC, CET, पटवारी, VDO, राजस्थान पुलिस और RAS फाउंडेशन बैच की कोचिंग उपलब्ध है। मनीष सर और हरिओम सर जैसे अनुभवी शिक्षकों के साथ 3 दिन की फ्री डेमो क्लास और हर रविवार OMR टेस्ट। झालावाड़ में Best Coaching खोज रहे विद्यार्थियों के लिए Laser Classes सही विकल्प है।</p>
-    <p class="about" style="font-size: clamp(9.5px, 2.5vw, 13px); white-space: nowrap; overflow: hidden;">
-      Website, App &amp; Online Systems Administrator: Bhupendra Sir 
-      <a href="https://www.instagram.com/navvbhupendra" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.2rem;vertical-align:middle;">
-        <svg width="13" height="13" aria-hidden="true"><use href="#i-ig"/></svg>@navvbhupendra
-      </a>
-    </p>
-    <p>© 2026 Laser Classes, Jhalawar। सर्वाधिकार सुरक्षित।</p>
+    <div class="footer-inner">
+      <section class="footer-section" aria-labelledby="footer-contact-heading">
+        <h2 class="footer-heading" id="footer-contact-heading">पता एवं संपर्क</h2>
+        <p class="footer-line">यूनियन बैंक के सामने, तांगा अड्डा, मंगलपुरा, झालावाड़, राजस्थान</p>
+        <p class="footer-line"><strong>फ़ोन:</strong> <a href="tel:+918875472511">88754 72511</a> · <a href="tel:+919252120834">92521 20834</a></p>
+        <p class="footer-line"><strong>कार्यालय समय:</strong> सोमवार – शनिवार (सुबह 7:00 बजे – शाम 7:00 बजे) | रविवार: केवल टेस्ट एवं डाउट सत्र</p>
+        <div class="footer-social-links" aria-label="सोशल मीडिया और लोकेशन लिंक">
+          <a class="footer-social-btn footer-wa" href="https://wa.me/918875472511?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%B8%E0%A4%B0%2C%20%E0%A4%AE%E0%A5%88%E0%A4%82%20Laser%20Classes%20%E0%A4%95%E0%A5%80%20%E0%A4%B5%E0%A5%87%E0%A4%AC%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%9F%20%E0%A4%B8%E0%A5%87%20%E0%A4%86%E0%A4%AF%E0%A4%BE%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%95%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%B8%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%94%E0%A4%B0%20%E0%A4%AB%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%A1%E0%A5%87%E0%A4%AE%E0%A5%8B%20%E0%A4%95%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%B8%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener">
+            <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp
+          </a>
+          <a class="footer-social-btn footer-yt" href="https://youtube.com/@laserclasses" target="_blank" rel="noopener">
+            <svg class="ic" aria-hidden="true"><use href="#i-yt"/></svg> YouTube
+          </a>
+          <a class="footer-social-btn footer-ig" href="https://www.instagram.com/laser_classes_jhalawar" target="_blank" rel="noopener">
+            <svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg> Instagram
+          </a>
+          <a class="footer-social-btn footer-map" href="https://maps.app.goo.gl/fHx7DEpm4M8mp63F8" target="_blank" rel="noopener">
+            <svg class="ic" aria-hidden="true"><use href="#i-map"/></svg> Google Map
+          </a>
+        </div>
+      </section>
+
+      <section class="footer-section" aria-labelledby="footer-institution-heading">
+        <h2 class="footer-heading" id="footer-institution-heading">संस्थान विवरण</h2>
+        <p class="footer-line"><strong>संस्थान का नाम:</strong> लेज़र क्लासेज झालावाड़ (Laser Classes Jhalawar)</p>
+        <p class="footer-line"><strong>संचालक / संस्थापक:</strong> मनीष कुलारिया सर (Manish Sir)</p>
+        <p class="footer-line"><strong>मुख्य परीक्षाएँ:</strong> REET, BSTC, CET, पटवारी, VDO, राजस्थान पुलिस एवं RAS फाउंडेशन बैच</p>
+      </section>
+
+      <section class="footer-section" aria-labelledby="footer-about-heading">
+        <h2 class="footer-heading" id="footer-about-heading">हमारे बारे में (About Us)</h2>
+        <p class="footer-about">लेज़र क्लासेज झालावाड़, झालावाड़ (राजस्थान) में प्रतियोगी परीक्षाओं की तैयारी कराने वाला एक समर्पित शिक्षण संस्थान है। यहाँ विद्यार्थियों को अनुभवी विषय-विशेषज्ञों के मार्गदर्शन में REET, BSTC, CET एवं राजस्थान की अन्य प्रतियोगी परीक्षाओं की तैयारी कराई जाती है। संस्थान में 3 दिन की निःशुल्क डेमो क्लास, अपडेटेड प्रिंटेड नोट्स, नियमित OMR आधारित परीक्षा-स्तरीय टेस्ट तथा मोबाइल ऐप के माध्यम से ऑनलाइन टेस्ट सीरीज़ की सुविधा उपलब्ध है। हमारा उद्देश्य विद्यार्थियों को कक्षा शिक्षण, अभ्यास और नियमित मूल्यांकन के माध्यम से बेहतर तैयारी में सहयोग देना है।</p>
+      </section>
+
+      <hr class="footer-divider">
+      <p class="footer-admin">
+        Website, App &amp; Online Systems Administrator: <strong>Bhupendra Sir</strong>
+        <a href="https://www.instagram.com/navvbhupendra" target="_blank" rel="noopener">
+          <svg width="14" height="14" aria-hidden="true" style="vertical-align:-2px"><use href="#i-ig"/></svg>
+          @navvbhupendra
+        </a>
+      </p>
+      <p class="footer-copy">© 2026 लेज़र क्लासेज, झालावाड़। सर्वाधिकार सुरक्षित।</p>
+    </div>
   </footer>
 </div>
 
