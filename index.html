@@ -2252,21 +2252,22 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
   }, { passive: true });
 })();
 
-/* fab-notes: hero ke baad show ho, contact section tak fixed rahe, phir scroll hoke chala jaye */
+/* Floating Free Notes: hero ke baad show ho, footer ke contact section tak visible rahe */
 (function () {
   var fab = document.querySelector(".fab-notes");
   if (!fab) return;
   var hero = document.querySelector(".hero");
-  var contact = document.getElementById("contact");
+  // Purana #contact section footer me shift ho chuka hai.
+  var contact = document.getElementById("footer-contact-heading");
   if (!hero || !contact) return;
 
   function update() {
     var heroRect = hero.getBoundingClientRect();
     var contactRect = contact.getBoundingClientRect();
     var heroGone = heroRect.bottom <= 0;
-    var contactVisible = contactRect.top <= window.innerHeight;
+    var footerContactReached = contactRect.top <= window.innerHeight;
 
-    if (heroGone && !contactVisible) {
+    if (heroGone && !footerContactReached) {
       fab.classList.add("fab-visible");
     } else {
       fab.classList.remove("fab-visible");
@@ -2274,6 +2275,7 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
   }
 
   window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update, { passive: true });
   update();
 })();
 
@@ -3343,7 +3345,7 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
       id: "khana_paani_age",
       keys: ["khana", "खाना", "pani", "पानी", "chai", "चाय", "umra", "umar", "age", "kitne saal", "kaha rehte", "कहाँ रहते", "ghar", "घर"],
       ans: "☕ मैं तो बिजली और कोड से चलता हूँ, मुझे चाय-खाने की ज़रूरत नहीं पड़ती—हाँ, आपका चाय का कप ज़रूर तैयार रखिए ताकि पढ़ने में नींद न आए! 😄\nमैं Laser Classes Jhalawar की वेबसाइट पर रहता हूँ।",
-      acts: [{ label: "📍 कोचिंग का पता", href: "#contact" }]
+      acts: [{ label: "📍 कोचिंग का पता", href: "#footer-contact-heading" }]
     },
     {
       id: "exam_dar_syllabus_tension",
@@ -3542,7 +3544,7 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
       id: "address_time",
       keys: ["address", "पता", "location", "लोकेशन", "kahan", "कहाँ", "कहां", "timing", "समय", "कब", "phone", "number", "नंबर", "call", "कॉल", "office", "ऑफ़िस"],
       ans: "📍 संस्थान का पता और संपर्क जानकारी:\n• पता: यूनियन बैंक के सामने, तांगा अड्डा, मंगलपुरा, झालावाड़ (राजस्थान)\n• फ़ोन नंबर: 88754 72511, 92521 20834\n• ऑफ़िस समय: सुबह 7:00 बजे से शाम 7:00 बजे तक (रविवार: केवल टेस्ट एवं डाउट सत्र)",
-      acts: [{ label: "📞 अभी कॉल करें", href: "tel:+918875472511" }, { label: "📍 संपर्क व मैप देखें", href: "#contact" }]
+      acts: [{ label: "📞 अभी कॉल करें", href: "tel:+918875472511" }, { label: "📍 संपर्क व मैप देखें", href: "#footer-contact-heading" }]
     },
     {
       id: "fees",
