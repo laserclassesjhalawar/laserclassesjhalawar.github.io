@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>डिजिटल स्टडी लाइब्रेरी | Laser Classes Jhalawar</title>
+<meta name="description" content="REET, BSTC, CET, VDO, राजस्थान पुलिस, LDC, PTET, 4th Grade व पटवारी का सिलेबस, 15 मॉडल टेस्ट पेपर और फ्री बुक्स — बिल्कुल निःशुल्क।">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500;600;700&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f1e6;
+  --paper-deep:#efe4cd;
+  --ink:#241b16;
+  --soft:#6b5c4e;
+  --line:#ddcdac;
+  --maroon:#6d1e2f;
+  --maroon-dark:#4c131f;
+  --brass:#a97726;
+  --brass-light:#d9b26a;
+  --good:#2f6d4f;
+  --serif:"Noto Serif Devanagari", Georgia, serif;
+  --sans:"Hind", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(1100px 500px at 100% -10%, rgba(169,119,38,.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(109,30,47,.07), transparent 60%),
+    var(--paper);
+  color:var(--ink); font:400 1rem/1.65 var(--sans); min-width:0;
+}
+a{color:inherit}
+img{max-width:100%;display:block}
+::selection{background:var(--brass-light);color:var(--maroon-dark)}
+
+/* ---------- Utility bar ---------- */
+.utilbar{
+  display:flex; align-items:center; justify-content:space-between; gap:.75rem;
+  padding:.65rem 1.1rem; background:var(--maroon-dark); color:#f3e6cf;
+  font-size:.85rem; font-weight:600;
+}
+.utilbar a{text-decoration:none; display:inline-flex; align-items:center; gap:.35rem}
+.utilbar .back{color:#f3e6cf; opacity:.92}
+.utilbar .back:hover{opacity:1; text-decoration:underline}
+.utilbar .quick{display:flex; gap:.9rem}
+.utilbar .quick a{color:#f6d892}
+
+/* ---------- Header ---------- */
+header.lib-head{
+  padding:2.1rem 1.25rem 1.6rem; text-align:center; position:relative; overflow:hidden;
+  border-bottom:1px solid var(--line);
+}
+header.lib-head::before{
+  content:""; position:absolute; inset:0;
+  background:repeating-linear-gradient(90deg, transparent 0 38px, rgba(109,30,47,.05) 38px 39px);
+  pointer-events:none;
+}
+.lib-kicker{
+  display:inline-flex; align-items:center; gap:.5rem; font:700 .78rem/1 var(--sans);
+  color:var(--maroon); letter-spacing:.02em; padding:.3rem .9rem; border:1px solid var(--maroon);
+  border-radius:999px; margin-bottom:1rem; background:#fff8ea;
+}
+h1.lib-title{
+  font:600 clamp(1.7rem,5.2vw,2.6rem)/1.3 var(--serif); color:var(--maroon-dark);
+  max-width:22ch; margin:0 auto .55rem;
+}
+.lib-sub{color:var(--soft); max-width:40rem; margin:0 auto; font-size:1rem}
+.lib-stats{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:1.9rem; margin-top:1.5rem;
+  font-family:var(--serif);
+}
+.lib-stats div{display:flex; flex-direction:column; align-items:center}
+.lib-stats b{font-size:1.5rem; color:var(--maroon); line-height:1.2}
+.lib-stats span{font:500 .78rem var(--sans); color:var(--soft)}
+
+/* ---------- Mode tabs ---------- */
+.mode-wrap{display:flex; justify-content:center; padding:1.4rem 1rem 0}
+.mode-tabs{display:inline-flex; gap:2.2rem; border-bottom:1px solid var(--line)}
+.mode-tab{
+  background:none; border:0; cursor:pointer; padding:.5rem .1rem .85rem; font:600 1rem var(--sans);
+  color:var(--soft); position:relative;
+}
+.mode-tab[aria-selected="true"]{color:var(--maroon-dark)}
+.mode-tab[aria-selected="true"]::after{
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:3px; background:var(--brass);
+  border-radius:3px 3px 0 0;
+}
+
+/* ---------- Layout ---------- */
+.lib-main{max-width:70rem; margin:0 auto; padding:1.6rem 1.1rem 3.5rem; display:grid; gap:1.5rem; grid-template-columns:14rem 1fr}
+@media (max-width:52rem){ .lib-main{grid-template-columns:1fr} }
+
+/* Side nav (exam list) */
+.side-nav{display:flex; flex-direction:column; gap:.35rem}
+@media (max-width:52rem){
+  .side-nav{flex-direction:row; overflow-x:auto; padding-bottom:.5rem; gap:.5rem; scrollbar-width:none}
+  .side-nav::-webkit-scrollbar{display:none}
+}
+.nav-item{
+  display:flex; align-items:center; gap:.6rem; text-align:left; cursor:pointer; border:0;
+  background:transparent; padding:.6rem .75rem; border-radius:3px; font:600 .92rem var(--sans); color:var(--ink);
+  border-left:3px solid transparent; white-space:nowrap;
+}
+.nav-item .nv-ic{font-size:1.05rem; flex:none}
+.nav-item:hover{background:var(--paper-deep)}
+.nav-item[aria-current="true"]{
+  background:var(--maroon); color:#fdf3e2; border-left-color:var(--brass);
+}
+@media (max-width:52rem){ .nav-item{border-left:0; border-bottom:3px solid transparent; flex:none}
+  .nav-item[aria-current="true"]{border-bottom-color:var(--brass)} }
+
+/* Content panel */
+.panel{background:#fffaf0; border:1px solid var(--line); border-radius:4px; padding:1.4rem 1.3rem; min-width:0}
+@media (min-width:36rem){ .panel{padding:1.8rem 2rem} }
+
+.panel-head{display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:.3rem}
+.panel-head h2{font:600 1.35rem var(--serif); color:var(--maroon-dark)}
+.panel-count{font:700 .74rem var(--sans); color:var(--brass); border:1px solid var(--brass-light); padding:.2rem .6rem; border-radius:999px}
+
+.level-tabs{display:flex; gap:.5rem; margin:.9rem 0 1.3rem}
+.level-tab{
+  cursor:pointer; border:1.5px solid var(--maroon); background:#fff; color:var(--maroon);
+  font:600 .88rem var(--sans); padding:.4rem .95rem; border-radius:3px;
+}
+.level-tab[aria-pressed="true"]{background:var(--maroon); color:#fdf3e2}
+
+.section-label{
+  font:600 .72rem var(--sans); letter-spacing:.03em; color:var(--soft); margin:1.3rem 0 .6rem;
+  display:flex; align-items:center; gap:.5rem;
+}
+.section-label::after{content:""; flex:1; height:1px; background:var(--line)}
+
+/* Catalog rows — dot-leader table-of-contents style */
+.cat-list{display:flex; flex-direction:column}
+.cat-row{
+  display:flex; align-items:baseline; gap:.5rem; text-decoration:none; color:var(--ink);
+  padding:.65rem 0; border-bottom:1px dashed var(--line);
+}
+.cat-row:last-child{border-bottom:0}
+.cat-row .ttl{font:500 .98rem var(--sans); flex:none}
+.cat-row .leader{flex:1; border-bottom:2px dotted var(--line); height:0; transform:translateY(-.3rem)}
+.cat-row .go{
+  flex:none; font:700 .78rem var(--sans); color:var(--maroon); border:1px solid var(--maroon);
+  padding:.22rem .7rem; border-radius:999px; white-space:nowrap;
+}
+.cat-row:hover .go{background:var(--maroon); color:#fdf3e2}
+
+/* Numbered test-paper grid (15 = real sequence) */
+.paper-hint{color:var(--soft); font-size:.85rem; margin-bottom:.8rem}
+.paper-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:.55rem}
+@media (max-width:30rem){ .paper-grid{grid-template-columns:repeat(4,1fr)} }
+.paper-chip{
+  aspect-ratio:1; display:grid; place-items:center; text-decoration:none; color:var(--maroon-dark);
+  background:#fff; border:1.5px solid var(--brass-light); border-radius:3px; font:700 1rem var(--serif);
+}
+.paper-chip:hover{background:var(--maroon); border-color:var(--maroon); color:#fdf3e2}
+
+/* Book folders */
+.folder-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:.85rem}
+@media (min-width:36rem){ .folder-grid{grid-template-columns:repeat(2,1fr)} }
+.folder-card{
+  cursor:pointer; text-align:left; border:0; background:#fff; border:1px solid var(--line);
+  border-radius:4px; padding:0; overflow:hidden; display:flex; flex-direction:column;
+}
+.folder-tab{
+  padding:.55rem .8rem; font:700 .9rem var(--sans); color:#fdf3e2; background:var(--fc,var(--maroon));
+  display:flex; align-items:center; gap:.45rem;
+}
+.folder-body{padding:.8rem .85rem; display:flex; flex-direction:column; gap:.3rem}
+.folder-body strong{font:600 1rem var(--serif); color:var(--maroon-dark)}
+.folder-body span{font-size:.8rem; color:var(--soft)}
+.folder-meta{font:700 .68rem var(--sans); color:var(--brass); margin-top:.2rem}
+.folder-card:hover .folder-tab{filter:brightness(1.08)}
+
+.back-link{
+  display:inline-flex; align-items:center; gap:.4rem; cursor:pointer; border:0; background:none;
+  color:var(--maroon); font:700 .85rem var(--sans); padding:0 0 1rem; text-decoration:underline;
+}
+
+/* Footer CTA */
+.lib-cta{
+  max-width:70rem; margin:0 auto 3rem; padding:0 1.1rem; display:flex; gap:.8rem; flex-wrap:wrap;
+}
+.cta-btn{
+  flex:1; min-width:13rem; text-align:center; text-decoration:none; font:700 .95rem var(--sans);
+  padding:.85rem 1rem; border-radius:3px; border:1.5px solid var(--maroon);
+}
+.cta-btn.solid{background:var(--maroon); color:#fdf3e2}
+.cta-btn.outline{color:var(--maroon)}
+
+footer.lib-foot{
+  text-align:center; padding:1.6rem 1rem 2rem; color:var(--soft); font-size:.82rem;
+  border-top:1px solid var(--line);
+}
+footer.lib-foot a{color:var(--maroon); text-decoration:underline}
+</style>
+</head>
+<body>
+
+<div class="utilbar">
+  <a class="back" href="index.html">← वेबसाइट पर वापस जाएँ</a>
+  <div class="quick">
+    <a href="tel:+918875472511">📞 कॉल</a>
+    <a href="https://wa.me/918875472511" target="_blank" rel="noopener">💬 WhatsApp</a>
+  </div>
+</div>
+
+<header class="lib-head">
+  <span class="lib-kicker">🎁 100% निःशुल्क</span>
+  <h1 class="lib-title">डिजिटल स्टडी लाइब्रेरी</h1>
+  <p class="lib-sub">REET, BSTC, CET, VDO, राजस्थान पुलिस, LDC, PTET, 4th Grade व पटवारी — सिलेबस, 15 मॉडल टेस्ट पेपर और फ्री बुक्स, सब एक जगह।</p>
+  <div class="lib-stats">
+    <div><b>13</b><span>सिलेबस</span></div>
+    <div><b>150</b><span>टेस्ट पेपर</span></div>
+    <div><b>8</b><span>बुक फ़ोल्डर</span></div>
+  </div>
+</header>
+
+<div class="mode-wrap">
+  <div class="mode-tabs" role="tablist">
+    <button type="button" class="mode-tab" id="tabExams" aria-selected="true">📄 सिलेबस व टेस्ट पेपर</button>
+    <button type="button" class="mode-tab" id="tabBooks" aria-selected="false">📚 बुक्स व नोट्स</button>
+  </div>
+</div>
+
+<main class="lib-main">
+  <nav class="side-nav" id="sideNav" aria-label="परीक्षा चुनें"></nav>
+  <section class="panel" id="panel"></section>
+</main>
+
+<div class="lib-cta">
+  <a class="cta-btn solid" href="https://wa.me/918875472511?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%B8%E0%A4%B0%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%AB%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%A1%E0%A5%87%E0%A4%AE%E0%A5%8B%20%E0%A4%95%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%B8%20%E0%A4%94%E0%A4%B0%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B5%E0%A5%87%E0%A4%B6%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener">💬 फ्री डेमो क्लास की जानकारी लें</a>
+  <a class="cta-btn outline" href="https://t.me/Laserclasses01" target="_blank" rel="noopener">✈️ Telegram चैनल ज्वाइन करें</a>
+</div>
+
+<footer class="lib-foot">
+  Laser Classes Jhalawar · यूनियन बैंक के सामने, तांगा अड्डा, मंगलपुरा, झालावाड़ ·
+  <a href="tel:+918875472511">88754 72511</a>
+</footer>
+
+<script>
+/* ===== Data (file paths kept identical to the main site) ===== */
+var EXAMS = [
+  { id:"reet", name:"REET", icon:"📚",
+    levels:[
+      { label:"Level 1", syllabus:[["REET Level 1 Pre सिलेबस","pdf/reet/level1-pre-syllabus.pdf"],["REET Level 1 Mains सिलेबस","pdf/reet/level1-mains-syllabus.pdf"]], tests:"pdf/reet/test/" },
+      { label:"Level 2", syllabus:[["REET Level 2 Pre सिलेबस","pdf/reet/level2-pre-syllabus.pdf"],["REET Level 2 Mains सिलेबस","pdf/reet/level2-mains-syllabus.pdf"]], tests:"pdf/reet/testlevel2/" }
+    ] },
+  { id:"bstc", name:"BSTC", icon:"🎓", syllabus:[["BSTC सिलेबस","pdf/bstc/syllabus.pdf"]], tests:"pdf/bstc/test/" },
+  { id:"cet", name:"CET", icon:"📋",
+    levels:[
+      { label:"12+ Level", syllabus:[["CET 12+ Level सिलेबस","pdf/cet/12th/syllabus.pdf"]], tests:"pdf/cet/12th/test/" },
+      { label:"Graduation Level", syllabus:[["CET Graduation Level सिलेबस","pdf/cet/graduation/syllabus.pdf"]], tests:"pdf/cet/graduation/test/" }
+    ] },
+  { id:"vdo", name:"VDO", icon:"🏛️", syllabus:[["VDO सिलेबस","pdf/vdo/syllabus.pdf"]], tests:"pdf/vdo/test/" },
+  { id:"police", name:"राजस्थान पुलिस", icon:"🛡️", syllabus:[["राजस्थान पुलिस सिलेबस","pdf/rj-police/syllabus.pdf"]], tests:"pdf/rj-police/test/" },
+  { id:"ldc", name:"LDC", icon:"🗂️", syllabus:[["राजस्थान LDC सिलेबस","pdf/ldc/syllabus.pdf"]], tests:"pdf/ldc/test/" },
+  { id:"ptet", name:"PTET", icon:"🏫", syllabus:[["राजस्थान PTET सिलेबस","pdf/ptet/syllabus.pdf"]], tests:"pdf/ptet/test/" },
+  { id:"4th", name:"4th Grade", icon:"📝", syllabus:[["राजस्थान 4th Grade सिलेबस","pdf/4th-grade/syllabus.pdf"]], tests:"pdf/4th-grade/test/" },
+  { id:"patwari", name:"पटवारी", icon:"📜", syllabus:[["राजस्थान पटवारी सिलेबस","pdf/patwari/syllabus.pdf"]], tests:"pdf/patwari/test/" }
+];
+
+var BOOK_FOLDERS = [
+  { id:"rj_current_affairs", name:"राजस्थान करंट अफेयर", icon:"🔥", color:"#a9752c", desc:"501–1000 VIP पैक व 1–500 प्रश्न",
+    files:[
+      { title:"📘 भाग-1: प्रश्न 1 से 500 — राजस्थान करंट अफेयर PDF", sub:"शुरुआती 500 प्रश्नों का संपूर्ण संग्रह", file:"pdf/books/current-affairs/rajasthan-ca-1-500.pdf" },
+      { title:"🔥 भाग-2 (VIP): प्रश्न 501 से 1000 — सिलेक्शन बूस्टर PDF", sub:"अगले 500 अति-महत्वपूर्ण प्रश्न", file:"pdf/books/current-affairs/rajasthan-ca-501-1000.pdf" }
+    ] },
+  { id:"hindi", name:"हिन्दी", icon:"📕", color:"#6d1e2f", desc:"सामान्य हिन्दी व व्याकरण",
+    files:[
+      { title:"Theory Book — सामान्य हिन्दी", sub:"मनीष कुलारिया सर", file:"pdf/books/hindi/Book.pdf" },
+      { title:"PDF 2 — संधि, समास, उपसर्ग-प्रत्यय व पर्यायवाची", sub:"महत्वपूर्ण प्रश्न व अभ्यास", file:"pdf/books/hindi/pdf2.pdf" }
+    ] },
+  { id:"rj_geography", name:"राजस्थान भूगोल", icon:"🗺️", color:"#2f6d4f", desc:"भौतिक प्रदेश, जलवायु व नदियाँ",
+    files:[
+      { title:"Theory Book — राजस्थान भूगोल", sub:"अपडेटेड सिलेबस अनुसार", file:"pdf/books/rj-geography/Book.pdf" },
+      { title:"PDF 2 — राजस्थान भूगोल प्रैक्टिस व तथ्य", sub:"परीक्षा उपयोगी संग्रह", file:"pdf/books/rj-geography/pdf2.pdf" }
+    ] },
+  { id:"rj_history", name:"राजस्थान इतिहास", icon:"🏰", color:"#9a4b1f", desc:"सभ्यताएँ, राजवंश व 1857 क्रांति",
+    files:[
+      { title:"Theory Book — राजस्थान इतिहास", sub:"मनीष कुलारिया सर", file:"pdf/books/rj-history/Book.pdf" },
+      { title:"राजस्थान प्राचीन इतिहास (जनपद, सभ्यताएँ, अभिलेख व राजवंश)", sub:"REET, CET, BSTC व पुलिस के लिए", file:"pdf/books/rj-history/pdf1.pdf" }
+    ] },
+  { id:"rj_culture", name:"राजस्थान कला व संस्कृति", icon:"🎭", color:"#6a3d7a", desc:"लोकदेवता, मेले, दुर्ग व संगीत",
+    files:[
+      { title:"Theory Book — कला व संस्कृति", sub:"मनीष कुलारिया सर", file:"pdf/books/rj-culture/Book.pdf" },
+      { title:"संपूर्ण अध्याय नोट्स व ट्रिक्स", sub:"वन-लाइनर व रिवीज़न PDF", file:"pdf/books/rj-culture/pdf1.pdf" }
+    ] },
+  { id:"computer", name:"कंप्यूटर", icon:"💻", color:"#1d5a6d", desc:"बेसिक, MS Office, नेटवर्किंग व सुरक्षा",
+    files:[
+      { title:"Theory Book — कंप्यूटर सामान्य ज्ञान नोट्स", sub:"मनीष कुलारिया सर", file:"pdf/books/computer/Book.pdf" },
+      { title:"PDF 2 — इंटरनेट, शॉर्टकट कीज़ व MCQ", sub:"CET व पटवारी विशेष", file:"pdf/books/computer/pdf2.pdf" }
+    ] },
+  { id:"polity", name:"राजनीति / पॉलिटी", icon:"⚖️", color:"#2d4a8a", desc:"भारतीय संविधान व राजस्थान राजव्यवस्था",
+    files:[
+      { title:"Theory Book — संविधान व राजव्यवस्था नोट्स", sub:"मनीष कुलारिया सर", file:"pdf/books/polity/Book.pdf" },
+      { title:"PDF 2 — राज्यपाल, मुख्यमंत्री, पंचायती राज व आयोग", sub:"राजस्थान पॉलिटी विशेष", file:"pdf/books/polity/pdf2.pdf" }
+    ] },
+  { id:"teaching_aptitude", name:"शिक्षण अभिरुचि", icon:"🧠", color:"#3a6b5a", desc:"शिक्षण अभिवृत्ति व अभिरुचि नोट्स",
+    files:[
+      { title:"Theory Book — शिक्षण अभिरुचि नोट्स", sub:"BSTC व REET विशेष", file:"pdf/books/teaching-aptitude/Book.pdf" }
+    ] }
+];
+
+/* ===== Render ===== */
+var mode = "exams";
+var curExam = 0, curLevel = 0, curFolder = null;
+var tabExams = document.getElementById("tabExams"), tabBooks = document.getElementById("tabBooks");
+var sideNav = document.getElementById("sideNav"), panel = document.getElementById("panel");
+
+function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function renderNav() {
+  sideNav.innerHTML = "";
+  if (mode === "exams") {
+    sideNav.style.display = "";
+    EXAMS.forEach(function (ex, i) {
+      var b = el("button", "nav-item"); b.type = "button";
+      b.setAttribute("aria-current", i === curExam ? "true" : "false");
+      b.appendChild(el("span", "nv-ic", ex.icon));
+      b.appendChild(document.createTextNode(ex.name));
+      b.addEventListener("click", function () { curExam = i; curLevel = 0; renderNav(); renderExam(); });
+      sideNav.appendChild(b);
+    });
+  } else {
+    sideNav.style.display = "none";
+  }
+}
+
+function syllabusList(items) {
+  var box = el("div", "cat-list");
+  items.forEach(function (x) {
+    var a = el("a", "cat-row"); a.href = x[1]; a.target = "_blank"; a.rel = "noopener";
+    a.appendChild(el("span", "ttl", x[0]));
+    a.appendChild(el("span", "leader"));
+    a.appendChild(el("span", "go", "खोलें ⤴"));
+    box.appendChild(a);
+  });
+  return box;
+}
+
+function paperGrid(folder) {
+  var box = el("div", "paper-grid");
+  for (var n = 1; n <= 15; n++) {
+    var a = el("a", "paper-chip", String(n));
+    a.href = folder + "paper" + n + ".pdf"; a.target = "_blank"; a.rel = "noopener";
+    a.title = "मॉडल टेस्ट पेपर " + n;
+    box.appendChild(a);
+  }
+  return box;
+}
+
+function renderExam() {
+  var ex = EXAMS[curExam];
+  panel.innerHTML = "";
+
+  var head = el("div", "panel-head");
+  head.appendChild(el("h2", "", ex.icon + " " + ex.name + (ex.levels ? " — " + ex.levels[curLevel].label : "")));
+  head.appendChild(el("span", "panel-count", "15 टेस्ट पेपर"));
+  panel.appendChild(head);
+
+  if (ex.levels) {
+    var lv = el("div", "level-tabs");
+    ex.levels.forEach(function (l, i) {
+      var b = el("button", "level-tab", l.label); b.type = "button";
+      b.setAttribute("aria-pressed", i === curLevel ? "true" : "false");
+      b.addEventListener("click", function () { curLevel = i; renderExam(); });
+      lv.appendChild(b);
+    });
+    panel.appendChild(lv);
+  }
+
+  var data = ex.levels ? ex.levels[curLevel] : ex;
+
+  panel.appendChild(el("div", "section-label", "सिलेबस"));
+  panel.appendChild(syllabusList(data.syllabus));
+
+  panel.appendChild(el("div", "section-label", "मॉडल टेस्ट पेपर (15)"));
+  panel.appendChild(el("p", "paper-hint", "👇 नंबर पर क्लिक करें, टेस्ट पेपर नए टैब में खुल जाएगा"));
+  panel.appendChild(paperGrid(data.tests));
+}
+
+function renderBooksGrid() {
+  curFolder = null;
+  panel.innerHTML = "";
+  var head = el("div", "panel-head");
+  head.appendChild(el("h2", "", "📚 विषयवार फ़ोल्डर"));
+  head.appendChild(el("span", "panel-count", BOOK_FOLDERS.length + " फ़ोल्डर"));
+  panel.appendChild(head);
+  panel.appendChild(el("p", "paper-hint", "👇 किसी भी फ़ोल्डर पर क्लिक करके अंदर की PDF फ़ाइलें देखें"));
+
+  var grid = el("div", "folder-grid");
+  BOOK_FOLDERS.forEach(function (f, i) {
+    var card = el("button", "folder-card"); card.type = "button";
+    var tab = el("div", "folder-tab"); tab.style.setProperty("--fc", f.color);
+    tab.appendChild(el("span", "", f.icon)); tab.appendChild(el("span", "", f.name));
+    var body = el("div", "folder-body");
+    body.appendChild(el("span", "", f.desc));
+    body.appendChild(el("span", "folder-meta", f.files.length + " PDF उपलब्ध"));
+    card.appendChild(tab); card.appendChild(body);
+    card.addEventListener("click", function () { curFolder = i; renderFolder(); });
+    grid.appendChild(card);
+  });
+  panel.appendChild(grid);
+}
+
+function renderFolder() {
+  var f = BOOK_FOLDERS[curFolder];
+  panel.innerHTML = "";
+  var back = el("button", "back-link", "← सभी फ़ोल्डर देखें"); back.type = "button";
+  back.addEventListener("click", renderBooksGrid);
+  panel.appendChild(back);
+
+  var head = el("div", "panel-head");
+  head.appendChild(el("h2", "", f.icon + " " + f.name));
+  head.appendChild(el("span", "panel-count", f.files.length + " PDF"));
+  panel.appendChild(head);
+
+  var box = el("div", "cat-list");
+  f.files.forEach(function (item) {
+    var a = el("a", "cat-row"); a.href = item.file; a.target = "_blank"; a.rel = "noopener";
+    var wrap = el("span", "ttl");
+    wrap.appendChild(el("strong", "", item.title));
+    var sub = el("span", "", item.sub); sub.style.cssText = "display:block;font-weight:500;color:var(--soft);font-size:.8rem;margin-top:.15rem";
+    wrap.appendChild(document.createElement("br"));
+    wrap.appendChild(sub);
+    a.appendChild(wrap);
+    a.appendChild(el("span", "leader"));
+    a.appendChild(el("span", "go", "खोलें ⤴"));
+    box.appendChild(a);
+  });
+  panel.appendChild(box);
+}
+
+function setMode(m) {
+  mode = m;
+  tabExams.setAttribute("aria-selected", m === "exams" ? "true" : "false");
+  tabBooks.setAttribute("aria-selected", m === "books" ? "true" : "false");
+  renderNav();
+  if (m === "exams") renderExam(); else renderBooksGrid();
+}
+tabExams.addEventListener("click", function () { setMode("exams"); });
+tabBooks.addEventListener("click", function () { setMode("books"); });
+
+setMode("exams");
+</script>
+</body>
+</html>
