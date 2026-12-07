@@ -2591,7 +2591,7 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
               var wb = document.querySelector(".openWaBtn");
               if (wb) wb.click();
             } else {
-              if (typeof window.LC_GO_NOTES === "function") { window.LC_GO_NOTES(); } else { window.location.href = "notes.html"; }
+              if (typeof window.LC_GO_NOTES === "function") { window.LC_GO_NOTES(); } else { window.location.assign("notes.html"); }
             }
           });
           bar.appendChild(b);
@@ -2843,44 +2843,53 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
 
 
 <script>
-/* Smooth light animation when navigating to notes.html */
+/* Smooth light transition when navigating to notes.html */
 (function () {
-  var box = document.getElementById("pageGoAnim");
-  var navTimer = null;
-  var goNotes = function () {
-    var targetUrl = "notes.html";
-    if (!box || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-      window.location.href = targetUrl;
+  var overlay = document.getElementById("pageGoAnim");
+  var navigating = false;
+
+  function goToNotesPage() {
+    if (navigating) return;
+    navigating = true;
+    var dest = "notes.html";
+
+    if (!overlay || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      window.location.assign(dest);
       return;
     }
-    box.classList.add("show");
-    box.setAttribute("aria-hidden", "false");
-    if (navTimer) clearTimeout(navTimer);
-    navTimer = setTimeout(function () {
-      window.location.href = targetUrl;
-    }, 550);
-    // Fallback safety timer in case setTimeout is throttled
+
+    overlay.classList.add("show");
+    overlay.setAttribute("aria-hidden", "false");
+
+    setTimeout(function () {
+      window.location.assign(dest);
+    }, 280);
+
     setTimeout(function () {
       if (window.location.pathname.indexOf("notes.html") === -1) {
-        window.location.href = targetUrl;
+        window.location.href = dest;
       }
-    }, 1100);
-  };
-  // If user presses browser Back button, hide overlay if visible
+    }, 750);
+  }
+
   window.addEventListener("pageshow", function () {
-    if (box) {
-      box.classList.remove("show");
-      box.setAttribute("aria-hidden", "true");
+    navigating = false;
+    if (overlay) {
+      overlay.classList.remove("show");
+      overlay.setAttribute("aria-hidden", "true");
     }
   });
-  document.querySelectorAll('a[href="notes.html"]').forEach(function (a) {
-    a.addEventListener("click", function (e) {
+
+  document.querySelectorAll('a[href="notes.html"]').forEach(function (linkEl) {
+    linkEl.addEventListener("click", function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       e.preventDefault();
-      goNotes();
+      e.stopPropagation();
+      goToNotesPage();
     });
   });
-  window.LC_GO_NOTES = goNotes;
+
+  window.LC_GO_NOTES = goToNotesPage;
 })();
 </script>
 
