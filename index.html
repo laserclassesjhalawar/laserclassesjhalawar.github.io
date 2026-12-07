@@ -2640,10 +2640,10 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     "masti": "maja", "mzak": "mazak", "hasna": "hasao", "hansao": "hasao", "thka": "thak", "thki": "thak", "tnx": "thanks", "thnx": "thanks",
     "chahiye": "want", "chahie": "want", "chaiye": "want", "chye": "want", "dedo": "want", "do": "want", "dijiye": "want"
   };
-  function normalizeHindi(str) {
+ function normalizeHindi(str) {
     var clean = str.toLowerCase()
-      .replace(/[?!.,।|"'`~@#$%^&*()_+=\[\]{};:<>\/-]+/g, " ")\n      .replace(/\s+/g, " ")
-      .trim();
+      .replace(/[?!.,।|"'`~@#$%^&*()_+=[\]{};:<>\/-]+/g, " ")
+      .replace(/\s+/g, " ");
     clean = clean
       .replace(/la\s*kar\s*do|la\s*do|de\s*do|bata\s*do|dikha\s*do/g, " want ")
       .replace(/4th\s*grad[e]?|fourth\s*grad[e]?|chaturth\s*shreni/g, " 4th_grade ");
@@ -2840,7 +2840,6 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
   });
 })();
 </script>
-
 
 <script>
 /* Smooth light transition when navigating to notes.html */
