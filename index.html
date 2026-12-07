@@ -401,7 +401,7 @@ details p { padding-top: .5rem; color: var(--soft); }
 .vgrid > * { scroll-snap-align: start; width: 100%; }
 @media (min-width: 48rem) { .vgrid { grid-auto-columns: 14rem; } }
 
-/* ===== Popups (video / image / notes) ===== */
+/* ===== Popups (video / image) ===== */
 .vmodal { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.85); display: grid; place-items: center; padding: 1rem; overflow-y: auto; overscroll-behavior: contain; }
 .vmodal[hidden] { display: none; }
 .vbox { width: min(100%, 56rem); aspect-ratio: 16 / 9; }
@@ -412,277 +412,10 @@ details p { padding-top: .5rem; color: var(--soft); }
 .vcard:hover::after { background: #c00; }
 #ibig { max-width: 100%; max-height: 85vh; width: auto; border-radius: 8px; }
 
-/* --- Intro animation (popup se pehle, 2 second) --- */
-.intro { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 1rem; text-align: center; color: #fff; cursor: pointer; background: radial-gradient(circle at 50% 40%, #26358f, #0f1f66 70%); }
-.intro[hidden] { display: none; }
-.intro:not([hidden]) { animation: introIn .25s ease both; }
-.intro-box { position: relative; width: min(100%, 20rem); }
-.intro-folder { font-size: 5rem; line-height: 1.2; animation: folderPop 2s ease both; }
-.intro-text { font: 800 1.25rem/1.5 var(--head); margin: .5rem 0 1rem; animation: textIn .6s .35s ease both; }
-.intro-bar { height: .5rem; border-radius: 99px; background: rgba(255,255,255,.2); overflow: hidden; }
-.intro-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--mark), #ff9800); transform-origin: left; animation: barFill 2s linear both; }
-.intro-skip { margin-top: .8rem; font-size: .8rem; color: #cfd8ff; }
-.sp { position: absolute; color: var(--mark); font-size: 1.5rem; opacity: 0; animation: twinkle 1.1s ease-in-out infinite; }
-.s1 { top: -.4rem; left: 8%; } .s2 { top: 1rem; right: 6%; animation-delay: .3s; } .s3 { top: 4.8rem; left: 0; animation-delay: .6s; } .s4 { top: 4.2rem; right: 0; animation-delay: .15s; } .s5 { top: -1rem; right: 38%; animation-delay: .8s; }
-@keyframes introIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes textIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@keyframes barFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes folderPop { 0% { transform: scale(.2) rotate(-15deg); opacity: 0; } 25% { transform: scale(1.15) rotate(6deg); opacity: 1; } 40% { transform: scale(1) rotate(-3deg); } 60%, 100% { transform: scale(1.06) rotate(0); opacity: 1; } }
-@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 50% { opacity: 1; transform: scale(1.2) rotate(30deg); } }
-
-/* --- Popup (Modern & Animated) --- */
-#notesModal:not([hidden]) { animation: fadeBg .28s cubic-bezier(.22,1,.36,1) both; }
 @keyframes fadeBg { from { background: rgba(0,0,0,0); backdrop-filter: blur(0px); } to { background: rgba(6,13,54,.84); backdrop-filter: blur(4px); } }
-
-.notes-panel {
-  --cc: #0f1f66;
-  display: flex; flex-direction: column;
-  background: linear-gradient(180deg, #ffffff 0%, #f6f8ff 100%);
-  color: var(--ink);
-  width: min(100%, 44rem); max-height: calc(100dvh - 2rem);
-  overflow: hidden; border-radius: 24px;
-  border: 1.5px solid rgba(201,214,255,.95);
-  box-shadow: 0 26px 64px rgba(6,13,54,.45), 0 0 0 1px rgba(255,255,255,.6) inset;
-  margin: auto;
-  animation: panelSpringIn .42s cubic-bezier(.16,1,.3,1) both;
-}
-@keyframes panelSpringIn {
-  0% { opacity: 0; transform: translateY(28px) scale(.96); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
 @keyframes sheetUp {
   0% { opacity: .6; transform: translateY(100%); }
   100% { opacity: 1; transform: translateY(0); }
-}
-@keyframes itemIn {
-  0% { opacity: 0; transform: translateY(12px) scale(.97); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-@keyframes activePop {
-  0% { transform: scale(.96); }
-  60% { transform: scale(1.03); }
-  100% { transform: scale(1); }
-}
-@keyframes vipPulse {
-  0%, 100% { box-shadow: 0 6px 18px rgba(232,89,12,.16), 0 0 0 0 rgba(255,183,3,.32); }
-  50% { box-shadow: 0 10px 24px rgba(232,89,12,.26), 0 0 0 6px rgba(255,183,3,0); }
-}
-
-.np-tab, .np-row, .np-chip, .np-fcard {
-  animation: itemIn .36s cubic-bezier(.22,1,.36,1) both;
-  animation-delay: calc(var(--i, 0) * 28ms + .06s);
-}
-
-.np-head {
-  flex: none; padding: .65rem .9rem .75rem; text-align: center; color: #fff;
-  background: radial-gradient(125% 145% at 100% 0%, rgba(255,210,63,.34), transparent 58%),
-              linear-gradient(135deg, var(--cc), #0a1450 85%);
-  transition: background .35s ease;
-  box-shadow: 0 4px 16px rgba(10,20,80,.18);
-}
-.np-grab {
-  display: none; width: 2.8rem; height: .32rem; border-radius: 999px;
-  background: rgba(255,255,255,.5); margin: -.2rem auto .55rem;
-}
-.np-kicker {
-  display: inline-flex; align-items: center; gap: .3rem;
-  background: linear-gradient(180deg, #ffe07d, #ffc83d); color: #141b4d;
-  font-weight: 800; font-size: .75rem; padding: .16rem .85rem; border-radius: 999px;
-  margin: 0 auto .45rem; box-shadow: 0 3px 10px rgba(0,0,0,.2);
-}
-.np-mode {
-  display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .15rem;
-  max-width: 36rem; margin-left: auto; margin-right: auto;
-  background: rgba(255,255,255,.12); padding: .28rem; border-radius: 16px;
-  border: 1px solid rgba(255,255,255,.22);
-}
-.np-mbtn {
-  cursor: pointer; border: 0; background: transparent; color: rgba(255,255,255,.9);
-  font: 700 .92rem/1.25 var(--body); padding: .56rem .5rem; border-radius: 12px;
-  text-align: center; transition: background .2s ease, color .2s ease, transform .15s ease, box-shadow .2s ease;
-}
-.np-mbtn:hover { background: rgba(255,255,255,.14); color: #fff; }
-.np-mbtn:active { transform: scale(.97); }
-.np-mbtn[aria-selected="true"] {
-  background: linear-gradient(180deg, #ffe07d, #ffc83d);
-  color: #141b4d; font-weight: 800;
-  box-shadow: 0 4px 14px rgba(0,0,0,.24);
-  animation: activePop .28s cubic-bezier(.22,1,.36,1);
-}
-
-.np-tabs {
-  flex: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: .42rem;
-  padding: .68rem .8rem; background: #fff; border-bottom: 1px solid var(--rule);
-}
-.np-tab {
-  cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: .14rem; min-width: 0; border: 1.5px solid color-mix(in srgb, var(--tc) 45%, #fff);
-  background: color-mix(in srgb, var(--tc) 6%, #fff); color: var(--tc);
-  font: 700 .72rem/1.2 var(--body); padding: .4rem .18rem; border-radius: 13px;
-  text-align: center; transition: background .18s ease, color .18s ease, transform .15s ease, box-shadow .18s ease;
-}
-.np-tab:hover { transform: translateY(-2px); border-color: var(--tc); box-shadow: 0 4px 10px rgba(10,20,80,.09); }
-.np-tab:active { transform: scale(.95); }
-.np-tab .np-ti { font-size: 1.15rem; line-height: 1; }
-.np-tab .np-tn { max-width: 100%; overflow-wrap: anywhere; }
-@media (min-width: 42rem) { .np-tab { font-size: .84rem; padding: .48rem .32rem; } }
-.np-tab[aria-selected="true"] {
-  background: var(--tc); border-color: var(--tc); color: #fff;
-  box-shadow: 0 6px 14px color-mix(in srgb, var(--tc) 35%, transparent);
-  animation: activePop .26s cubic-bezier(.22,1,.36,1);
-}
-
-.np-body {
-  flex: 1; overflow-y: auto; padding: 1rem; overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  background: radial-gradient(600px 240px at 50% 0%, rgba(255,200,61,.1), transparent 70%);
-}
-.np-crumb {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem;
-  margin-bottom: .7rem;
-}
-.np-path {
-  font-size: .76rem; font-weight: 700; color: var(--soft);
-  background: #eef2ff; padding: .24rem .65rem; border-radius: 999px;
-}
-.np-label {
-  display: flex; align-items: center; justify-content: space-between; gap: .4rem;
-  font: 700 1rem/1.4 var(--head); margin: .2rem 0 .55rem; color: var(--ink);
-}
-.np-badge-cnt {
-  font: 700 .72rem/1.2 var(--body); background: #fff3cd; color: #7a4b00;
-  border: 1px solid #ffe08a; padding: .18rem .55rem; border-radius: 999px;
-}
-.np-hint { font-size: .82rem; color: var(--soft); margin: -.25rem 0 .65rem; }
-.np-list { display: grid; gap: .58rem; margin-bottom: 1.15rem; }
-
-.np-fgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem; margin-bottom: .9rem; }
-.np-fcard {
-  position: relative; cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem;
-  text-align: center;
-  background: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--fc, #7e22ce) 5%, #fff) 100%);
-  border: 1.5px solid color-mix(in srgb, var(--fc, #7e22ce) 38%, #dce3ff);
-  border-top: 4px solid var(--fc, #7e22ce);
-  border-radius: 18px; padding: .95rem .65rem; color: var(--ink); font-family: var(--body);
-  box-shadow: 0 6px 16px rgba(10,20,80,.07);
-  transition: transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s ease, border-color .2s ease;
-}
-.np-fcard:hover {
-  transform: translateY(-3px) scale(1.01);
-  border-color: var(--fc, #7e22ce);
-  box-shadow: 0 12px 24px rgba(10,20,80,.14);
-}
-.np-fcard:active { transform: scale(.96); }
-.np-fcard.is-vip {
-  background: linear-gradient(145deg, #fffbeb 0%, #fff1db 100%);
-  border-color: #ffb703; border-top-color: #e8590c;
-  animation: itemIn .36s cubic-bezier(.22,1,.36,1) both, vipPulse 2.6s ease-in-out infinite;
-}
-.np-fvip-tag {
-  position: absolute; top: .45rem; right: .5rem;
-  background: linear-gradient(135deg, #e8590c, #d9480f); color: #fff;
-  font: 800 .62rem/1 var(--body); padding: .18rem .48rem; border-radius: 999px;
-  letter-spacing: .02em; box-shadow: 0 2px 6px rgba(232,89,12,.3);
-}
-.np-fic {
-  width: 2.8rem; height: 2.8rem; border-radius: 14px;
-  display: grid; place-items: center; font-size: 1.65rem; line-height: 1;
-  background: color-mix(in srgb, var(--fc, #7e22ce) 14%, #fff);
-  transition: transform .2s ease;
-}
-.np-fcard:hover .np-fic { transform: scale(1.1) rotate(-3deg); }
-.np-fname { font: 800 .98rem/1.3 var(--head); color: var(--ink); }
-.np-fsub { font-size: .74rem; font-weight: 600; color: var(--soft); }
-.np-fmeta {
-  margin-top: .15rem; font-size: .68rem; font-weight: 700;
-  color: var(--fc, #7e22ce); background: color-mix(in srgb, var(--fc, #7e22ce) 10%, #fff);
-  padding: .14rem .55rem; border-radius: 999px;
-}
-
-.np-back {
-  display: inline-flex; align-items: center; gap: .35rem; cursor: pointer;
-  border: 1.5px solid var(--rule); background: #fff; color: var(--ink);
-  font: 700 .82rem/1.2 var(--body); padding: .36rem .78rem; border-radius: 999px;
-  box-shadow: 0 2px 6px rgba(10,20,80,.06);
-  transition: background .15s ease, color .15s ease, transform .15s ease;
-}
-.np-back:hover { background: var(--ink); color: #fff; border-color: var(--ink); transform: translateX(-2px); }
-.np-back:active { transform: scale(.96); }
-
-.np-row {
-  display: flex; align-items: center; gap: .75rem; text-decoration: none;
-  background: #fff; border: 1px solid var(--rule); border-left: 4.5px solid var(--cc);
-  border-radius: 15px; padding: .68rem .85rem; font-weight: 600; line-height: 1.35;
-  box-shadow: 0 3px 10px rgba(10,20,80,.05);
-  transition: border-color .18s ease, box-shadow .18s ease, transform .18s cubic-bezier(.22,1,.36,1);
-}
-.np-row:hover { transform: translateX(3px); box-shadow: 0 8px 18px rgba(15,31,102,.13); border-color: color-mix(in srgb, var(--cc) 55%, #c9d6ff); }
-.np-row:active { transform: scale(.98); }
-.np-pdf {
-  flex: none; display: grid; place-items: center; min-width: 2.5rem; height: 2.5rem; padding: 0 .35rem;
-  border-radius: 12px; background: var(--cc); color: #fff; font: 800 .72rem var(--head);
-  box-shadow: 0 3px 8px color-mix(in srgb, var(--cc) 30%, transparent);
-}
-.np-row .t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.np-go {
-  flex: none; width: 2rem; height: 2rem; border-radius: 50%;
-  display: grid; place-items: center;
-  background: color-mix(in srgb, var(--cc) 12%, #fff); color: var(--cc);
-  font-size: .95rem; font-weight: 800; transition: transform .18s ease, background .18s ease, color .18s ease;
-}
-.np-row:hover .np-go { background: var(--cc); color: #fff; transform: translateY(1px); }
-
-.np-levels { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; margin-bottom: 1.1rem; }
-.np-level {
-  cursor: pointer; border: 2px solid var(--cc); background: #fff; color: var(--cc);
-  font: 700 .92rem/1.3 var(--body); padding: .56rem .5rem; border-radius: 14px;
-  transition: background .18s ease, color .18s ease, transform .15s ease, box-shadow .18s ease;
-}
-.np-level:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(10,20,80,.1); }
-.np-level:active { transform: scale(.96); }
-.np-level[aria-pressed="true"] {
-  background: var(--cc); color: #fff;
-  box-shadow: 0 6px 14px color-mix(in srgb, var(--cc) 32%, transparent);
-}
-
-.np-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: .55rem; padding-bottom: .5rem; }
-.np-chip {
-  display: grid; place-items: center; aspect-ratio: 1; text-decoration: none;
-  background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--cc) 7%, #fff));
-  border: 2px solid var(--cc); border-radius: 16px; color: var(--cc);
-  font: 800 .98rem var(--head); box-shadow: 0 3px 9px rgba(10,20,80,.06);
-  transition: background .18s ease, color .18s ease, transform .18s cubic-bezier(.22,1,.36,1), box-shadow .18s ease;
-}
-.np-chip:hover {
-  background: var(--cc); color: #fff; transform: translateY(-3px) scale(1.04);
-  box-shadow: 0 8px 16px color-mix(in srgb, var(--cc) 34%, transparent);
-}
-.np-chip:active { transform: scale(.94); }
-
-.np-foot {
-  flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: .55rem;
-  padding: .72rem 1rem calc(.72rem + env(safe-area-inset-bottom));
-  background: #fff; border-top: 1px solid var(--rule);
-}
-.np-fb {
-  display: flex; align-items: center; justify-content: center; text-align: center;
-  text-decoration: none; font-weight: 700; font-size: .86rem; line-height: 1.25;
-  padding: .58rem .5rem; border-radius: 13px; color: #fff;
-  transition: transform .15s ease, box-shadow .15s ease;
-}
-.np-fb:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(10,20,80,.14); }
-.np-fb:active { transform: scale(.97); }
-.np-fb.wa2 { background: linear-gradient(180deg, #2be07a, #20c463); color: #053318; }
-.np-fb.tg { background: linear-gradient(180deg, #0099e6, #0077b6); }
-
-@media (max-width: 47.99rem) {
-  #notesModal { padding: 0; place-items: end center; }
-  #notesModal .notes-panel { margin: 0; width: 100%; max-height: 92dvh; border-radius: 22px 22px 0 0; animation-name: sheetUp; }
-  .np-grab { display: block; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .intro, .intro *, #notesModal, .notes-panel, .np-tab, .np-row, .np-chip { animation: none !important; }
 }
 
 /* ===== Contact & Map ===== */
@@ -796,7 +529,7 @@ footer {
 }
 
 /* ===== Floating gol "Free Notes" button ===== */
-.fab-notes { position: fixed; right: 1rem; left: auto; bottom: 5.8rem; z-index: 15; width: 4.4rem; height: 4.4rem; border-radius: 50%; border: 2px solid var(--mark); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 0; color: #fff; background: linear-gradient(180deg, #f0405a, #c51d38); box-shadow: 0 6px 16px rgba(0,0,0,.3); animation: fabRing 2s ease-in-out infinite; transition: transform .15s ease, opacity .35s ease, visibility .35s ease; opacity: 0; visibility: hidden; }
+.fab-notes { position: fixed; right: 1rem; left: auto; bottom: 5.8rem; z-index: 15; width: 4.4rem; height: 4.4rem; border-radius: 50%; border: 2px solid var(--mark); cursor: pointer; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 0; color: #fff; background: linear-gradient(180deg, #f0405a, #c51d38); box-shadow: 0 6px 16px rgba(0,0,0,.3); animation: fabRing 2s ease-in-out infinite; transition: transform .15s ease, opacity .35s ease, visibility .35s ease; opacity: 0; visibility: hidden; }
 .fab-notes:hover { transform: scale(1.06); }
 .fab-notes:active { transform: scale(.94); }
 .fab-ic { font-size: 1.55rem; line-height: 1.1; }
@@ -903,7 +636,6 @@ details[open] { background: #fff; box-shadow: var(--sh); }
 #contact p a { color: #ffd45e; }
 #contact .btn { color: var(--ink); }
 .map { border-radius: 16px; border: 0; }
-/* Footer appearance is defined in the dedicated footer styles above. */
 
 /* WhatsApp popup (naam + exam) */
 #waModal:not([hidden]) { animation: fadeBg .3s ease both; }
@@ -934,7 +666,6 @@ details[open] { background: #fff; box-shadow: var(--sh); }
 .hero-stats b { display: block; font: 800 .95rem/1.25 var(--head); color: var(--mark); white-space: nowrap; }
 .hero-stats span { display: block; font-size: .62rem; line-height: 1.25; color: #e8edff; }
 @media (min-width: 48rem) { .hero-stats b { font-size: 1.15rem; } .hero-stats span { font-size: .78rem; } .hero-stats div { padding: .45rem .3rem; } }
-/* hero ko chhota karo */
 .hero .tag { margin-bottom: .6rem; font-size: .82rem; padding: .3rem .8rem; }
 .hero h1 { font-size: clamp(1.5rem, 6vw, 2.8rem); line-height: 1.3; }
 .hero p { margin: .6rem 0 .9rem; font-size: .95rem; line-height: 1.6; }
@@ -1009,7 +740,6 @@ details[open] { background: #fff; box-shadow: var(--sh); }
 #results .sel-count b { font-size: .86rem; }
 #reviews { background: linear-gradient(135deg, rgba(27,42,138,.07), rgba(255,255,255,0)); border-radius: 24px; padding-left: 1.1rem; padding-right: 1.1rem; margin-top: 2.2rem; }
 
-/* रिव्यू सेक्शन को फुल-स्क्रीन चौड़ाई दें (background edge-to-edge, content उतना ही chaudha rahega) */
 #reviews {
   width: 100vw;
   max-width: 100vw;
@@ -1020,7 +750,6 @@ details[open] { background: #fff; box-shadow: var(--sh); }
   padding-right: max(1rem, calc((100vw - 70rem) / 2 + 1rem));
 }
 
-/* गैलरी ("हमारी कोचिंग का माहौल") सेक्शन भी फुल-स्क्रीन चौड़ाई — अब ये बीच में chhote card jaisa nahi dikhega */
 #gallery {
   width: 100vw;
   max-width: 100vw;
@@ -1031,7 +760,7 @@ details[open] { background: #fff; box-shadow: var(--sh); }
   padding-right: max(1rem, calc((100vw - 70rem) / 2 + 1rem));
 }
 
-/* ===== Results (student) cards: chhote aur compact, teachers card par koi asar nahi ===== */
+/* ===== Results (student) cards ===== */
 #results .people > * { width: 5.6rem; }
 #results .people figure { padding: .35rem .35rem .45rem; border-radius: 12px; }
 #results .people figcaption { padding: .3rem .2rem 0; }
@@ -1054,7 +783,7 @@ details[open] { background: #fff; box-shadow: var(--sh); }
 .cb-wa::after { content: "फ्री डेमो"; position: absolute; top: .25rem; right: .6rem; background: #e8344e; color: #fff; font: 700 .62rem/1 var(--body); padding: .2rem .4rem; border-radius: 999px; animation: badgeBlink 1.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .wa::after, .cb-wa::after { animation: none; } }
 
-/* ===== MOBILE: seamless cards (sections stay as before) ===== */
+/* ===== MOBILE: seamless cards ===== */
 @media (max-width: 47.99rem) {
   .people, .gallery {
     scrollbar-width: none;
@@ -1079,7 +808,6 @@ details[open] { background: #fff; box-shadow: var(--sh); }
   display: inline-block; margin-right: .4rem; padding: .1rem .6rem; border-radius: 999px;
   background: var(--accent); color: #fff; font: 700 .8rem/1.6 var(--body);
 }
-/* ===== MOBILE: contact + footer blue boxes flush, no light border ===== */
 @media (max-width: 47.99rem) {
   #contact, footer {
     margin-left: -1rem; margin-right: -1rem;
@@ -1087,7 +815,7 @@ details[open] { background: #fff; box-shadow: var(--sh); }
   }
 }
 
-/* ===== "हमें ही क्यों चुनें" : colorful 2-per-row on mobile ===== */
+/* ===== "हमें ही क्यों चुनें" ===== */
 ul.why { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
 .why li:nth-child(4n+1) { --wc: #e85d04; }
 .why li:nth-child(4n+2) { --wc: #1d4ed8; }
@@ -1101,24 +829,13 @@ ul.why { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
   .why .why-ic { position: static; transform: none; margin-bottom: .45rem; width: 2.3rem; height: 2.3rem; font-size: 1.2rem; }
 }
 
-/* ===== Floating "फ्री नोट्स" button: above the WhatsApp bar, new colour ===== */
+/* ===== Floating "फ्री नोट्स" button ===== */
 @media (max-width: 47.99rem) {
   .fab-notes { width: 3.4rem; height: 3.4rem; bottom: calc(4.35rem + env(safe-area-inset-bottom)); right: .85rem; left: auto; background: linear-gradient(135deg, #ff8a1f, #e85d04); border-color: #fff; box-shadow: 0 6px 16px rgba(232,93,4,.4); }
   .fab-ic { font-size: 1.2rem; }
   .fab-tx { font-size: .52rem; }
 }
-/* fab visible state */
 .fab-notes.fab-visible { opacity: 1; visibility: visible; }
-
-/* ===== Intro animation: purple + gold instead of blue ===== */
-.intro {
-  background: radial-gradient(circle at 50% 40%, #7c3aed, #3b1d8f 55%, #1a0b47 90%);
-}
-.intro-folder { filter: drop-shadow(0 0 18px rgba(255,210,63,.7)); }
-.intro-text { color: #ffd23f; }
-.intro-bar { background: rgba(255,255,255,.18); }
-.intro-bar i { background: linear-gradient(90deg, #ffd23f, #ff6ec7); }
-.sp { color: #ffd23f; }
 
 /* ===== Free study card (final) ===== */
 .promo { padding: 0; margin: 1.5rem 0 .5rem; }
@@ -1488,11 +1205,6 @@ ul.why { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
     height: 22rem;
   }
 
-  .notes-panel {
-    width: min(100%, 48rem);
-    max-height: calc(100dvh - 3rem);
-  }
-
   .ai-box {
     right: 1.75rem;
     top: auto;
@@ -1630,61 +1342,6 @@ ul.why { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ca-spotlight { animation: none; }
-}
-
-/* ===== PART-2 VIP OPENING ANIMATION ===== */
-.ca-opener {
-  position: fixed; inset: 0; z-index: 120;
-  display: grid; place-items: center; padding: 1rem; text-align: center;
-  color: #fff; cursor: pointer;
-  background: radial-gradient(circle at 50% 35%, rgba(232, 89, 12, .35), rgba(22, 38, 124, .92) 55%, rgba(6, 13, 54, .97) 95%);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  animation: fadeBg .25s ease both;
-}
-.ca-opener[hidden] { display: none; }
-.ca-op-card {
-  position: relative; width: min(100%, 22rem);
-  padding: 1.5rem 1.2rem 1.35rem; border-radius: 24px;
-  background: linear-gradient(155deg, #132378, #0a1450);
-  border: 2px solid #ffc83d;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, .55), 0 0 28px rgba(255, 200, 61, .28);
-  animation: panelSpringIn .38s cubic-bezier(.16, 1, .3, 1) both;
-}
-.ca-op-badge {
-  display: inline-block; padding: .2rem .75rem; border-radius: 999px;
-  background: linear-gradient(180deg, #ffd866, #ffb703); color: #141b4d;
-  font: 800 .74rem/1.2 var(--body); margin-bottom: .65rem;
-}
-.ca-op-icon {
-  width: 4.2rem; height: 4.2rem; margin: 0 auto .5rem; border-radius: 50%;
-  display: grid; place-items: center; font-size: 2.2rem;
-  background: radial-gradient(circle, rgba(255, 212, 94, .28), rgba(232, 89, 12, .22));
-  border: 2px solid rgba(255, 212, 94, .75);
-  animation: vipPulse 1.5s ease-in-out infinite;
-}
-.ca-op-title {
-  color: #ffd45e; font: 800 1.25rem/1.35 var(--head);
-  margin-bottom: .25rem;
-}
-.ca-op-sub {
-  color: #e2e8ff; font-size: .88rem; line-height: 1.45;
-  margin-bottom: .95rem;
-}
-.ca-op-bar {
-  height: .45rem; border-radius: 999px;
-  background: rgba(255, 255, 255, .16); overflow: hidden;
-}
-.ca-op-bar i {
-  display: block; height: 100%;
-  background: linear-gradient(90deg, #ffd45e, #ff7b29, #ffd45e);
-  transform-origin: left;
-  animation: barFill 1.25s linear both;
-}
-.ca-op-skip {
-  margin-top: .65rem; font-size: .76rem; color: #b7c6ff;
-}
-@media (prefers-reduced-motion: reduce) {
-  .ca-opener, .ca-op-card, .ca-op-icon, .ca-op-bar i { animation: none !important; }
 }
 </style>
 <script type="application/ld+json">
@@ -1899,7 +1556,7 @@ ul.why { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
           <div><b>100%</b><span>फ्री</span></div>
         </div>
        
-        <button type="button" class="openNotesBtn btn glow-red">📥 अभी फ्री डाउनलोड करें</button>
+        <a class="btn glow-red" href="notes.html">📥 अभी फ्री डाउनलोड करें</a>
         <p class="promo-steps">1️⃣ कोर्स चुनें &nbsp;→&nbsp; 2️⃣ PDF डाउनलोड करें</p>
       </div>
     </section>
@@ -1918,7 +1575,7 @@ ul.why { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
         <span class="ca-tag-chip">🎯 परीक्षा रिवीज़न पैक</span>
       </div>
       <div class="ca-grid" style="grid-template-columns: 1fr; max-width: 24rem;">
-        <button type="button" class="ca-btn vip" id="caOpenFolderBtn">📂 करंट अफेयर फ़ोल्डर खोलें (भाग-1 व भाग-2)</button>
+        <a class="ca-btn vip" href="notes.html">📂 करंट अफेयर फ़ोल्डर खोलें (भाग-1 व भाग-2)</a>
       </div>
       <p class="ca-foot-note">🏆 लेज़र क्लासेज़ झालावाड़ · REET, CET, BSTC, पटवारी, VDO व राजस्थान पुलिस विशेष</p>
     </section>
@@ -2089,7 +1746,6 @@ ul.why { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
       <details><summary>फीस और किस्तों (Installment) की क्या सुविधा है?</summary><p>कोर्स के अनुसार उचित फीस रखी गई है। विस्तृत जानकारी के लिए आप हमें WhatsApp या कॉल कर सकते हैं।</p></details>
     </section>
 
-
   </main>
 
   <footer>
@@ -2162,50 +1818,6 @@ ul.why { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
   <img id="ibig" src="" alt="">
 </div>
 
-<!-- INTRO ANIMATION (popup se pehle) -->
-<div id="intro" class="intro" hidden aria-hidden="true">
-  <div class="intro-box">
-    <span class="sp s1">✦</span><span class="sp s2">✦</span><span class="sp s3">✦</span><span class="sp s4">✦</span><span class="sp s5">✦</span>
-    <div class="intro-folder">📂</div>
-    <div class="intro-text">🎁 फ्री स्टडी मटेरियल खुल रहा है...😊</div>
-    <div class="intro-bar"><i></i></div>
-    <div class="intro-skip">टैप करके सीधे खोलें</div>
-  </div>
-</div>
-
-<!-- PART-2 (501-1000) OPENING ANIMATION -->
-<div id="caPart2Opener" class="ca-opener" hidden aria-hidden="true">
-  <div class="ca-op-card">
-    <span class="ca-op-badge">⚡ VIP सिलेक्शन बूस्टर</span>
-    <div class="ca-op-icon">🔥</div>
-    <div class="ca-op-title">भाग-2: प्रश्न 501 से 1000</div>
-    <div class="ca-op-sub">राजस्थान करंट अफेयर PDF तैयार हो रही है...</div>
-    <div class="ca-op-bar"><i></i></div>
-    <div class="ca-op-skip">टैप करके तुरंत खोलें</div>
-  </div>
-</div>
-
-<!-- NOTES & SYLLABUS POPUP -->
-<div id="notesModal" class="vmodal" hidden role="dialog" aria-modal="true" aria-label="फ्री सिलेबस, मॉडल टेस्ट पेपर और बुक्स">
-  <button class="vclose" aria-label="बंद करें">✕</button>
-  <div class="notes-panel">
-    <div class="np-head">
-      <span class="np-grab"></span>
-      <span class="np-kicker">🎁 100% फ्री</span>
-      <div class="np-mode" role="tablist" aria-label="श्रेणी चुनें">
-        <button type="button" class="np-mbtn" id="npModeTest" aria-selected="true">📄 फ्री सिलेबस और टेस्ट पेपर</button>
-        <button type="button" class="np-mbtn" id="npModeBook" aria-selected="false">📚 फ्री बुक और नोट्स</button>
-      </div>
-    </div>
-    <div class="np-tabs" id="npTabs" role="tablist"></div>
-    <div class="np-body" id="npBody"></div>
-    <div class="np-foot">
-      <a class="np-fb tg" href="https://t.me/Laserclasses01" target="_blank" rel="noopener">✈️ Telegram चैनल ज्वाइन करें</a>
-      <a class="np-fb wa2" id="npWa" href="#" target="_blank" rel="noopener">💬 WhatsApp पर जानकारी पाएं</a>
-    </div>
-  </div>
-</div>
-
 <!-- WHATSAPP POPUP (naam + exam) -->
 <div id="waModal" class="vmodal" hidden role="dialog" aria-modal="true" aria-label="WhatsApp पर जानकारी पाएं">
   <button class="vclose" aria-label="बंद करें">✕</button>
@@ -2224,7 +1836,7 @@ ul.why { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
 </div>
 
 <!-- FLOATING FREE NOTES BUTTON -->
-<button type="button" class="openNotesBtn fab-notes" aria-label="फ्री नोट्स, सिलेबस और टेस्ट पेपर"><span class="fab-ic">📂</span><span class="fab-tx">फ्री नोट्स</span></button>
+<a class="fab-notes" href="notes.html" aria-label="फ्री नोट्स, सिलेबस और टेस्ट पेपर"><span class="fab-ic">📂</span><span class="fab-tx">फ्री नोट्स</span></a>
 
 <!-- FLOATING WHATSAPP (desktop) -->
 <a class="wa openWaBtn" href="https://wa.me/918875472511?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%B8%E0%A4%B0%2C%20%E0%A4%AE%E0%A5%88%E0%A4%82%20Laser%20Classes%20%E0%A4%95%E0%A5%80%20%E0%A4%B5%E0%A5%87%E0%A4%AC%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%9F%20%E0%A4%B8%E0%A5%87%20%E0%A4%86%E0%A4%AF%E0%A4%BE%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%95%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%B8%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%94%E0%A4%B0%20%E0%A4%AB%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%A1%E0%A5%87%E0%A4%AE%E0%A5%8B%20%E0%A4%95%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%B8%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener" aria-label="WhatsApp पर बात करें">
@@ -2261,7 +1873,6 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
   var fab = document.querySelector(".fab-notes");
   if (!fab) return;
   var hero = document.querySelector(".hero");
-  // Purana #contact section footer me shift ho chuka hai.
   var contact = document.getElementById("footer-contact-heading");
   if (!hero || !contact) return;
 
@@ -2337,492 +1948,6 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
   });
   modal.addEventListener("click", function (e) { if (e.target === modal || e.target.classList.contains("vclose")) close(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
-})();
-
-/* Current Affairs folder (भाग-1 व भाग-2) opening animation on button click */
-(function () {
-  var opener = document.getElementById("caPart2Opener");
-  var folderBtn = document.getElementById("caOpenFolderBtn");
-  if (!opener || !folderBtn) return;
-  var bar = opener.querySelector(".ca-op-bar i");
-  var titleEl = opener.querySelector(".ca-op-title");
-  var subEl = opener.querySelector(".ca-op-sub");
-  var timer = null;
-  var shouldOpenFolder = false;
-
-  if (titleEl) titleEl.textContent = "राजस्थान करंट अफेयर (भाग-1 व भाग-2)";
-  if (subEl) subEl.textContent = "करंट अफेयर फ़ोल्डर खुल रहा है...";
-
-  function finishOpenFolder() {
-    if (timer) { clearTimeout(timer); timer = null; }
-    opener.hidden = true;
-    opener.setAttribute("aria-hidden", "true");
-    if (!shouldOpenFolder) return;
-    shouldOpenFolder = false;
-    if (typeof window.LC_OPEN_BOOK_FOLDER === "function") {
-      window.LC_OPEN_BOOK_FOLDER(0);
-    }
-  }
-
-  folderBtn.addEventListener("click", function (e) {
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    shouldOpenFolder = true;
-    opener.hidden = false;
-    opener.setAttribute("aria-hidden", "false");
-    if (bar) {
-      bar.style.animation = "none";
-      void bar.offsetWidth;
-      bar.style.animation = "barFill 1.2s linear both";
-    }
-    if (timer) clearTimeout(timer);
-    timer = setTimeout(finishOpenFolder, 1200);
-  });
-
-  opener.addEventListener("click", finishOpenFolder);
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !opener.hidden) finishOpenFolder();
-  });
-})();
-
-/* Notes popup: intro animation (2 sec) + 2 main buttons (Syllabus/Test & Books) */
-(function () {
-  var modal = document.getElementById("notesModal"), intro = document.getElementById("intro");
-  if (!modal) return;
-  var panel = modal.querySelector(".notes-panel");
-  var tabsBox = document.getElementById("npTabs"), body = document.getElementById("npBody");
-  var btnTest = document.getElementById("npModeTest"), btnBook = document.getElementById("npModeBook");
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
-  var INTRO_MS = 2000;
-  var activeMode = "test"; /* "test" = सिलेबस व टेस्ट | "book" = बुक्स */
-
-  /* 1. सिलेबस और मॉडल टेस्ट पेपर की लिस्ट */
-  var COURSES = [
-    /* REET: Level 1 aur Level 2 alag, dono ke apne syllabus; model papers (15) dono mein same */
-    { name: "REET", i: "📚", c: "#1d4ed8", levels: [
-      { n: "REET Level 1", tests: "pdf/reet/test/", syl: [
-        ["REET Level 1st Mains Syllabus", "pdf/reet/level1-mains-syllabus.pdf"],
-        ["REET Level 1st Pre Syllabus", "pdf/reet/level1-pre-syllabus.pdf"] ] },
-      { n: "REET Level 2", tests: "pdf/reet/testlevel2/", syl: [
-        ["REET Level 2 Mains Syllabus", "pdf/reet/level2-mains-syllabus.pdf"],
-        ["REET Level 2 Pre Syllabus", "pdf/reet/level2-pre-syllabus.pdf"] ] } ] },
-    { name: "BSTC", i: "🎓", c: "#15803d", tests: "pdf/bstc/test/", syl: [["BSTC सिलेबस", "pdf/bstc/syllabus.pdf"]] },
-    /* CET: 2 level. Har level ka apna syllabus aur apne 15 test */
-    { name: "CET", i: "📋", c: "#d9480f", levels: [
-      { n: "12+ Level", tests: "pdf/cet/12th/test/", syl: [["CET 12+ Level सिलेबस", "pdf/cet/12th/syllabus.pdf"]] },
-      { n: "Graduation Level", tests: "pdf/cet/graduation/test/", syl: [["CET Graduation Level सिलेबस", "pdf/cet/graduation/syllabus.pdf"]] } ] },
-    { name: "VDO", i: "🏛️", c: "#7e22ce", tests: "pdf/vdo/test/", syl: [["VDO सिलेबस", "pdf/vdo/syllabus.pdf"]] },
-    { name: "Raj. Police", i: "🛡️", c: "#c51d38", tests: "pdf/rj-police/test/", syl: [["राजस्थान पुलिस सिलेबस", "pdf/rj-police/syllabus.pdf"]] },
-    { name: "LDC", i: "🗂️", c: "#0e7490", tests: "pdf/ldc/test/", syl: [["राजस्थान LDC सिलेबस", "pdf/ldc/syllabus.pdf"]] },
-    { name: "PTET", i: "🏫", c: "#b45309", tests: "pdf/ptet/test/", syl: [["राजस्थान PTET सिलेबस", "pdf/ptet/syllabus.pdf"]] },
-    { name: "4th Grade", i: "📝", c: "#be185d", tests: "pdf/4th-grade/test/", syl: [["राजस्थान 4th Grade सिलेबस", "pdf/4th-grade/syllabus.pdf"]] },
-    { name: "पटवारी", i: "📜", c: "#4d7c0f", tests: "pdf/patwari/test/", syl: [["राजस्थान पटवारी सिलेबस", "pdf/patwari/syllabus.pdf"]] }
-  ];
-
-  /* 2. बुक्स / नोट्स फ़ोल्डर्स (1 रो में 2 फ़ोल्डर) */
-  var BOOK_FOLDERS = [
-    {
-      id: "rj_current_affairs",
-      name: "राजस्थान करंट अफेयर",
-      icon: "🔥",
-      color: "#e8590c",
-      desc: "501–1000 VIP पैक व 1–500 प्रश्न",
-      files: [
-        { title: "📘 भाग-1: प्रश्न 1 से 500 — राजस्थान करंट अफेयर PDF", sub: "शुरुआती 500 प्रश्नों का संपूर्ण संग्रह · लेज़र क्लासेज़ झालावाड़", file: "pdf/books/current-affairs/rajasthan-ca-1-500.pdf" },
-        { title: "🔥 भाग-2 (VIP): प्रश्न 501 से 1000 — सिलेक्शन बूस्टर PDF", sub: "500 के बाद के अगले 500 अति-महत्वपूर्ण प्रश्न · लेज़र क्लासेज़ झालावाड़", file: "pdf/books/current-affairs/rajasthan-ca-501-1000.pdf" }
-      ]
-    },
-    {
-      id: "hindi",
-      name: "हिन्दी",
-      icon: "📕",
-      color: "#c51d38",
-      desc: "सामान्य हिन्दी व व्याकरण",
-      files: [
-        { title: "Theory Book — सामान्य हिन्दी ", sub: "मनीष कुलारिया सर · लेज़र क्लासेज़", file: "pdf/books/hindi/Book.pdf" },
-        { title: "PDF 2 — संधि, समास, उपसर्ग-प्रत्यय व पर्यायवाची", sub: "महत्वपूर्ण प्रश्न व अभ्यास", file: "pdf/books/hindi/pdf2.pdf" }
-      ]
-    },
-    {
-      id: "rj_geography",
-      name: "राजस्थान भूगोल",
-      icon: "🗺️",
-      color: "#15803d",
-      desc: "भौतिक प्रदेश, जलवायु व नदियाँ",
-      files: [
-        { title: "Theory Book — राजस्थान भूगोल", sub: "अपडेटेड सिलेबस अनुसार", file: "pdf/books/rj-geography/Book.pdf" },
-        { title: "PDF 2 — राजस्थान भूगोल प्रैक्टिस व तथ्य", sub: "परीक्षा उपयोगी संग्रह", file: "pdf/books/rj-geography/pdf2.pdf" }
-      ]
-    },
-    {
-      id: "rj_history",
-      name: "राजस्थान इतिहास",
-      icon: "🏰",
-      color: "#d9480f",
-      desc: "सभ्यताएँ, राजवंश व 1857 क्रांति",
-      files: [
-        { title: "Theory Book — राजस्थान इतिहास", sub: "मनीष कुलारिया सर · लेज़र क्लासेज़", file: "pdf/books/rj-history/Book.pdf" },
-        { title: "राजस्थान प्राचीन इतिहास (जनपद, सभ्यताएँ, अभिलेख व राजवंश", sub: "REET, CET, BSTC व पुलिस के लिए", file: "pdf/books/rj-history/pdf1.pdf" , canDownload: true}
-      ]
-    },
-    {
-      id: "rj_culture",
-      name: "राजस्थान कला व संस्कृति",
-      icon: "🎭",
-      color: "#7e22ce",
-      desc: "लोकदेवता, मेले, दुर्ग व संगीत",
-      files: [
-        { title: "theory Book — कला व संस्कृति", sub: "मनीष कुलारिया सर · लेज़र क्लासेज़", file: "pdf/books/rj-culture/Book.pdf" },
-        { title: "संपूर्ण अध्याय नोट्स व ट्रिक्स", sub: "वन-लाइनर व रिवीज़न PDF", file: "pdf/books/rj-culture/pdf1.pdf" }
-      ]
-    },
-    {
-      id: "computer",
-      name: "कंप्यूटर",
-      icon: "💻",
-      color: "#0e7490",
-      desc: "बेसिक, MS Office, नेटवर्किंग व सुरक्षा",
-      files: [
-        { title: "Theory Book — कंप्यूटर सामान्य ज्ञान नोट्स", sub: "मनीष कुलारिया सर · लेज़र क्लासेज़", file: "pdf/books/computer/Book.pdf" },
-        { title: "PDF 2 — इंटरनेट, शॉर्टकट कीज़ व MCQ", sub: "CET व पटवारी विशेष", file: "pdf/books/computer/pdf2.pdf" }
-      ]
-    },
-    {
-      id: "polity",
-      name: "राजनीति / पॉलिटी",
-      icon: "⚖️",
-      color: "#1d4ed8",
-      desc: "भारतीय संविधान व राजस्थान राजव्यवस्था",
-      files: [
-        { title: "Theory Book — संविधान व राजव्यवस्था नोट्स", sub: " मनीष कुलारिया सर · लेज़र क्लासेज़", file: "pdf/books/polity/Book.pdf" },
-        { title: "PDF 2 — राज्यपाल, मुख्यमंत्री, पंचायती राज व आयोग", sub: "राजस्थान पॉलिटी विशेष", file: "pdf/books/polity/pdf2.pdf" }
-      ]
-    },
-    {
-      id: "teaching_aptitude",
-      name: "शिक्षण अभिरुचि",
-      icon: "🧠",
-      color: "#0f766e",
-      desc: "शिक्षण अभिवृत्ति व अभिरुचि नोट्स",
-      files: [
-        { title: "Theory Book — शिक्षण अभिरुचि नोट्स", sub: "लेज़र क्लासेज़ झालावाड़ · BSTC व REET विशेष", file: "pdf/books/teaching-aptitude/Book.pdf" }
-      ]
-    }
-  ];
-
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text) e.textContent = text;
-    return e;
-  }
-  function link(cls, href, i) {
-    var a = el("a", cls);
-    a.href = href; a.rel = "noopener";
-    if (IS_MOBILE) {
-      a.addEventListener("click", function (e) { e.preventDefault(); openPdf(href, a.title || a.textContent); });
-    } else { a.target = "_blank"; }
-    a.style.setProperty("--i", i);
-    return a;
-  }
-
-  /* ---- Mobile PDF viewer ---- */
-  var PDFJS_BASE = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
-  var pdfLibPromise = null;
-  function loadPdfJs() {
-    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
-    if (pdfLibPromise) return pdfLibPromise;
-    pdfLibPromise = new Promise(function (res, rej) {
-      var s = document.createElement("script");
-      s.src = PDFJS_BASE + "pdf.min.js";
-      s.onload = function () { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + "pdf.worker.min.js"; res(window.pdfjsLib); };
-      s.onerror = function () { pdfLibPromise = null; rej(new Error("pdfjs load failed")); };
-      document.head.appendChild(s);
-    });
-    return pdfLibPromise;
-  }
-  var pv = null;
-  function buildViewer() {
-    var st = document.createElement("style");
-    st.textContent =
-      "#pdfv{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;background:#3a3d46}" +
-      "#pdfv[hidden]{display:none}" +
-      "#pdfv .pv-bar{display:flex;align-items:center;gap:.5rem;padding:.6rem .75rem;background:#0a1450;color:#fff}" +
-      "#pdfv .pv-x{flex:none;width:2.4rem;height:2.4rem;border:0;border-radius:50%;background:#fff;color:#0a1450;font-size:1.1rem;cursor:pointer}" +
-      "#pdfv .pv-t{flex:1;min-width:0;font:600 .9rem/1.3 system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
-      "#pdfv .pv-dl{flex:none;display:inline-flex;align-items:center;gap:.3rem;padding:.55rem .9rem;border-radius:999px;background:#ffc83d;color:#0a1450;font:800 .9rem system-ui,sans-serif;text-decoration:none}" +
-      "#pdfv .pv-dl[hidden]{display:none}" +
-      "#pdfv .pv-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:.5rem}" +
-      "#pdfv canvas{display:block;width:100%;height:auto;margin:0 auto .5rem;background:#fff;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.45);image-rendering:auto}" +
-      "#pdfv .pv-msg{color:#fff;text-align:center;padding:2rem 1rem;font:600 1rem/1.6 system-ui,sans-serif}";
-    document.head.appendChild(st);
-    var v = el("div"); v.id = "pdfv"; v.hidden = true; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true");
-    var bar = el("div", "pv-bar");
-    var x = el("button", "pv-x", "✕"); x.type = "button"; x.setAttribute("aria-label", "बंद करें");
-    var t = el("div", "pv-t");
-    var dl = el("a", "pv-dl", "⬇ Download");
-    var body = el("div", "pv-body");
-    bar.appendChild(x); bar.appendChild(t); bar.appendChild(dl);
-    v.appendChild(bar); v.appendChild(body);
-    document.body.appendChild(v);
-    x.addEventListener("click", closePdf);
-    pv = { root: v, title: t, dl: dl, body: body, token: 0 };
-  }
-  function closePdf() { if (!pv) return; pv.token++; pv.root.hidden = true; pv.body.innerHTML = ""; document.documentElement.style.overflow = ""; }
-  function openPdf(href, title, allowDownload) {
-    if (!pv) buildViewer();
-    var tok = ++pv.token;
-    var file = href.split("/").pop();
-    pv.title.textContent = title || file;
-    if (allowDownload === false) {
-      pv.dl.hidden = true;
-      pv.dl.removeAttribute("href");
-      pv.dl.removeAttribute("download");
-    } else {
-      pv.dl.hidden = false;
-      pv.dl.href = href;
-      pv.dl.setAttribute("download", file);
-    }
-    pv.body.innerHTML = ""; pv.body.scrollTop = 0;
-    pv.body.appendChild(el("div", "pv-msg", "⏳ PDF खुल रही है..."));
-    pv.root.hidden = false;
-    document.documentElement.style.overflow = "hidden";
-    function fail() {
-      if (tok !== pv.token) return;
-      pv.body.innerHTML = "";
-      pv.body.appendChild(el("div", "pv-msg", "PDF यहाँ नहीं खुल पाई। ऊपर Download बटन दबाकर डाउनलोड करें।"));
-    }
-    loadPdfJs().then(function (lib) { return lib.getDocument(href).promise; }).then(function (doc) {
-      if (tok !== pv.token) return;
-      pv.body.innerHTML = "";
-      var chain = Promise.resolve();
-      for (var n = 1; n <= doc.numPages; n++) (function (n) {
-        chain = chain.then(function () {
-          if (tok !== pv.token) return;
-          return doc.getPage(n).then(function (page) {
-            if (tok !== pv.token) return;
-            var base = page.getViewport({ scale: 1 });
-            var fitScale = (pv.body.clientWidth - 16) / base.width;
-            var dprBoost = Math.min(window.devicePixelRatio || 1, 2.5);
-            var safeScale = Math.min(fitScale * dprBoost, 3.0);
-            var vp = page.getViewport({ scale: safeScale });
-            var c = document.createElement("canvas");
-            c.width = vp.width; c.height = vp.height;
-            pv.body.appendChild(c);
-            return page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
-          });
-        });
-      })(n);
-      return chain;
-    }).catch(fail);
-  }
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && pv && !pv.root.hidden) closePdf(); });
-
-  var currentIdx = 0;
-  var currentFolderIdx = null;
-
-  function showFolderFiles(fIdx) {
-    currentFolderIdx = fIdx;
-    var fld = BOOK_FOLDERS[fIdx];
-    if (!fld) { showBooks(); return; }
-    panel.style.setProperty("--cc", fld.color || "#7e22ce");
-    var w = document.getElementById("npWa");
-    if (w) {
-      w.href = window.LC_WA("नमस्ते सर, मुझे " + fld.name + " के नोट्स / PDF की जानकारी चाहिए।");
-      w.textContent = "💬 " + fld.name + " की जानकारी WhatsApp पर पाएं";
-    }
-    body.innerHTML = "";
-    body.scrollTop = 0;
-
-    var crumb = el("div", "np-crumb");
-    var backBtn = el("button", "np-back", "← सभी फ़ोल्डर देखें");
-    backBtn.type = "button";
-    backBtn.addEventListener("click", showBooks);
-    crumb.appendChild(backBtn);
-    crumb.appendChild(el("span", "np-path", "फ्री बुक और नोट्स › " + fld.name));
-    body.appendChild(crumb);
-
-    var lbl = el("div", "np-label");
-    lbl.appendChild(el("span", "", fld.icon + " " + fld.name + " — PDF फ़ाइलें"));
-    lbl.appendChild(el("span", "np-badge-cnt", fld.files.length + " PDF"));
-    body.appendChild(lbl);
-    body.appendChild(el("div", "np-hint", "👇 PDF पढ़ने के लिए किसी भी कार्ड पर टैप करें"));
-
-    var list = el("div", "np-list");
-    fld.files.forEach(function (item, k) {
-      var a = el("a", "np-row");
-      a.href = "#";
-      a.title = item.title;
-      a.style.setProperty("--cc", fld.color || "#7e22ce");
-      a.style.setProperty("--i", k);
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        openPdf(item.file, item.title, false);
-      });
-      a.appendChild(el("span", "np-pdf", "PDF " + (k + 1)));
-      var wrap = el("span", "t");
-      wrap.appendChild(el("strong", "", item.title));
-      if (item.sub) {
-        var sub = el("span", "", item.sub);
-        sub.style.cssText = "display:block;font-size:.78rem;font-weight:500;color:var(--soft);margin-top:.15rem;";
-        wrap.appendChild(sub);
-      }
-      a.appendChild(wrap);
-      a.appendChild(el("span", "np-go", "👁"));
-      list.appendChild(a);
-    });
-    body.appendChild(list);
-  }
-
-  function showBooks() {
-    activeMode = "book";
-    currentFolderIdx = null;
-    if (btnTest) btnTest.setAttribute("aria-selected", "false");
-    if (btnBook) btnBook.setAttribute("aria-selected", "true");
-    tabsBox.style.display = "none";
-    panel.style.setProperty("--cc", "#7e22ce");
-    var w = document.getElementById("npWa");
-    if (w) {
-      w.href = window.LC_WA("नमस्ते सर, मुझे Laser Classes की फ्री बुक और नोट्स की जानकारी चाहिए।");
-      w.textContent = "💬 फ्री बुक और नोट्स की जानकारी WhatsApp पर पाएं";
-    }
-    body.innerHTML = "";
-    body.scrollTop = 0;
-
-    var lbl = el("div", "np-label");
-    lbl.appendChild(el("span", "", "📂 विषयवार फ़ोल्डर चुनें"));
-    lbl.appendChild(el("span", "np-badge-cnt", BOOK_FOLDERS.length + " फ़ोल्डर"));
-    body.appendChild(lbl);
-    body.appendChild(el("div", "np-hint", "👇 किसी भी फ़ोल्डर पर क्लिक करके अंदर की PDF फ़ाइलें देखें"));
-
-    var fgrid = el("div", "np-fgrid");
-    BOOK_FOLDERS.forEach(function (fld, k) {
-      var isVip = fld.id === "rj_current_affairs";
-      var card = el("button", isVip ? "np-fcard is-vip" : "np-fcard");
-      card.type = "button";
-      card.style.setProperty("--fc", fld.color);
-      card.style.setProperty("--i", k);
-      if (isVip) card.appendChild(el("span", "np-fvip-tag", "🔥 VIP 501–1000"));
-      card.appendChild(el("span", "np-fic", fld.icon));
-      card.appendChild(el("span", "np-fname", fld.name));
-      card.appendChild(el("span", "np-fsub", fld.desc));
-      card.appendChild(el("span", "np-fmeta", fld.files.length + " PDF उपलब्ध"));
-      card.addEventListener("click", function () { showFolderFiles(k); });
-      fgrid.appendChild(card);
-    });
-    body.appendChild(fgrid);
-  }
-
-  function show(idx, lv) {
-    activeMode = "test";
-    currentIdx = idx;
-    if (btnTest) btnTest.setAttribute("aria-selected", "true");
-    if (btnBook) btnBook.setAttribute("aria-selected", "false");
-    tabsBox.style.display = "";
-
-    var c = COURSES[idx];
-    lv = lv || 0;
-    var d = c.levels ? c.levels[lv] : c;
-    var title = c.levels ? c.name + " " + d.n : c.name;
-    panel.style.setProperty("--cc", c.c);
-    var w = document.getElementById("npWa");
-    if (w) {
-      w.href = window.LC_WA("नमस्ते सर, मुझे " + title + " की जानकारी और फ्री डेमो क्लास चाहिए।");
-      w.textContent = "💬 " + title + " की जानकारी WhatsApp पर पाएं";
-    }
-    Array.prototype.forEach.call(tabsBox.children, function (t, k) { t.setAttribute("aria-selected", k === idx ? "true" : "false"); });
-    body.innerHTML = "";
-    body.scrollTop = 0;
-
-    if (c.levels) {
-      body.appendChild(el("div", "np-label", "🎯 अपना लेवल चुनें"));
-      var lvBox = el("div", "np-levels");
-      c.levels.forEach(function (x, k) {
-        var b = el("button", "np-level", x.n);
-        b.type = "button";
-        b.setAttribute("aria-pressed", k === lv ? "true" : "false");
-        b.addEventListener("click", function () { show(idx, k); });
-        lvBox.appendChild(b);
-      });
-      body.appendChild(lvBox);
-    }
-
-    body.appendChild(el("div", "np-label", "📄 " + title + " सिलेबस"));
-    var list = el("div", "np-list");
-    d.syl.forEach(function (x, k) {
-      var a = link("np-row", x[1], k);
-      a.title = x[0];
-      a.appendChild(el("span", "np-pdf", "PDF"));
-      a.appendChild(el("span", "t", x[0]));
-      a.appendChild(el("span", "np-go", "⬇"));
-      list.appendChild(a);
-    });
-    body.appendChild(list);
-
-    body.appendChild(el("div", "np-label", "📝 " + title + " मॉडल टेस्ट पेपर (15)"));
-    body.appendChild(el("div", "np-hint", IS_MOBILE ? "👇 नंबर पर टैप करें, टेस्ट पेपर PDF खुल जाएगा, पसंद आए तो डाउनलोड करें" : "👇 नंबर पर टैप करें, टेस्ट पेपर PDF खुल जाएगा"));
-    var grid = el("div", "np-grid");
-    for (var n = 1; n <= 15; n++) {
-      var a = link("np-chip", d.tests + "paper" + n + ".pdf", n + 1);
-      a.textContent = n;
-      a.title = title + " मॉडल टेस्ट पेपर " + n;
-      a.setAttribute("aria-label", title + " मॉडल टेस्ट पेपर " + n);
-      grid.appendChild(a);
-    }
-    body.appendChild(grid);
-  }
-
-  window.LC_OPEN_BOOK_FOLDER = function (fIdx) {
-    if (opening) { opening = false; clearTimeout(timer); if (intro) intro.hidden = true; }
-    modal.hidden = false;
-    showBooks();
-    if (typeof fIdx === "number" && BOOK_FOLDERS[fIdx]) {
-      setTimeout(function () { showFolderFiles(fIdx); }, 40);
-    }
-  };
-
-  if (btnTest) btnTest.addEventListener("click", function () { show(currentIdx); });
-  if (btnBook) btnBook.addEventListener("click", showBooks);
-
-  COURSES.forEach(function (c, i) {
-    var t = el("button", "np-tab");
-    t.appendChild(el("span", "np-ti", c.i)); t.appendChild(el("span", "np-tn", c.name));
-    t.type = "button"; t.setAttribute("role", "tab");
-    t.style.setProperty("--tc", c.c);
-    t.style.setProperty("--i", i);
-    t.addEventListener("click", function () { show(i); });
-    tabsBox.appendChild(t);
-  });
-  show(0);
-
-  var timer = null, opening = false;
-  function reveal() {
-    if (!opening) return;
-    opening = false; clearTimeout(timer);
-    if (intro) intro.hidden = true;
-    modal.hidden = false;
-  }
-  function open(e) {
-    if (e) e.preventDefault();
-    if (opening) return;
-    var d = parseInt(this && this.dataset ? this.dataset.course : "", 10);
-    if (!isNaN(d) && COURSES[d]) show(d);
-    else if (activeMode === "book") showBooks();
-    else show(currentIdx);
-    if (reduce || !intro) { modal.hidden = false; return; }
-    opening = true;
-    intro.hidden = false;
-    timer = setTimeout(reveal, INTRO_MS);
-  }
-  document.querySelectorAll(".openNotesBtn").forEach(function (b) { b.addEventListener("click", open); });
-  if (intro) intro.addEventListener("click", reveal);
-  modal.addEventListener("click", function (e) { if (e.target === modal || e.target.classList.contains("vclose")) modal.hidden = true; });
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape") return;
-    if (opening) { opening = false; clearTimeout(timer); if (intro) intro.hidden = true; }
-    modal.hidden = true;
-  });
 })();
 
 /* Scroll reveal + stats counter */
@@ -2951,8 +2076,6 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     c.appendChild(who);
     c.appendChild(el("p", "rc-text", "“" + d.text + "”"));
 
-    // Owner's reply is stored as a `reply` string field on this same review document.
-    // Firestore public-read rules for approved reviews allow visitors to receive it.
     var replyText = typeof d.reply === "string" ? d.reply.trim() : "";
     if (replyText) {
       var replyBox = el("div", "rc-reply");
@@ -3120,8 +2243,6 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     });
   }
 
-  // Public visitor UI only. Admin reply controls were removed because a PIN in
-  // browser JavaScript is visible to every visitor and is not secure authentication.
   function enhanceCard(card) {
     initAvatar(card);
     setupReadMore(card);
@@ -3240,59 +2361,51 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     if (hint) hint.classList.remove("show");
   }
 
-  var _logFs = null, _logDb = null;
-  // Privacy-first default: chatbot messages are processed in the browser only.
-  // Do not store visitor questions unless a clear consent flow and retention policy are added.
   function logQuerySilently() { return; }
 
   var KB = [
     {
       id: "hindi_pdf",
       keys: ["हिंदी की पीडीएफ", "हिन्दी की पीडीएफ", "हिंदी पीडीएफ", "हिन्दी पीडीएफ", "hindi pdf", "hindi ki pdf", "हिंदी नोट्स", "हिन्दी नोट्स", "हिंदी बुक", "हिन्दी बुक"],
-      ans: "📕 हिन्दी फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके हिन्दी की PDF डाउनलोड करो:",
+      ans: "📕 हिन्दी फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके हिन्दी की PDF देखें:",
       acts: [
         { label: "📂 हिन्दी फ़ोल्डर खोलें", fn: "openBookFolder0" },
-        { label: "⬇ हिन्दी PDF 1 डाउनलोड करें", href: "pdf/books/hindi/pdf1.pdf", pdf: true },
         { label: "⬇ हिन्दी PDF 2 डाउनलोड करें", href: "pdf/books/hindi/pdf2.pdf", pdf: true }
       ]
     },
     {
       id: "geography_pdf",
       keys: ["ज्योग्राफी की पीडीएफ", "ज्योग्राफी पीडीएफ", "भूगोल की पीडीएफ", "भूगोल पीडीएफ", "राजस्थान भूगोल की पीडीएफ", "geography pdf", "bhugol pdf", "भूगोल नोट्स", "ज्योग्राफी नोट्स", "भूगोल बुक", "ज्योग्राफी बुक"],
-      ans: "🗺️ राजस्थान भूगोल (ज्योग्राफी) फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके भूगोल (ज्योग्राफी) की PDF डाउनलोड करो:",
+      ans: "🗺️ राजस्थान भूगोल (ज्योग्राफी) फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके भूगोल की PDF देखें:",
       acts: [
         { label: "📂 राजस्थान भूगोल फ़ोल्डर खोलें", fn: "openBookFolder1" },
-        { label: "⬇ भूगोल PDF 1 डाउनलोड करें", href: "pdf/books/rj-geography/pdf1.pdf", pdf: true },
         { label: "⬇ भूगोल PDF 2 डाउनलोड करें", href: "pdf/books/rj-geography/pdf2.pdf", pdf: true }
       ]
     },
     {
       id: "history_pdf",
       keys: ["इतिहास की पीडीएफ", "इतिहास पीडीएफ", "हिस्ट्री की पीडीएफ", "हिस्ट्री पीडीएफ", "राजस्थान इतिहास की पीडीएफ", "history pdf", "itihas pdf", "इतिहास नोट्स", "हिस्ट्री नोट्स", "इतिहास बुक", "हिस्ट्री बुक"],
-      ans: "🏰 राजस्थान इतिहास (हिस्ट्री) फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके इतिहास (हिस्ट्री) की PDF डाउनलोड करो:",
+      ans: "🏰 राजस्थान इतिहास (हिस्ट्री) फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके इतिहास की PDF देखें:",
       acts: [
         { label: "📂 राजस्थान इतिहास फ़ोल्डर खोलें", fn: "openBookFolder2" },
-        { label: "⬇ इतिहास PDF 1 डाउनलोड करें", href: "pdf/books/rj-history/pdf1.pdf", pdf: true },
-        { label: "⬇ इतिहास PDF 2 डाउनलोड करें", href: "pdf/books/rj-history/pdf2.pdf", pdf: true }
+        { label: "⬇ इतिहास नोट्स PDF डाउनलोड करें", href: "pdf/books/rj-history/pdf1.pdf", pdf: true }
       ]
     },
     {
       id: "culture_pdf",
       keys: ["कला संस्कृति की पीडीएफ", "कला और संस्कृति की पीडीएफ", "संस्कृति की पीडीएफ", "कल्चर की पीडीएफ", "कल्चर पीडीएफ", "culture pdf", "sanskriti pdf", "संस्कृति नोट्स", "कल्चर नोट्स"],
-      ans: "🎭 राजस्थान कला व संस्कृति (कल्चर) फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके कला व संस्कृति की PDF डाउनलोड करो:",
+      ans: "🎭 राजस्थान कला व संस्कृति (कल्चर) फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके कला व संस्कृति की PDF देखें:",
       acts: [
         { label: "📂 कला व संस्कृति फ़ोल्डर खोलें", fn: "openBookFolder3" },
-        { label: "⬇ संस्कृति PDF 1 डाउनलोड करें", href: "pdf/books/rj-culture/pdf1.pdf", pdf: true },
-        { label: "⬇ संस्कृति PDF 2 डाउनलोड करें", href: "pdf/books/rj-culture/pdf2.pdf", pdf: true }
+        { label: "⬇ संस्कृति नोट्स PDF डाउनलोड करें", href: "pdf/books/rj-culture/pdf1.pdf", pdf: true }
       ]
     },
     {
       id: "computer_pdf",
       keys: ["कंप्यूटर की पीडीएफ", "कंप्यूटर पीडीएफ", "कम्प्यूटर की पीडीएफ", "computer pdf", "कंप्यूटर नोट्स", "कंप्यूटर बुक"],
-      ans: "💻 कंप्यूटर फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके कंप्यूटर की PDF डाउनलोड करो:",
+      ans: "💻 कंप्यूटर फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके कंप्यूटर की PDF देखें:",
       acts: [
         { label: "📂 कंप्यूटर फ़ोल्डर खोलें", fn: "openBookFolder4" },
-        { label: "⬇ कंप्यूटर PDF 1 डाउनलोड करें", href: "pdf/books/computer/pdf1.pdf", pdf: true },
         { label: "⬇ कंप्यूटर PDF 2 डाउनलोड करें", href: "pdf/books/computer/pdf2.pdf", pdf: true }
       ]
     },
@@ -3304,63 +2417,68 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
         "करंट जीके", "current gk", "500 mcq", "500mcq", "current mcq", "curunt mcq",
         "2nd part", "second part", "भाग 2", "भाग-2", "भाग 1", "भाग-1", "1st part", "first part"
       ],
-      ans: "🔥 राजस्थान करंट अफेयर महा-सीरीज़ (भाग-1: 1–500 व भाग-2 VIP: 501–1000 MCQ) यहाँ उपलब्ध है! नीचे क्लिक करके सीधे PDF डाउनलोड करें:",
+      ans: "🔥 राजस्थान करंट अफेयर महा-सीरीज़ (भाग-1: 1–500 व भाग-2 VIP: 501–1000 MCQ) स्टडी लाइब्रेरी में उपलब्ध है:",
       acts: [
-        { label: "📘 भाग-1: प्रश्न 1–500 PDF", href: "pdf/books/current-affairs/rajasthan-ca-1-500.pdf", pdf: true },
-        { label: "⚡ भाग-2: प्रश्न 501–1000 PDF", href: "pdf/books/current-affairs/rajasthan-ca-501-1000.pdf", pdf: true },
-        { label: "📂 करंट अफेयर फ़ोल्डर खोलें", fn: "openBookFolder0" }
+        { label: "📂 करंट अफेयर फ़ोल्डर खोलें", fn: "openBookFolder0" },
+        { label: "⚡ भाग-2: प्रश्न 501–1000 PDF", href: "pdf/books/current-affairs/rajasthan-ca-501-1000.pdf", pdf: true }
       ]
     },
     {
       id: "polity_pdf",
       keys: ["पॉलिटी की पीडीएफ", "पॉलिटी पीडीएफ", "राजनीति की पीडीएफ", "राजनीति पीडीएफ", "संविधान की पीडीएफ", "polity pdf", "पॉलिटी नोट्स", "राजनीति नोट्स"],
-      ans: "⚖️ राजनीति / पॉलिटी फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके राजनीति / पॉलिटी की PDF डाउनलोड करो:",
+      ans: "⚖️ राजनीति / पॉलिटी फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके राजनीति / पॉलिटी की PDF देखें:",
       acts: [
         { label: "📂 राजनीति / पॉलिटी फ़ोल्डर खोलें", fn: "openBookFolder5" },
-        { label: "⬇ पॉलिटी PDF 1 डाउनलोड करें", href: "pdf/books/polity/pdf1.pdf", pdf: true },
         { label: "⬇ पॉलिटी PDF 2 डाउनलोड करें", href: "pdf/books/polity/pdf2.pdf", pdf: true }
       ]
     },
     {
       id: "who_are_you",
       keys: ["tum kon", "tum kaun", "kon ho", "kaun ho", "naam kya", "tera naam", "apna naam", "who are you", "what is your name", "kya ho tum", "bot ho", "ai ho", "insan ho"],
-      ans: "मैं 'Laser Sahayak' हूँ — Laser Classes Jhalawar का स्मार्ट सहायक! 🤖\nमैं न तो इंसान हूँ और न ही कोई भारी-भरकम रोबोट, बस यहाँ आपकी मदद के लिए हाज़िर हूँ। कोर्स, नोट्स, सिलेबस, डेमो क्लास या पढ़ाई से जुड़ी कोई भी बात पूछिए!",
+      ans: "मैं 'Laser Sahayak' हूँ — Laser Classes Jhalawar का स्मार्ट सहायक! 🤖
+मैं न तो इंसान हूँ और न ही कोई भारी-भरकम रोबोट, बस यहाँ आपकी मदद के लिए हाज़िर हूँ। कोर्स, नोट्स, सिलेबस, डेमो क्लास या पढ़ाई से जुड़ी कोई भी बात पूछिए!",
       acts: [{ label: "📚 कोर्स देखें", href: "#courses" }, { label: "📂 फ्री नोट्स", fn: "openNotes" }]
     },
     {
       id: "greeting_how_are_you",
       keys: ["kaise ho", "kese ho", "kesa h", "kaisa h", "kya haal", "haal chaal", "how are you", "thik ho", "theek ho", "badiya ho", "mast ho"],
-      ans: "मैं बिल्कुल बढ़िया हूँ! 😊 उम्मीद है आप भी अच्छे होंगे और अपनी तैयारी कर रहे होंगे या आपकी तैयारी अच्छी चल रही होगी।\nबताइए, आज क्या पढ़ रहे हैं या कोचिंग से जुड़ी क्या जानकारी चाहिए?",
+      ans: "मैं बिल्कुल बढ़िया हूँ! 😊 उम्मीद है आप भी अच्छे होंगे और अपनी तैयारी कर रहे होंगे या आपकी तैयारी अच्छी चल रही होगी।
+बताइए, आज क्या पढ़ रहे हैं या कोचिंग से जुड़ी क्या जानकारी चाहिए?",
       acts: [{ label: "📂 फ्री नोट्स", fn: "openNotes" }, { label: "💬 WhatsApp करें", fn: "openWa" }]
     },
     {
       id: "hello",
       keys: ["hi", "hello", "hey", "hii", "helo", "नमस्ते", "namaste", "namaskar", "प्रणाम", "ram ram", "राम राम", "jai hind", "जय हिन्द", "good morning", "good afternoon", "good evening", "good night"],
-      ans: "नमस्ते! 🙏 मैं Laser Sahayak हूँ।\nआप कोचिंग से जुड़ा कोई भी सवाल पूछ सकते हैं।",
+      ans: "नमस्ते! 🙏 मैं Laser Sahayak हूँ।
+आप कोचिंग से जुड़ा कोई भी सवाल पूछ सकते हैं।",
       acts: [{ label: "📂 फ्री नोट्स", fn: "openNotes" }, { label: "💬 WhatsApp करें", fn: "openWa" }]
     },
     {
       id: "fun_masti",
       keys: ["maja", "masti", "maje", "mazak", "mzak", "bore", "bor", "boring", "joke", "jokes", "hasao", "हंसाओ", "thak", "thak gaya", "thak gai", "neend", "नींद", "pagal", "bhoot", "chudail", "gf", "bf", "pyar", "love", "shaadi", "shadi"],
-      ans: "😄 हाहा! पढ़ाई के बीच हल्की-फुल्की मस्ती भी ज़रूरी है, वरना दिमाग गर्म हो जाता है!\nलेकिन ध्यान रहे—मस्ती अपनी जगह और सिलेबस अपनी जगह। मन करे तो अभी एक मॉडल पेपर या नोट्स देख लो, दिमाग तरोताज़ा हो जाएगा!",
+      ans: "😄 हाहा! पढ़ाई के बीच हल्की-फुल्की मस्ती भी ज़रूरी है, वरना दिमाग गर्म हो जाता है!
+लेकिन ध्यान रहे—मस्ती अपनी जगह और सिलेबस अपनी जगह। मन करे तो अभी एक मॉडल पेपर या नोट्स देख लो, दिमाग तरोताज़ा हो जाएगा!",
       acts: [{ label: "📝 मॉडल टेस्ट पेपर खोलें", fn: "openNotes" }, { label: "🎯 मोटिवेशन लें", href: "#results" }]
     },
     {
       id: "khana_paani_age",
       keys: ["khana", "खाना", "pani", "पानी", "chai", "चाय", "umra", "umar", "age", "kitne saal", "kaha rehte", "कहाँ रहते", "ghar", "घर"],
-      ans: "☕ मैं तो बिजली और कोड से चलता हूँ, मुझे चाय-खाने की ज़रूरत नहीं पड़ती—हाँ, आपका चाय का कप ज़रूर तैयार रखिए ताकि पढ़ने में नींद न आए! 😄\nमैं Laser Classes Jhalawar की वेबसाइट पर रहता हूँ।",
+      ans: "☕ मैं तो बिजली और कोड से चलता हूँ, मुझे चाय-खाने की ज़रूरत नहीं पड़ती—हाँ, आपका चाय का कप ज़रूर तैयार रखिए ताकि पढ़ने में नींद न आए! 😄
+मैं Laser Classes Jhalawar की वेबसाइट पर रहता हूँ।",
       acts: [{ label: "📍 कोचिंग का पता", href: "#footer-contact-heading" }]
     },
     {
       id: "exam_dar_syllabus_tension",
       keys: ["dar", "डर", "tension", "टेंशन", "yaad nahi", "याद नहीं", "bhool jata", "भूल जाता", "bhool jati", "कैसे याद", "kaise yaad", "syllabus bahut", "टाइम नहीं", "time kam"],
-      ans: "💪 परीक्षा से पहले हल्की घबराहट सबको होती है, यह इस बात का सबूत है कि आप सीरियस हैं!\nरोज़ थोड़ा-थोड़ा पढ़ें, रिवीज़न करते रहें और हर रविवार OMR टेस्ट ज़रूर दें—डर अपने आप गायब हो जाएगा।",
+      ans: "💪 परीक्षा से पहले हल्की घबराहट सबको होती है, यह इस बात का सबूत है कि आप सीरियस हैं!
+रोज़ थोड़ा-थोड़ा पढ़ें, रिवीज़न करते रहें और हर रविवार OMR टेस्ट ज़रूर दें—डर अपने आप गायब हो जाएगा।",
       acts: [{ label: "📝 रविवार टेस्ट व पेपर", fn: "openNotes" }, { label: "💬 सर से बात करें", fn: "openWa" }]
     },
     {
       id: "motivation_job",
       keys: ["selection", "pass", "topper", "rank", "नौकरी", "job", "sarkari", "सरकारी", "motivation", "मोटिवेशन", "padhai", "पढ़ाई", "mehnat", "मेहनत", "safalta", "सफलता"],
-      ans: "🔥 सरकारी नौकरी का सपना मेहनत, अनुशासन और सही मार्गदर्शन से पूरा होता है!\nLaser Classes Jhalawar में रोज़ाना क्लास, अपडेटेड नोट्स और हर रविवार OMR टेस्ट के साथ आपकी तैयारी को मजबूत बनाया जाता है।",
+      ans: "🔥 सरकारी नौकरी का सपना मेहनत, अनुशासन और सही मार्गदर्शन से पूरा होता है!
+Laser Classes Jhalawar में रोज़ाना क्लास, अपडेटेड नोट्स और हर रविवार OMR टेस्ट के साथ आपकी तैयारी को मजबूत बनाया जाता है।",
       acts: [{ label: "🎯 डेमो क्लास लें", fn: "openWa" }, { label: "🏆 चयनित विद्यार्थी", href: "#results" }]
     },
     {
@@ -3372,7 +2490,8 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     {
       id: "ras",
       keys: ["ras", "आरएएस", "आर.ए.एस", "ras foundation", "ras फाउंडेशन", "rpsc ras"],
-      ans: "🏛️ Laser Classes Jhalawar में RAS (फाउंडेशन बैच) के लिए Prelims + Mains का संपूर्ण मार्गदर्शन उपलब्ध है।\nनए बैच, समय और 3 दिन की फ्री डेमो क्लास की जानकारी के लिए आप सीधे WhatsApp या कॉल कर सकते हैं।",
+      ans: "🏛️ Laser Classes Jhalawar में RAS (फाउंडेशन बैच) के लिए Prelims + Mains का संपूर्ण मार्गदर्शन उपलब्ध है।
+नए बैच, समय और 3 दिन की फ्री डेमो क्लास की जानकारी के लिए आप सीधे WhatsApp या कॉल कर सकते हैं।",
       acts: [{ label: "💬 RAS बैच की जानकारी लें", fn: "openWa" }, { label: "📞 कॉल करें", href: "tel:+918875472511" }]
     },
     {
@@ -3480,41 +2599,53 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     {
       id: "whatsapp",
       keys: ["whatsapp", "वाट्सएप", "व्हाट्सएप", "वॉट्सऐप", "message", "मैसेज", "बात", "chat", "sampark", "संपर्क", "contact"],
-      ans: "💬 WhatsApp करने का बहुत आसान तरीका:\n1️⃣ स्क्रीन पर नीचे दाईं तरफ हरे रंग का 'WhatsApp' बटन (जिस पर 'फ्री डेमो' लिखा है) दिख रहा होगा — उस पर क्लिक करें।\n2️⃣ एक छोटा पॉपअप खुलेगा — वहाँ बॉक्स में अपना नाम लिखें।\n3️⃣ नीचे दी गई लिस्ट में से अपनी परीक्षा/कोर्स (जैसे REET, BSTC, CET, पुलिस आदि) चुनें।\n4️⃣ अब 'WhatsApp पर भेजें' बटन दबाएँ — आपका मैसेज अपने आप बनकर सीधे सर के WhatsApp (88754 72511) पर खुल जाएगा!",
+      ans: "💬 WhatsApp करने का बहुत आसान तरीका:
+1️⃣ स्क्रीन पर नीचे दाईं तरफ हरे रंग का 'WhatsApp' बटन (जिस पर 'फ्री डेमो' लिखा है) दिख रहा होगा — उस पर क्लिक करें।
+2️⃣ एक छोटा पॉपअप खुलेगा — वहाँ बॉक्स में अपना नाम लिखें।
+3️⃣ नीचे दी गई लिस्ट में से अपनी परीक्षा/कोर्स (जैसे REET, BSTC, CET, पुलिस आदि) चुनें।
+4️⃣ अब 'WhatsApp पर भेजें' बटन दबाएँ — आपका मैसेज अपने आप बनकर सीधे सर के WhatsApp (88754 72511) पर खुल जाएगा!",
       acts: [{ label: "💬 अभी WhatsApp पॉपअप खोलें", fn: "openWa" }]
     },
     {
       id: "free_books",
       keys: ["free book", "free books", "फ्री बुक", "फ्री बुक्स", "मुफ्त बुक", "मुफ्त किताब", "फ्री किताब", "book", "books", "बुक", "बुक्स", "किताब", "किताबें", "pustak", "पुस्तक"],
-      ans: "📚 Laser Classes Jhalawar की फ्री बुक्स और स्टडी नोट्स यहाँ से देखें/डाउनलोड करें:\n• राजस्थान सामान्य ज्ञान (इतिहास, कला-संस्कृति व भूगोल) बुक\n• सामान्य हिन्दी व्याकरण एवं शिक्षण विधियाँ बुक\n• रीज़निंग एवं गणित प्रैक्टिस बुक\n• पर्यावरण अध्ययन, विज्ञान एवं करंट अफेयर्स बुक\n\nनीचे '📚 बुक्स / नोट्स खोलें' बटन दबाकर आप सीधे बुक्स वाला सेक्शन खोल सकते हैं, या किसी भी PDF पर क्लिक करके डाउनलोड कर सकते हैं:",
+      ans: "📚 Laser Classes Jhalawar की डिजिटल स्टडी लाइब्रेरी में सभी विषयों की फ्री बुक्स और नोट्स उपलब्ध हैं। नीचे क्लिक करके लाइब्रेरी खोलें:",
       acts: [
-        { label: "📚 बुक्स / नोट्स खोलें", fn: "openBooks" },
-        { label: "📄 राजस्थान GK बुक PDF", href: "pdf/books/rajasthan-gk-book.pdf", pdf: true },
-        { label: "📄 हिन्दी बुक PDF", href: "pdf/books/hindi-book.pdf", pdf: true },
+        { label: "📚 डिजिटल स्टडी लाइब्रेरी खोलें", fn: "openBooks" },
         { label: "📂 पूरा स्टडी मटेरियल", fn: "openNotes" }
       ]
     },
     {
       id: "notes_syllabus",
       keys: ["notes", "नोट्स", "नोट", "pdf", "पीडीएफ", "download", "डाउनलोड", "syllabus", "सिलेबस", "model", "मॉडल", "paper", "पेपर", "books", "बुक", "बुक्स", "material", "मटेरियल", "study"],
-      ans: "📥 फ्री नोट्स, सिलेबस और 150 मॉडल टेस्ट पेपर डाउनलोड करने की पूरी प्रक्रिया:\n1️⃣ पेज पर '🎁 फ्री स्टडी मटेरियल' वाले कार्ड पर जाएँ (या स्क्रीन पर दाईं तरफ उछलते हुए गोल नारंगी/लाल '📂 फ्री नोट्स' बटन पर टैप करें)।\n2️⃣ पॉपअप खुलने पर ऊपर 2 बटन दिखेंगे:\n   • बाएँ (Left): '📄 सिलेबस और टेस्ट पेपर' — यहाँ अपना कोर्स (REET, BSTC, CET, VDO, पुलिस आदि) चुनें, सिलेबस PDF और 1 से 15 नंबर तक के मॉडल टेस्ट पेपर खुल जाएँगे।\n   • दाएँ (Right): '📚 बुक्स / नोट्स' — यहाँ क्लिक करके आप कोचिंग की बुक्स PDF देख सकते हैं।\n3️⃣ किसी भी PDF पर टैप करें — मोबाइल में ऊपर '⬇ Download' बटन से सीधे फ़ोन में सेव हो जाएगी (बिल्कुल 100% फ्री)!",
+      ans: "📥 फ्री नोट्स, सिलेबस और 150 मॉडल टेस्ट पेपर देखने/डाउनलोड करने के लिए नीचे क्लिक करके हमारी डिजिटल स्टडी लाइब्रेरी खोलें:",
       acts: [
+        { label: "📂 डिजिटल स्टडी लाइब्रेरी खोलें", fn: "openNotes" },
         { label: "📄 CET सिलेबस", href: "pdf/cet/12th/syllabus.pdf", pdf: true },
         { label: "📄 REET सिलेबस", href: "pdf/reet/level1-pre-syllabus.pdf", pdf: true },
-        { label: "📄 BSTC सिलेबस", href: "pdf/bstc/syllabus.pdf", pdf: true },
-        { label: "📂 पूरा फ्री नोट्स पॉपअप", fn: "openNotes" }
+        { label: "📄 BSTC सिलेबस", href: "pdf/bstc/syllabus.pdf", pdf: true }
       ]
     },
     {
       id: "courses",
       keys: ["courses", "कोर्स", "बैच", "batch", "tayari", "तैयारी", "si"],
-      ans: "📚 Laser Classes Jhalawar में इन परीक्षाओं के बैच चलते हैं:\n• BSTC एवं PTET प्रवेश परीक्षा विशेष\n• REET एवं शिक्षक ग्रेड 1, 2, 3\n• CET (12+ व Graduation Level), पटवारी, SI, VDO\n• राजस्थान पुलिस एवं 4th Grade (चतुर्थ श्रेणी)\n• RAS फाउंडेशन बैच (Prelims + Mains)\n\nसुबह और शाम दोनों पारियों में नए बैच उपलब्ध हैं।",
+      ans: "📚 Laser Classes Jhalawar में इन परीक्षाओं के बैच चलते हैं:
+• BSTC एवं PTET प्रवेश परीक्षा विशेष
+• REET एवं शिक्षक ग्रेड 1, 2, 3
+• CET (12+ व Graduation Level), पटवारी, SI, VDO
+• राजस्थान पुलिस एवं 4th Grade (चतुर्थ श्रेणी)
+• RAS फाउंडेशन बैच (Prelims + Mains)
+
+सुबह और शाम दोनों पारियों में नए बैच उपलब्ध हैं।",
       acts: [{ label: "📚 कोर्स सेक्शन देखें", href: "#courses" }, { label: "💬 बैच की जानकारी लें", fn: "openWa" }]
     },
     {
       id: "demo_admission",
       keys: ["demo", "डेमो", "free class", "फ्री क्लास", "trial", "ट्रायल", "admission", "एडमिशन", "प्रवेश", "join", "जॉइन"],
-      ans: "🎯 एडमिशन और 3 दिन की फ्री डेमो क्लास की प्रक्रिया:\n1️⃣ पहले नीचे दिए WhatsApp या कॉल बटन (88754 72511) से संपर्क करें।\n2️⃣ सीधे संस्थान आकर 3 दिन की बिल्कुल फ्री डेमो क्लास लें और पढ़ाने का तरीका परखें।\n3️⃣ संतुष्ट होने पर ऑफ़िस में फीस जमा कर अपना एडमिशन पक्का करें और क्लास, रविवार OMR टेस्ट व मोबाइल ऐप शुरू करें।",
+      ans: "🎯 एडमिशन और 3 दिन की फ्री डेमो क्लास की प्रक्रिया:
+1️⃣ पहले नीचे दिए WhatsApp या कॉल बटन (88754 72511) से संपर्क करें।
+2️⃣ सीधे संस्थान आकर 3 दिन की बिल्कुल फ्री डेमो क्लास लें और पढ़ाने का तरीका परखें।
+3️⃣ संतुष्ट होने पर ऑफ़िस में फीस जमा कर अपना एडमिशन पक्का करें और क्लास, रविवार OMR टेस्ट व मोबाइल ऐप शुरू करें।",
       acts: [{ label: "📝 एडमिशन स्टेप्स देखें", href: "#admission" }, { label: "💬 डेमो क्लास बुक करें", fn: "openWa" }]
     },
     {
@@ -3526,7 +2657,9 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     {
       id: "app_online",
       keys: ["app", "ऐप", "mobile app", "मोबाइल ऐप", "play store", "प्ले स्टोर", "online", "ऑनलाइन", "telegram", "टेलीग्राम", "youtube", "यूट्यूब"],
-      ans: "📱 ऑनलाइन पढ़ाई और अपडेट्स के लिए:\n• हमारा आधिकारिक मोबाइल ऐप Google Play Store पर उपलब्ध है (जहाँ ऑनलाइन मॉक टेस्ट और स्टडी मटेरियल मिलता है)।\n• डेली क्विज़ और PDF अपडेट के लिए हमारा Telegram चैनल (@Laserclasses01) ज्वाइन करें।",
+      ans: "📱 ऑनलाइन पढ़ाई और अपडेट्स के लिए:
+• हमारा आधिकारिक मोबाइल ऐप Google Play Store पर उपलब्ध है (जहाँ ऑनलाइन मॉक टेस्ट और स्टडी मटेरियल मिलता है)।
+• डेली क्विज़ और PDF अपडेट के लिए हमारा Telegram चैनल (@Laserclasses01) ज्वाइन करें।",
       acts: [
         { label: "▶️ Play Store से ऐप लें", href: "https://play.google.com/store/apps/details?id=com.hkfywo.mrblyu", ext: true },
         { label: "✈️ Telegram ज्वाइन करें", href: "https://t.me/Laserclasses01", ext: true }
@@ -3535,19 +2668,32 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     {
       id: "reviews",
       keys: ["review", "रिव्यू", "rating", "रेटिंग", "feedback", "राय", "comment"],
-      ans: "⭐ वेबसाइट पर अपना रिव्यू लिखने का तरीका:\n1️⃣ पेज पर 'विद्यार्थियों की राय' (#reviews) सेक्शन में जाएँ।\n2️⃣ वहाँ नारंगी रंग का '✍️ रिव्यू लिखें' बटन दबाएँ।\n3️⃣ अपना नाम, बैच, स्टार रेटिंग (1 से 5) और अनुभव लिखकर 'रिव्यू भेजें' पर क्लिक करें — आपका रिव्यू तुरंत वेबसाइट पर जुड़ जाएगा!",
+      ans: "⭐ वेबसाइट पर अपना रिव्यू लिखने का तरीका:
+1️⃣ पेज पर 'विद्यार्थियों की राय' (#reviews) सेक्शन में जाएँ।
+2️⃣ वहाँ नारंगी रंग का '✍️ रिव्यू लिखें' बटन दबाएँ।
+3️⃣ अपना नाम, बैच, स्टार रेटिंग (1 से 5) और अनुभव लिखकर 'रिव्यू भेजें' पर क्लिक करें — आपका रिव्यू तुरंत वेबसाइट पर जुड़ जाएगा!",
       acts: [{ label: "⭐ रिव्यू सेक्शन पर जाएँ", href: "#reviews" }]
     },
     {
       id: "teachers",
       keys: ["teachers", "शिक्षक", "सर", "sir", "faculty", "फैकल्टी", "manish", "मनीष", "hariom", "हरिओम", "bhupendra", "भूपेंद्र"],
-      ans: "👨‍🏫 Laser Classes की अनुभवी फैकल्टी टीम:\n• मनीष कुलारिया सर (Founder & सामान्य हिन्दी)\n• आर. एस. सिसोदिया सर (संविधान एवं राजव्यवस्था)\n• लोकेश गुर्जर सर (रीज़निंग एवं गणित)\n• नवीन सुमन सर (राजस्थान इतिहास)\n• मनोज मेरोठा सर (राजस्थान भूगोल)\n• हरिओम सुमन सर (राजस्थान कला और संस्कृति)\n• दुर्गालाल राठोर सर (संस्कृत), सुष्मिता मैम (भारत का भूगोल), भानूप्रताप सिंह सर (कंप्यूटर) और लखन राठोर सर (विज्ञान)।",
+      ans: "👨‍🏫 Laser Classes की अनुभवी फैकल्टी टीम:
+• मनीष कुलारिया सर (Founder & सामान्य हिन्दी)
+• आर. एस. सिसोदिया सर (संविधान एवं राजव्यवस्था)
+• लोकेश गुर्जर सर (रीज़निंग एवं गणित)
+• नवीन सुमन सर (राजस्थान इतिहास)
+• मनोज मेरोठा सर (राजस्थान भूगोल)
+• हरिओम सुमन सर (राजस्थान कला और संस्कृति)
+• दुर्गालाल राठोर सर (संस्कृत), सुष्मिता मैम (भारत का भूगोल), भानूप्रताप सिंह सर (कंप्यूटर) और लखन राठोर सर (विज्ञान)।",
       acts: [{ label: "👨‍🏫 सभी शिक्षक देखें", href: "#teachers" }]
     },
     {
       id: "address_time",
       keys: ["address", "पता", "location", "लोकेशन", "kahan", "कहाँ", "कहां", "timing", "समय", "कब", "phone", "number", "नंबर", "call", "कॉल", "office", "ऑफ़िस"],
-      ans: "📍 संस्थान का पता और संपर्क जानकारी:\n• पता: यूनियन बैंक के सामने, तांगा अड्डा, मंगलपुरा, झालावाड़ (राजस्थान)\n• फ़ोन नंबर: 88754 72511, 92521 20834\n• ऑफ़िस समय: सुबह 7:00 बजे से शाम 7:00 बजे तक (रविवार: केवल टेस्ट एवं डाउट सत्र)",
+      ans: "📍 संस्थान का पता और संपर्क जानकारी:
+• पता: यूनियन बैंक के सामने, तांगा अड्डा, मंगलपुरा, झालावाड़ (राजस्थान)
+• फ़ोन नंबर: 88754 72511, 92521 20834
+• ऑफ़िस समय: सुबह 7:00 बजे से शाम 7:00 बजे तक (रविवार: केवल टेस्ट एवं डाउट सत्र)",
       acts: [{ label: "📞 अभी कॉल करें", href: "tel:+918875472511" }, { label: "📍 संपर्क व मैप देखें", href: "#footer-contact-heading" }]
     },
     {
@@ -3557,6 +2703,7 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
       acts: [{ label: "💬 WhatsApp पर फीस पूछें", fn: "openWa" }, { label: "📞 कॉल करें", href: "tel:+918875472511" }]
     }
   ];
+
   function addMsg(text, who, acts) {
     var row = document.createElement("div");
     row.className = "ai-row " + who;
@@ -3576,10 +2723,6 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
       var bar = document.createElement("div");
       bar.className = "ai-act";
       acts.forEach(function (a) {
-        var courseMap = {
-          openReetNotes: 0, openBstcNotes: 1, openCetNotes: 2, openVdoNotes: 3,
-          openPoliceNotes: 4, openLdcNotes: 5, openPtetNotes: 6, open4thNotes: 7, openPatwariNotes: 8
-        };
         if (a.fn) {
           var b = document.createElement("button");
           b.type = "button"; b.textContent = a.label;
@@ -3588,28 +2731,8 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
             if (a.fn === "openWa") {
               var wb = document.querySelector(".openWaBtn");
               if (wb) wb.click();
-            } else if (a.fn && a.fn.indexOf("openBookFolder") === 0) {
-              var fNum = parseInt(a.fn.replace("openBookFolder", ""), 10);
-              if (typeof window.LC_OPEN_BOOK_FOLDER === "function") {
-                window.LC_OPEN_BOOK_FOLDER(fNum);
-              } else {
-                var nbF = document.querySelector(".openNotesBtn");
-                if (nbF) nbF.click();
-              }
-            } else if (a.fn === "openBooks") {
-              if (typeof window.LC_OPEN_BOOK_FOLDER === "function") {
-                window.LC_OPEN_BOOK_FOLDER(null);
-              } else {
-                var nbBooks = document.querySelector(".openNotesBtn");
-                if (nbBooks) nbBooks.click();
-              }
-            } else if (a.fn === "openNotes") {
-              var nb = document.querySelector(".openNotesBtn");
-              if (nb) nb.click();
-            } else if (Object.prototype.hasOwnProperty.call(courseMap, a.fn)) {
-              var cIdx = courseMap[a.fn];
-              var targetBtn = document.querySelector('.pc.openNotesBtn[data-course="' + cIdx + '"]') || document.querySelector(".openNotesBtn");
-              if (targetBtn) targetBtn.click();
+            } else {
+              window.location.href = "notes.html";
             }
           });
           bar.appendChild(b);
@@ -3723,7 +2846,7 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     var m = rawText.match(/(?:मेरा\s*नाम|mera\s*naam|my\s*name\s*is|naam\s*hai|naam\s*h|मैं|mai|me|mein|i\s*am|im)\s+([ऀ-ॿa-zA-Z]+(?:\s+[ऀ-ॿa-zA-Z]+)?)/i);
     if (!m || !m[1]) return "";
     var candidate = m[1]
-      .replace(/(हूँ|हूं|है|हैं|hu|hoon|hai|hain|h|hun|aur|और|bhi|भी|se|से|ka|का|ki|की|ke|के).*$/i, "")
+      .replace(/\b(हूँ|हूं|है|हैं|hu|hoon|hai|hain|h|hun|aur|और|bhi|भी|se|से|ka|का|ki|की|ke|के)\b.*$/i, "")
       .trim();
     var nonNames = ["kya", "क्या", "kaise", "कैसे", "kaha", "कहाँ", "keha", "theek", "thik", "ठीक", "bore", "bored", "khush", "ready", "taiyar"];
     if (!candidate || nonNames.indexOf(candidate.toLowerCase()) !== -1) return "";
@@ -3832,7 +2955,8 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     box.hidden = false;
     if (!greeted) {
       greeted = true;
-      addMsg("नमस्ते! 🙏 मैं Laser Sahayak हूँ।\nआप कोचिंग से जुड़ा कोई भी सवाल पूछ सकते हैं।", "bot");
+      addMsg("नमस्ते! 🙏 मैं Laser Sahayak हूँ।
+आप कोचिंग से जुड़ा कोई भी सवाल पूछ सकते हैं।", "bot");
     }
   }
 
