@@ -237,7 +237,7 @@ function openPdf(href,title,dl){
     return lib.getDocument({url:href,cMapUrl:PDFJS+"cmaps/",cMapPacked:true,standardFontDataUrl:PDFJS+"standard_fonts/"}).promise;
   }).then(function(doc){
     if(my!==tok)return;lpB.innerHTML="";
-    var chain=Promise.resolve(),n=Math.min(doc.numPages,100);
+    var chain=Promise.resolve(),n=Math.min(doc.numPages,200);
     for(var p=1;p<=n;p++)(function(pn){
       chain=chain.then(function(){
         if(my!==tok)return;
