@@ -190,47 +190,6 @@ header#siteHeader.scrolled { box-shadow: 0 4px 14px rgba(15, 31, 102, 0.08); }
 .btn:hover { box-shadow: 0 1px 1px rgba(255,255,255,.7) inset, 0 -6px 10px rgba(0,0,0,.08) inset, 0 10px 22px rgba(15,31,102,.26); }
 .ic { width: 1.35rem; height: 1.35rem; flex: none; }
 
-/* ===== News Ticker Banner (Current Affairs 501-1000) ===== */
-.attn-banner {
-  display: flex; align-items: center; gap: .55rem;
-  padding: .48rem .75rem .48rem .55rem; margin: .45rem 0 .55rem; border-radius: 12px; position: relative;
-  background: linear-gradient(90deg, #0a1450, #1f3bb3 55%, #0a1450);
-  border: 1.5px solid var(--mark);
-  color: #fff; font-weight: 700; overflow: hidden;
-  box-shadow: 0 6px 18px rgba(10, 20, 80, .2);
-}
-.attn-badge {
-  flex: none; display: inline-flex; align-items: center; gap: .25rem;
-  background: linear-gradient(180deg, #ffe07d, #ffc83d); color: #141b4d;
-  font: 800 .74rem/1.2 var(--body); padding: .24rem .62rem; border-radius: 8px;
-  white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.22);
-}
-.attn-marquee {
-  flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; position: relative;
-  text-decoration: none; color: #fff;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
-}
-.attn-track {
-  display: inline-flex; align-items: center; gap: 2.5rem;
-  width: max-content;
-  animation: newsTicker 19s linear infinite;
-}
-.attn-banner:hover .attn-track,
-.attn-banner:focus-within .attn-track { animation-play-state: paused; }
-.attn-track span {
-  display: inline-flex; align-items: center; gap: .45rem;
-  font-size: .88rem; line-height: 1.35; color: #fff;
-}
-.attn-track b { color: #ffd45e; font-weight: 800; }
-@keyframes newsTicker {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .attn-track { animation: none; white-space: normal; }
-  .attn-track span:last-child { display: none; }
-}
 
 /* ===== Hero ===== */
 .hero h1 { color: #fff; font-size: clamp(1.75rem, 7vw, 3.4rem); font-weight: 800; max-width: 20ch; }
@@ -839,28 +798,29 @@ ul.why { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
 
 /* ===== Free study card (final) ===== */
 .promo { padding: 0; margin: 1.5rem 0 .5rem; }
-.promo-box { background: linear-gradient(120deg, #ffe3c2, #ffd1dc 35%, #e2d4ff 70%, #cbeeff); background-size: 300% 300%; animation: promoShine 10s ease infinite; border: 3px solid #fff; border-radius: 18px; padding: 1.4rem 1rem; text-align: center; color: #3b1d5e; box-shadow: 0 12px 26px rgba(123,47,247,.18), 0 0 0 5px rgba(255,255,255,.6); }
-.promo-box .tag { margin-bottom: .6rem; background: #3b1d8f; color: #fff; font-size: .85rem; font-weight: 800; padding: .3rem .9rem; border-radius: 999px; }
-.promo-box h3 { font-size: 1.6rem; margin-bottom: .3rem; font-weight: 800; color: #3b1d8f; }
-.promo-sub { color: #3b1d5e; font-size: .98rem; line-height: 1.5; margin: 0 auto 1rem; max-width: 34rem; }
+.promo-box { background: linear-gradient(125deg, #2e0a63, #5b21b6 40%, #a21caf 75%, #e11d48); background-size: 250% 250%; animation: promoShine 8s ease infinite, promoGlow 2.6s ease-in-out infinite; border: 2.5px solid #ffc83d; border-radius: 18px; padding: 1.4rem 1rem; text-align: center; color: #fff; box-shadow: 0 14px 34px rgba(91,33,182,.45), 0 0 0 4px rgba(255,200,61,.25); }
+.promo-box .tag { margin-bottom: .6rem; background: linear-gradient(180deg, #ffe07d, #ffc83d); color: #2e0a63; border: 0; font-size: .85rem; font-weight: 800; padding: .3rem .9rem; border-radius: 999px; box-shadow: 0 0 14px rgba(255,200,61,.6); }
+.promo-box h3 { font-size: 1.6rem; margin-bottom: .3rem; font-weight: 800; color: #ffd45e; text-shadow: 0 0 18px rgba(255,200,61,.55); }
+.promo-sub { color: #f3e8ff; font-size: .98rem; line-height: 1.5; margin: 0 auto 1rem; max-width: 34rem; }
 .promo-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; max-width: 26rem; margin: 0 auto 1.1rem; }
-.promo-stats div { background: rgba(255,255,255,.75); border: 1px solid rgba(123,47,247,.35); border-radius: 12px; padding: .5rem .2rem; }
-.promo-stats b { display: block; font: 800 1.5rem/1.2 var(--head); color: #f72585; }
-.promo-stats span { font-size: .8rem; color: #3b1d5e; font-weight: 600; }
-.promo-pick { font-weight: 700; margin-bottom: .6rem; color: #3b1d5e; }
+.promo-stats div { background: rgba(255,255,255,.14); border: 1px solid rgba(255,212,94,.65); border-radius: 12px; padding: .5rem .2rem; }
+.promo-stats b { display: block; font: 800 1.5rem/1.2 var(--head); color: #ffd45e; text-shadow: 0 0 12px rgba(255,200,61,.5); }
+.promo-stats span { font-size: .8rem; color: #fff; font-weight: 600; }
+.promo-pick { font-weight: 700; margin-bottom: .6rem; color: #f3e8ff; }
 .promo-courses { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 1.2rem; }
 .pc { cursor: pointer; background: #fff; color: var(--c); border: 2px solid var(--c); font: 800 .95rem var(--body); padding: .5rem 1rem; border-radius: 999px; box-shadow: 0 5px 14px rgba(0,0,0,.35); transition: transform .15s ease; }
 .pc:hover { transform: translateY(-2px); }
 .pc:active { transform: scale(.95); }
-.promo-steps { margin-top: .9rem; font-size: .88rem; color: #3b1d5e; font-weight: 600; }
-.promo-box .btn.glow-red { font-size: 1.1rem; font-weight: 700; padding: .8rem 1.8rem; background: #fff; color: #f72585; border: 2px solid #f72585; justify-content: center; text-align: center; border-radius: 50px; cursor: pointer; animation: goldPulse 1.8s infinite ease-in-out; }
-.promo-box .btn.glow-red:hover { background: #fff5fa; }
+.promo-steps { margin-top: .9rem; font-size: .88rem; color: #f3e8ff; font-weight: 600; }
+.promo-box .btn.glow-red { font-size: 1.1rem; font-weight: 800; padding: .8rem 1.8rem; background: linear-gradient(180deg, #ffe07d, #ffb703); color: #2e0a63; border: 2px solid #fff; justify-content: center; text-align: center; border-radius: 50px; cursor: pointer; animation: goldPulse 1.8s infinite ease-in-out; }
+.promo-box .btn.glow-red:hover { background: #fff3c4; }
 .promo-box details.promo-more { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 0 auto .9rem; max-width: 34rem; text-align: center; }
-.promo-box details.promo-more summary { display: inline-block; font: 700 .9rem/1.4 var(--body); color: #3b1d8f; padding: .35rem .95rem; border-radius: 999px; background: rgba(59,29,143,.12); cursor: pointer; list-style: none; }
+.promo-box details.promo-more summary { display: inline-block; font: 700 .9rem/1.4 var(--body); color: #fff; padding: .35rem .95rem; border-radius: 999px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.4); cursor: pointer; list-style: none; }
 .promo-box details.promo-more summary::-webkit-details-marker { display: none; }
 .promo-box details.promo-more .promo-sub { padding-top: .6rem; font-size: .9rem; margin: 0; }
 @keyframes promoShine { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-@keyframes goldPulse { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(247,37,133,.5); } 70% { transform: scale(1.04); box-shadow: 0 0 0 14px rgba(247,37,133,0); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(247,37,133,0); } }
+@keyframes promoGlow { 0%,100% { box-shadow: 0 14px 34px rgba(91,33,182,.45), 0 0 0 4px rgba(255,200,61,.25); } 50% { box-shadow: 0 16px 40px rgba(225,29,72,.5), 0 0 24px 8px rgba(255,200,61,.55); } }
+@keyframes goldPulse { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,200,61,.65); } 70% { transform: scale(1.04); box-shadow: 0 0 0 14px rgba(255,200,61,0); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,200,61,0); } }
 @media (min-width: 48rem) { .promo-box { padding: 2rem 2.25rem; } .promo-box h3 { font-size: 1.9rem; } }
 @media (max-width: 47.99rem) {
   .promo-box { padding: 1rem .8rem; }
@@ -1383,14 +1343,6 @@ ul.why { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
 
 <div class="page">
 
-  <!-- NEWS TICKER BANNER -->
-  <div id="attnBanner" class="attn-banner" role="region" aria-label="ताज़ा सूचना">
-    <span class="attn-badge">🔥 ताज़ा अपडेट</span>
-    <a class="attn-marquee" href="#current-affairs-special">
-      <div class="attn-track">
-        <span>📢 राजस्थान करंट अफेयर <b>(प्रश्न 501 से 1000) का नेक्स्ट पार्ट (भाग-2 VIP PDF)</b> अब उपलब्ध है — <b>नीचे जाकर अभी फ्री डाउनलोड करें! 👇</b></span>
-        <span aria-hidden="true">📢 राजस्थान करंट अफेयर <b>(प्रश्न 501 से 1000) का नेक्स्ट पार्ट (भाग-2 VIP PDF)</b> अब उपलब्ध है — <b>नीचे जाकर अभी फ्री डाउनलोड करें! 👇</b></span>
-      </div>
     </a>
   </div>
 
@@ -2225,12 +2177,15 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
 <script>
 /* ===== Laser Sahayak: Website & Coaching Smart Assistant ===== */
 (function () {
-  var fab = document.getElementById("aiFab"), box = document.getElementById("aiBox");
+  var fab = document.getElementById("aiFab");
+  var box = document.getElementById("aiBox");
   var hint = document.getElementById("aiHint");
-  var closeBtn = document.getElementById("aiClose"), msgs = document.getElementById("aiMsgs");
-  var form = document.getElementById("aiForm"), input = document.getElementById("aiInput");
+  var closeBtn = document.getElementById("aiClose");
+  var msgs = document.getElementById("aiMsgs");
+  var form = document.getElementById("aiForm");
+  var input = document.getElementById("aiInput");
   var chips = document.getElementById("aiChips");
-  if (!fab || !box) return;
+  if (!fab || !box || !msgs || !form || !input) return;
 
   var MINI_AV_SVG = '<svg viewBox="0 0 40 40" fill="none" aria-hidden="true">' +
     '<line x1="20" y1="4" x2="20" y2="9.5" stroke="#0a1450" stroke-width="2.5" stroke-linecap="round"/>' +
@@ -2257,9 +2212,37 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     if (hint) hint.classList.remove("show");
   }
 
-  function logQuerySilently() { return; }
+  var WA = { label: "💬 WhatsApp पर सर से बात करें", fn: "openWa" };
+  var CALL = { label: "📞 कॉल करें", href: "tel:+918875472511" };
+  var EXAMS_L = { label: "📄 सिलेबस व टेस्ट पेपर", href: "notes.html#exams" };
+  var BOOKS_L = { label: "📚 फ्री बुक्स व नोट्स", href: "notes.html#books" };
 
-  var KB = [
+  var EX = [[/REET/, 0], [/BSTC/, 1], [/CET/, 2], [/VDO/, 3], [/पुलिस/, 4], [/LDC/, 5], [/PTET/, 6], [/4th/, 7], [/पटवारी/, 8]];
+  var BK = [[/करंट/, 0], [/हिन्दी|हिंदी/, 1], [/भूगोल/, 2], [/इतिहास/, 3], [/संस्कृति/, 4], [/कंप्यूटर|कम्प्यूटर/, 5], [/पॉलिटी|राजनीति/, 6], [/शिक्षण/, 7]];
+
+  function pick(list, label) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i][0].test(label)) return list[i][1];
+    }
+    return -1;
+  }
+
+  function dest(a) {
+    var f = a.fn, l = a.label, i;
+    if (/^open(Reet|Bstc|Cet|Vdo|Police|Ldc|Ptet|4th|Patwari)Notes$/.test(f)) {
+      i = pick(EX, l);
+      return i < 0 ? "notes.html#exams" : "notes.html#exams-" + i;
+    }
+    if (/^openBookFolder\d+$/.test(f)) {
+      i = pick(BK, l);
+      return i < 0 ? "notes.html#books" : "notes.html#books-" + i;
+    }
+    if (f === "openBooks") return "notes.html#books";
+    if (/सिलेबस|टेस्ट|पेपर/.test(l)) return "notes.html#exams";
+    return "notes.html";
+  }
+
+var KB = [
     {
       id: "hindi_pdf",
       keys: ["हिंदी की पीडीएफ", "हिन्दी की पीडीएफ", "हिंदी पीडीएफ", "हिन्दी पीडीएफ", "hindi pdf", "hindi ki pdf", "हिंदी नोट्स", "हिन्दी नोट्स", "हिंदी बुक", "हिन्दी बुक"],
@@ -2563,6 +2546,28 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     }
   ];
 
+  var KEEP = ["cet", "ras", "vdo", "ldc", "omr", "pdf", "app", "sir", "ptet"];
+  KB.forEach(function (it) {
+    it.keys = it.keys.filter(function (k) {
+      return !(/^[a-z]{1,3}$/.test(k) && KEEP.indexOf(k) < 0);
+    });
+  });
+
+  KB.push(
+    {
+      id: "study_tips",
+      keys: ["कैसे पढ़ें", "kaise padhe", "kaise padhna", "study tips", "padhai kaise", "टाइम टेबल", "time table", "timetable", "रणनीति", "strategy", "revision plan", "रिवीज़न कैसे"],
+      ans: "📘 तैयारी के लिए काम की बातें:\n1️⃣ रोज़ का टाइम-टेबल बनाएँ और सबसे कठिन विषय सुबह पढ़ें।\n2️⃣ पहले सिलेबस PDF देखें और उसी के हिसाब से पढ़ाई करें।\n3️⃣ हर टॉपिक के बाद प्रश्न हल करें और हफ़्ते में एक फुल-लेंथ मॉडल पेपर OMR पर करें।\n4️⃣ गलत हुए प्रश्नों की अलग कॉपी बनाएँ और हर रविवार रिवीज़न करें।\n5️⃣ रोज़ थोड़ा करंट अफेयर ज़रूर पढ़ें।",
+      acts: [EXAMS_L, BOOKS_L, { label: "▶ फ्री सेशन वीडियो देखें", href: "#videos" }]
+    },
+    {
+      id: "official_updates",
+      keys: ["admit card", "एडमिट कार्ड", "exam date", "परीक्षा तिथि", "परीक्षा की तारीख", "notification", "नोटिफिकेशन", "vacancy", "वैकेंसी", "भर्ती", "last date", "फॉर्म कब", "form kab", "रिजल्ट कब", "result kab", "official website"],
+      ans: "📢 भर्ती की तारीख, फॉर्म, एडमिट कार्ड और रिज़ल्ट की पक्की जानकारी हमेशा संबंधित बोर्ड/विभाग (जैसे RSSB, BSER, RPSC) की आधिकारिक वेबसाइट पर ही देखें। तैयारी के लिए सिलेबस और मॉडल पेपर हमारी लाइब्रेरी में हैं, और Telegram चैनल से भी जुड़े रहें।",
+      acts: [EXAMS_L, { label: "✈️ Telegram ज्वाइन करें", href: "https://t.me/Laserclasses01", ext: true }]
+    }
+  );
+
   function addMsg(text, who, acts) {
     var row = document.createElement("div");
     row.className = "ai-row " + who;
@@ -2578,45 +2583,64 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     var d = document.createElement("div");
     d.className = "ai-m";
     d.textContent = text;
+
     if (acts && acts.length) {
       var bar = document.createElement("div");
       bar.className = "ai-act";
-      acts.forEach(function (a) {
-        if (a.fn) {
+      acts.forEach(function (rawAct) {
+        var a = (rawAct && rawAct.fn && rawAct.fn !== "openWa")
+          ? { label: rawAct.label, href: dest(rawAct) }
+          : rawAct;
+
+        if (a.fn === "openWa") {
           var b = document.createElement("button");
-          b.type = "button"; b.textContent = a.label;
+          b.type = "button";
+          b.textContent = a.label;
           b.addEventListener("click", function () {
             box.hidden = true;
-            if (a.fn === "openWa") {
-              var wb = document.querySelector(".openWaBtn");
-              if (wb) wb.click();
-            } else {
-              if (typeof window.LC_GO_NOTES === "function") { window.LC_GO_NOTES(); } else { window.location.assign("notes.html"); }
-            }
+            var wb = document.querySelector(".openWaBtn");
+            if (wb) wb.click();
           });
           bar.appendChild(b);
         } else if (a.href) {
           var lk = document.createElement("a");
-          lk.href = a.href; lk.textContent = a.label;
+          lk.href = a.href;
+          lk.textContent = a.label;
           if (a.pdf) {
-            lk.target = "_blank"; lk.rel = "noopener";
+            lk.target = "_blank";
+            lk.rel = "noopener";
             lk.setAttribute("download", a.href.split("/").pop());
           } else if (a.ext) {
-            lk.target = "_blank"; lk.rel = "noopener";
+            lk.target = "_blank";
+            lk.rel = "noopener";
+          } else if (a.href.indexOf("notes.html") === 0) {
+            lk.addEventListener("click", function (e) {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              box.hidden = true;
+              if (typeof window.LC_GO_NOTES === "function") {
+                window.LC_GO_NOTES();
+              } else {
+                window.location.assign(a.href);
+              }
+            });
           } else {
-            lk.addEventListener("click", function () { box.hidden = true; });
+            lk.addEventListener("click", function () {
+              box.hidden = true;
+            });
           }
           bar.appendChild(lk);
         }
       });
       d.appendChild(bar);
     }
+
     row.appendChild(d);
     msgs.appendChild(row);
     msgs.scrollTop = msgs.scrollHeight;
   }
 
-  var WORD_MAP = {
+var WORD_MAP = {
     "not": "notes", "note": "notes", "nots": "notes", "notts": "notes", "notse": "notes", "notsa": "notes", "noot": "notes", "noots": "notes",
     "bok": "books", "boks": "books", "book": "books", "buk": "books", "buks": "books", "kitab": "books", "kitabe": "books",
     "pepar": "paper", "pepr": "paper", "papr": "paper", "papers": "paper", "modal": "model",
@@ -2640,10 +2664,12 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     "masti": "maja", "mzak": "mazak", "hasna": "hasao", "hansao": "hasao", "thka": "thak", "thki": "thak", "tnx": "thanks", "thnx": "thanks",
     "chahiye": "want", "chahie": "want", "chaiye": "want", "chye": "want", "dedo": "want", "do": "want", "dijiye": "want"
   };
- function normalizeHindi(str) {
-    var clean = str.toLowerCase()
-      .replace(/[?!.,।|"'`~@#$%^&*()_+=[\]{};:<>\/-]+/g, " ")
-      .replace(/\s+/g, " ");
+
+  function normalizeHindi(str) {
+    var clean = String(str || "").toLowerCase()
+      .replace(/[?!.,।|"'`~@#$%^&*()_+=\[\]{};:<>\/-]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
     clean = clean
       .replace(/la\s*kar\s*do|la\s*do|de\s*do|bata\s*do|dikha\s*do/g, " want ")
       .replace(/4th\s*grad[e]?|fourth\s*grad[e]?|chaturth\s*shreni/g, " 4th_grade ");
@@ -2668,6 +2694,140 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
       }
     }
     return dp[al][bl];
+  }
+
+  var NM = "([\u0900-\u097Fa-zA-Z]+(?:\s+[\u0900-\u097Fa-zA-Z]+)?)";
+  var P1 = new RegExp("(?:मेरा\s*नाम|mera\s*(?:naam|nam|name)|my\s*name\s*is|naam\s*hai)\s+" + NM, "i");
+  var P2 = new RegExp("(?:मैं|main|mai)\s+" + NM + "\s+(?:हूँ|हूं|hu|hoon|hun)(?:\s|$)", "i");
+  var STOP = /^(reet|bstc|cet|vdo|ras|ptet|ldc|police|patwari|notes|pdf|syllabus|student|bot|ok|okay|fine|good|theek|thik|achha|accha|acha|badhiya|mast|bore|bored|khush|ready|kya|kaise|kaha|kahan|ठीक|अच्छा|अच्छी|बढ़िया|मस्त|बोर|क्या|कैसे|कहाँ|कहां|नया|नई|विद्यार्थी|स्टूडेंट|यहाँ|यहां)$/i;
+
+  function extractUserName(t) {
+    var m = P1.exec(t) || P2.exec(t);
+    if (!m || !m[1]) return "";
+    var c = m[1].replace(/\s+(है|हैं|हूँ|हूं|hai|hain|h|hu|hoon|hun|aur|और|bhi|भी|se|से|ka|का|ki|की|ke|के)(\s.*)?$/i, "").trim();
+    if (!c || c.length > 30 || STOP.test(c.split(/\s+/)[0])) return "";
+    return c;
+  }
+
+  var JOKES = [
+    "😄 टीचर: बताओ, परीक्षा से पहले क्या करना चाहिए?\nछात्र: सर, परीक्षा के बाद पता चलता है कि पहले पढ़ लेना चाहिए था!",
+    "😅 पापा: बेटा, रिज़ल्ट कैसा आया?\nबेटा: पापा, पहले आप बताओ, गुस्से में हो या अच्छे मूड में?",
+    "😆 छात्र: सर, इस पेपर में मुझे ज़ीरो नहीं मिलना चाहिए था।\nटीचर: सही है, पर इससे कम नंबर देने का ऑप्शन ही नहीं था!"
+  ];
+
+  var RULES = [
+    {
+      re: /^ (hi+|hii+|hello+|helo+|hlo|hey+|namaste|namaskar|नमस्ते|नमस्कार|प्रणाम|pranam|ram ram|राम राम|radhe radhe|राधे राधे|jai hind|जय हिन्द|good morning|good afternoon|good evening|gm|sat sri akal)( sir| sar| ji| bhai| जी| सर| भैया)? $/,
+      say: "नमस्ते! 🙏 मैं Laser Sahayak हूँ। बताइए, आज मैं आपकी क्या मदद कर सकता हूँ?",
+      acts: [EXAMS_L, BOOKS_L, WA]
+    },
+    {
+      re: /^ (ok )?(thanks|thank you|thankyou|thanku|thx|tnx|thnx|dhanyawad|dhanyavad|shukriya|धन्यवाद|शुक्रिया)( sir| sar| ji| bhai| जी| सर| a lot| so much| bahut)? $/,
+      say: "आपका स्वागत है! 😊 कोई और सवाल हो या नोट्स/सिलेबस चाहिए तो बेझिझक पूछिए। ऑल द बेस्ट! 🙏",
+      acts: [EXAMS_L]
+    },
+    {
+      re: /^ (ok+|okay|okk+|k|kk|hmm+|hm+|acha|accha|achha|oh|ohh|अच्छा|ठीक है|thik hai|theek hai|thik h|samajh gaya|समझ गया|got it)( ji| sir| जी| सर)? $/,
+      say: "ठीक है 😊 कोई और जानकारी चाहिए तो बेझिझक पूछिए।"
+    },
+    {
+      re: [
+        /^ (main|mai|मैं|me|hum|हम)( bhi| भी)? (theek|thik|ठीक|accha|achha|acha|अच्छा|badhiya|बढ़िया|mast|मस्त|fine|good|great|badiya)( hu| hoon| hun| hai| हूँ| हूं| है)?( aap| tum| आप| तुम)?( sunao| batao| bataiye| बताओ| सुनाओ)? $/,
+        /^ (theek|thik|ठीक|badhiya|बढ़िया|mast|मस्त|fine|good|badiya) (hu|hoon|hun|hain|हूँ|हूं|हैं)( aap| tum| आप| तुम)?( sunao| batao| bataiye| बताओ| सुनाओ)? $/
+      ],
+      say: "बहुत बढ़िया! 😊 अब बताइए, आज क्या पढ़ रहे हैं या कोचिंग की कौन-सी जानकारी चाहिए?",
+      acts: [EXAMS_L, BOOKS_L]
+    },
+    {
+      max: 5,
+      re: / (kaise|kese|kaisi|kesi) (ho|hain|hai|h)( aap| tum| sir| sar)? |^ (aap|tum) (kaise|kese) | how are you| how r u| hru | (kya|क्या) (haal|हाल)| haal chaal|हाल चाल|कैसे (हो|हैं)|कैसी हो| whats up| what s up| wassup |सब (ठीक|बढ़िया)| sab (thik|theek|badhiya) |kya chal raha|क्या चल रहा/,
+      say: "मैं बिल्कुल बढ़िया हूँ, धन्यवाद! 😊 आप बताइए, आप कैसे हैं? पढ़ाई कैसी चल रही है?"
+    },
+    {
+      re: /khana|khaana|khaya|khaye|khayi|nashta|nasta|lunch|dinner|breakfast|खाना|खाया|खाई|नाश्ता|chai pi|चाय पी|bhookh|भूख/,
+      say: "😄 यार, मैं एक बॉट (रोबोट) हूँ — मैं खाना नहीं खाता! आप समय पर खाना खाइए और पढ़ाई भी जारी रखिए 📚"
+    },
+    {
+      re: /(kahan|kaha|kahaan|kidhar|कहाँ|कहां)( pe| par| me| mein| पे| पर| में)? (se|ke|के|से) (ho|hai|hain|aaye|aaya|हो|है)|where are you from|kis (shehar|city|jagah) (se|ke)/,
+      say: "मैं Laser Classes Jhalawar की वेबसाइट का सहायक हूँ 😊 हमारी कोचिंग झालावाड़ (राजस्थान) में है।\nसर से सीधे बात करनी हो तो WhatsApp/कॉल करें: 88754 72511",
+      acts: [WA, CALL]
+    },
+    {
+      re: /(kahan|kaha|kahaan|kidhar|कहाँ|कहां)( pe| par| me| mein| पे| पर| में)? (rehte|rahte|rehta|rahta|rehti|rahti|रहते|रहता|रहती)|where do you live|tumhara ghar|tera ghar|तुम्हारा घर/,
+      say: "मैं आपकी सहायता के लिए इसी वेबसाइट पर उपलब्ध हूँ 😊 बताइए, क्या मदद करूँ?"
+    },
+    {
+      re: /(number|nambar|नंबर|नम्बर|contact|संपर्क|mobile|मोबाइल|phone|फोन|whatsapp|वाट्सएप|व्हाट्सएप) ?(do|dedo|de do|dijiye|bhejo|batao|bata do|chahiye|kya hai|दो|दे दो|दीजिए|बताओ|बता दो|चाहिए|क्या है)|(tumhara|tera|aapka|sir ka|sar ka|सर का|आपका|तुम्हारा|तेरा) (number|नंबर|contact)/,
+      say: "📞 सर का WhatsApp / कॉल नंबर: 88754 72511\n(दूसरा नंबर: 92521 20834)\nनीचे बटन दबाकर सीधे बात कर सकते हैं:",
+      acts: [WA, CALL]
+    },
+    {
+      re: / umar | umra |उम्र|kitne saal|कितने साल|how old/,
+      say: "😄 मैं एक बॉट हूँ, मेरी कोई उम्र नहीं — पर आपकी तैयारी में मदद के लिए हमेशा तैयार रहता हूँ!"
+    },
+    {
+      re: /kisne (banaya|bnaya)|किसने बनाया|who (made|created|built) you/,
+      say: "मुझे Laser Classes Jhalawar की टीम ने विद्यार्थियों की मदद के लिए बनाया है 😊"
+    },
+    {
+      re: /kya (kar rahe|kar rhe|kr rhe|karte)|क्या (कर रहे|करते)|what are you doing| wyd /,
+      say: "मैं यहीं बैठकर आपके सवालों का इंतज़ार कर रहा था 😄 बताइए, क्या मदद करूँ?"
+    },
+    {
+      re: /joke|chutkula|चुटकुला|hasao|हंसाओ|हँसाओ/,
+      say: function () { return JOKES[Math.floor(Math.random() * JOKES.length)] + "\n\nचलिए, अब एक मॉडल पेपर हल करके दिमाग तरोताज़ा करें! 📝"; },
+      acts: [EXAMS_L]
+    },
+    {
+      re: /^ (tum|aap|you) (bahut |bohot |kaafi )?(accha|achha|acche|achhe|badhiya|best|smart|mast|great|good) (ho|hai|hain)? ?$|well done|shabash|शाबाश|good bot|nice bot/,
+      say: "शुक्रिया! 😊 आपकी तारीफ़ से मेरा दिन बन गया। बताइए, और क्या मदद करूँ?"
+    },
+    {
+      re: /^ (bye|byee+|tata|good night|goodnight|gn|alvida|अलविदा|चलता हूँ|chalta hu|chalta hoon|शुभ रात्रि|see you|phir milte|फिर मिलते)( sir| ji| जी| सर)? $/,
+      say: "ठीक है, फिर मिलते हैं! पढ़ाई जारी रखिए 📚 ऑल द बेस्ट! 🙏"
+    }
+  ];
+
+  function normRule(t) {
+    return " " + String(t || "").toLowerCase()
+      .replace(/[?!.,।|"'`~@#$%^&*()_+=\[\]{};:<>\/\-]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim() + " ";
+  }
+
+  function matchRule(r, n) {
+    var list = r.re instanceof Array ? r.re : [r.re];
+    if (r.max && n.trim().split(" ").length > r.max) return false;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].test(n)) return true;
+    }
+    return false;
+  }
+
+  var EXAM_RE = [
+    ["cet", / (cet|सीईटी|सीइटी) /],
+    ["reet", / (reet|रीट) /],
+    ["bstc", / (bstc|बीएसटीसी) /],
+    ["vdo", / (vdo|वीडीओ) /],
+    ["police", / (police|पुलिस) /],
+    ["ldc", / (ldc|एलडीसी) /],
+    ["ptet", / (ptet|पीटीईटी) /],
+    ["4th_grade", / (4th grade|चतुर्थ श्रेणी|fourth grade) /],
+    ["patwari", / (patwari|पटवारी) /]
+  ];
+  var INTENT = / (syllabus|silabus|सिलेबस|paper|papers|पेपर|test|टेस्ट|pdf|पीडीएफ|download|डाउनलोड|notes|नोट्स|link|लिंक) /;
+
+  function examEntry(n) {
+    if (/ (ras|आरएएस|आर ए एस) /.test(n)) {
+      for (var r = 0; r < KB.length; r++) if (KB[r].id === "ras") return KB[r];
+    }
+    if (!INTENT.test(n)) return null;
+    for (var i = 0; i < EXAM_RE.length; i++) {
+      if (EXAM_RE[i][1].test(n)) {
+        for (var k = 0; k < KB.length; k++) if (KB[k].id === EXAM_RE[i][0]) return KB[k];
+      }
+    }
+    return null;
   }
 
   var unknownStreak = 0;
@@ -2700,15 +2860,14 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     if (old) old.remove();
   }
 
-  function extractUserName(rawText) {
-    var m = rawText.match(/(?:मेरा\s*नाम|mera\s*naam|my\s*name\s*is|naam\s*hai|naam\s*h|मैं|mai|me|mein|i\s*am|im)\s+([ऀ-ॿa-zA-Z]+(?:\s+[ऀ-ॿa-zA-Z]+)?)/i);
-    if (!m || !m[1]) return "";
-    var candidate = m[1]
-      .replace(/\b(हूँ|हूं|है|हैं|hu|hoon|hai|hain|h|hun|aur|और|bhi|भी|se|से|ka|का|ki|की|ke|के)\b.*$/i, "")
-      .trim();
-    var nonNames = ["kya", "क्या", "kaise", "कैसे", "kaha", "कहाँ", "keha", "theek", "thik", "ठीक", "bore", "bored", "khush", "ready", "taiyar"];
-    if (!candidate || nonNames.indexOf(candidate.toLowerCase()) !== -1) return "";
-    return candidate;
+  function respondDelayed(text, acts) {
+    if (replyTimer) clearTimeout(replyTimer);
+    showTyping();
+    replyTimer = setTimeout(function () {
+      removeTyping();
+      unknownStreak = 0;
+      addMsg(text, "bot", acts);
+    }, 850 + Math.floor(Math.random() * 250));
   }
 
   function reply(q) {
@@ -2717,8 +2876,7 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
 
     var detectedName = extractUserName(q);
     if (detectedName) {
-      logQuerySilently(q, "user_name_welcome");
-      var wDelay = 1000 + Math.floor(Math.random() * 300);
+      var wDelay = 900 + Math.floor(Math.random() * 250);
       replyTimer = setTimeout(function () {
         removeTyping();
         unknownStreak = 0;
@@ -2735,7 +2893,22 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
       return;
     }
 
-    var raw = q.toLowerCase().trim();
+    var nRule = normRule(q);
+    for (var ri = 0; ri < RULES.length; ri++) {
+      if (matchRule(RULES[ri], nRule)) {
+        var rObj = RULES[ri];
+        respondDelayed(typeof rObj.say === "function" ? rObj.say() : rObj.say, rObj.acts);
+        return;
+      }
+    }
+
+    var exObj = examEntry(nRule);
+    if (exObj) {
+      respondDelayed(exObj.ans, exObj.acts);
+      return;
+    }
+
+    var raw = String(q || "").toLowerCase().trim();
     var norm = normalizeHindi(raw);
     var normWords = norm.split(" ").filter(Boolean);
     var hasWhereLoc = normWords.indexOf("where_loc") !== -1;
@@ -2773,10 +2946,7 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
       if (score > bestScore) { bestScore = score; best = item; }
     });
 
-    var matchedCat = (best && bestScore > 0) ? (best.id || "matched") : "unknown";
-    logQuerySilently(q, matchedCat);
-
-    var delay = 1150 + Math.floor(Math.random() * 350);
+    var delay = 1000 + Math.floor(Math.random() * 250);
     replyTimer = setTimeout(function () {
       removeTyping();
       if (best && bestScore > 0) {
@@ -2817,27 +2987,82 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     }
   }
 
-  fab.addEventListener("click", function () {
-    if (box.hidden) openChat(); else box.hidden = true;
-  });
-  closeBtn.addEventListener("click", function () { box.hidden = true; });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) box.hidden = true; });
-
-  chips.addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    var q = b.getAttribute("data-q") || b.textContent;
-    addMsg(q, "usr");
-    reply(q);
-  });
-
-  form.addEventListener("submit", function (e) {
+  fab.addEventListener("click", function (e) {
     e.preventDefault();
+    if (box.hidden) {
+      openChat();
+    } else {
+      box.hidden = true;
+    }
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      box.hidden = true;
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !box.hidden) box.hidden = true;
+  });
+
+  if (chips) {
+    chips.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      var q = b.getAttribute("data-q") || b.textContent;
+      addMsg(q, "usr");
+      reply(q);
+    });
+  }
+
+  function submitTextMessage() {
     var q = input.value.trim();
     if (!q) return;
     input.value = "";
     addMsg(q, "usr");
     reply(q);
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    submitTextMessage();
   });
+
+  var sendBtn = form.querySelector('button[type="submit"], button');
+  if (sendBtn) {
+    sendBtn.addEventListener("click", function (e) {
+      if (form.tagName !== "FORM") {
+        e.preventDefault();
+        submitTextMessage();
+      }
+    });
+  }
+
+  // Mobile keyboard helper
+  var st = document.createElement("style");
+  st.textContent = ".ai-form input{font-size:16px!important}";
+  document.head.appendChild(st);
+  input.setAttribute("enterkeyhint", "send");
+  var vv = window.visualViewport;
+  function fit() {
+    if (!vv) return;
+    var kb = window.innerHeight - vv.height - vv.offsetTop;
+    if (!box.hidden && kb > 80) {
+      box.style.bottom = (kb + 8) + "px";
+      box.style.height = Math.min(Math.max(vv.height - 16, 200), 480) + "px";
+    } else {
+      box.style.bottom = "";
+      box.style.height = "";
+    }
+  }
+  if (vv) {
+    vv.addEventListener("resize", fit);
+    vv.addEventListener("scroll", fit);
+  }
+  input.addEventListener("focus", function () { setTimeout(fit, 300); });
+  input.addEventListener("blur", function () { setTimeout(fit, 300); });
 })();
 </script>
 
