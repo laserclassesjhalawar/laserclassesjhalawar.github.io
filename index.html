@@ -1106,8 +1106,32 @@ ul.why { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
     gap: 1rem;
   }
 
+  #results .people {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+    overflow-x: visible;
+  }
+
   #results .people > * {
-    width: 8.8rem;
+    width: auto;
+    min-width: 0;
+  }
+
+  #results .people figure {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: .5rem;
+    border-radius: 16px;
+  }
+
+  #results .people img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 12px;
+    object-fit: cover;
+    object-position: center top;
   }
 
   #results .people strong {
@@ -1120,11 +1144,36 @@ ul.why { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
 
   .people.two-row {
     display: grid;
-    grid-template-rows: repeat(2, auto);
-    grid-auto-flow: column;
-    grid-auto-columns: 10.5rem;
-    gap: .9rem 1.2rem;
-    overflow-x: auto;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-auto-flow: row;
+    gap: 1rem;
+    overflow-x: visible;
+  }
+
+  .people.two-row > * {
+    width: auto;
+    min-width: 0;
+  }
+
+  .people.two-row figure {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: .5rem .5rem .7rem;
+    border-radius: 16px;
+  }
+
+  .people.two-row img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 12px;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .people.two-row figcaption {
+    text-align: center;
   }
 
   .people.two-row strong {
