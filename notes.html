@@ -255,5 +255,166 @@ function buildModal(modal,x){
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!modalBg.hidden)closeModal()});
 render();
 </script>
+
+<!-- MANDATORY WHATSAPP LEAD GATE: naam + exam ek baar bharne ke baad, isi device/browser par dobara nahi dikhega -->
+<div id="pdfLeadModal" role="dialog" aria-modal="true" aria-labelledby="plTitle" style="display:none;position:fixed;inset:0;z-index:300;background:rgba(6,13,54,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:1rem;align-items:center;justify-content:center;">
+  <div style="width:min(100%,25rem);background:#fffdf7;color:#0a1450;border-radius:20px;padding:1.25rem;box-shadow:0 20px 50px rgba(0,0,0,.6);position:relative;font-family:inherit;border:2px solid #ffc83d;">
+    <h3 id="plTitle" style="font-size:1.15rem;margin-bottom:.25rem;">📥 फ्री PDF के लिए पहले जानकारी भरें</h3>
+    <p style="font-size:.85rem;color:#4a5278;margin-bottom:.85rem;">नाम और परीक्षा भरने के बाद ही आगे बढ़ पाएँगे।</p>
+
+    <form id="pdfLeadForm" novalidate>
+      <label for="plName" style="display:block;font-size:.85rem;font-weight:700;margin-bottom:.25rem;">आपका सही नाम *</label>
+      <input id="plName" type="text" required placeholder="जैसे: भूपेंद्र लोधा" style="width:100%;padding:.6rem .75rem;border:1.5px solid #d8cfb8;border-radius:10px;margin-bottom:.7rem;font:inherit;color:#0a1450;background:#fff;">
+
+      <label for="plExam" style="display:block;font-size:.85rem;font-weight:700;margin-bottom:.25rem;">किस परीक्षा की तैयारी कर रहे हैं? *</label>
+      <select id="plExam" required style="width:100%;padding:.6rem .75rem;border:1.5px solid #d8cfb8;border-radius:10px;margin-bottom:.85rem;font:inherit;color:#0a1450;background:#fff;">
+        <option value="">-- परीक्षा चुनें --</option>
+        <option value="REET">REET</option>
+        <option value="BSTC">BSTC</option>
+        <option value="CET">CET</option>
+        <option value="VDO">VDO</option>
+        <option value="राजस्थान पुलिस">राजस्थान पुलिस</option>
+        <option value="LDC">LDC</option>
+        <option value="PTET">PTET</option>
+        <option value="4th Grade">4th Grade</option>
+        <option value="पटवारी">पटवारी</option>
+        <option value="RAS">RAS</option>
+        <option value="अन्य">अन्य</option>
+      </select>
+
+      <div id="plErr" style="color:#c51d38;font-size:.82rem;font-weight:600;min-height:1.1rem;margin-bottom:.4rem;"></div>
+      <button type="submit" style="width:100%;padding:.75rem 1rem;border:0;border-radius:12px;background:linear-gradient(180deg,#2be07a,#14b856);color:#04361a;font-weight:800;font-size:.95rem;cursor:pointer;">💬 WhatsApp पर भेजें और PDF खोलें</button>
+    </form>
+  </div>
+</div>
+
+<script>
+(function () {
+  var LEAD_KEY = "lc_lead_done_v1";
+
+  // Is device/browser par pehle hi form bhar chuke hain -> popup dikhana hi nahi
+  var alreadyDone = false;
+  try { alreadyDone = localStorage.getItem(LEAD_KEY) === "1"; } catch (e) {}
+  if (alreadyDone) return;
+
+  var modal = document.getElementById("pdfLeadModal");
+  var form = document.getElementById("pdfLeadForm");
+  var nameEl = document.getElementById("plName");
+  var examEl = document.getElementById("plExam");
+  var errEl = document.getElementById("plErr");
+  if (!modal || !form) return;
+
+  var isLocked = true;
+
+  var JUNK_NAMES = [
+    "xyz", "wxy", "abc", "abcd", "aaa", "aaaa", "xxx", "xxxx", "zzz", "zzzz",
+    "test", "testing", "demo", "asdf", "qwerty", "fake", "none", "null", "na", "n/a",
+    "कोई नहीं", "अज्ञात", "नाम", "एक्स वाई जेड", "डब्ल्यू एक्स वाई"
+  ];
+
+  function isValidRealName(raw) {
+    var clean = raw.replace(/\s+/g, " ").trim();
+    if (clean.length < 3 || clean.length > 40) return false;
+
+    // कम से कम एक अक्षर (देवनागरी या अंग्रेज़ी) होना ज़रूरी है; सिर्फ़ अंक या चिह्न नहीं
+    if (!/[\u0900-\u097Fa-zA-Z]/.test(clean)) return false;
+    if (/^[^a-zA-Z\u0900-\u097F]+$/.test(clean)) return false;
+
+    // बिना स्पेस वाले कीबोर्ड-स्मैश / अजीब अक्षर समूह रोकें
+    var compact = clean.toLowerCase().replace(/[^a-z\u0900-\u097F]/g, "");
+    if (compact.length < 3) return false;
+    if (JUNK_NAMES.indexOf(clean.toLowerCase()) !== -1 || JUNK_NAMES.indexOf(compact) !== -1) return false;
+
+    // लगातार 3 या उससे ज़्यादा एक ही अक्षर दोहराए गए हों (जैसे aaa, rrr, ल्लल)
+    if (/(.)\1{2,}/i.test(compact)) return false;
+
+    // अंग्रेज़ी में सामान्य कीबोर्ड सीक्वेंस / बिना स्वर के लंबे अजीब शब्द रोकें
+    if (/^[a-z]+$/i.test(compact)) {
+      if (/(xyz|wxy|abc|qwe|asd|zxc|fgh|jkl|bnm|aaa|bbb|ccc|xxx|zzz|yyy)/i.test(compact)) return false;
+      if (compact.length >= 4 && !/[aeiouy]/i.test(compact)) return false;
+    }
+
+    // कम से कम दो शब्द या कम से कम 3 अक्षर का एक सार्थक नाम हो
+    var parts = clean.split(" ");
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i].replace(/[^a-zA-Z\u0900-\u097F]/g, "");
+      if (p.length >= 2) return true;
+    }
+    return false;
+  }
+
+  function lockModal() {
+    isLocked = true;
+    modal.style.display = "flex";
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+  }
+
+  function unlockModal() {
+    isLocked = false;
+    modal.style.display = "none";
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
+    // form bharne ke baad history-buffer wali extra entry hata do,
+    // taaki real "back" button pehle hi press me sahi se kaam kare
+    try { history.back(); } catch (e) {}
+  }
+
+  lockModal();
+
+  document.addEventListener("keydown", function (e) {
+    if (isLocked && e.key === "Escape") {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      errEl.textContent = "कृपया पहले सही नाम और परीक्षा भरें।";
+    }
+  }, true);
+
+  try {
+    history.pushState({ lcLeadLock: 1 }, "", location.href);
+    window.addEventListener("popstate", function () {
+      if (isLocked) {
+        history.pushState({ lcLeadLock: 1 }, "", location.href);
+        lockModal();
+        errEl.textContent = "पॉप-अप तभी हटेगा जब आप सही जानकारी भर देंगे।";
+      }
+    });
+  } catch (e) {}
+
+  new MutationObserver(function () {
+    if (isLocked && modal.style.display !== "flex") {
+      lockModal();
+    }
+  }).observe(modal, { attributes: true, attributeFilter: ["style", "hidden", "class"] });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = nameEl.value.replace(/\s+/g, " ").trim();
+    var exam = examEl.value;
+
+    if (!isValidRealName(name)) {
+      errEl.textContent = "कृपया अपना सही नाम लिखें (xyz, wxy, abc या अंट-शंट मान्य नहीं है)।";
+      nameEl.focus();
+      return;
+    }
+    if (!exam) {
+      errEl.textContent = "कृपया अपनी परीक्षा चुनें।";
+      examEl.focus();
+      return;
+    }
+
+    errEl.textContent = "";
+    var msg =
+      "नमस्ते सर, मैं फ्री PDF लाइब्रेरी से आया हूँ।\n" +
+      "नाम: " + name + "\n" +
+      "परीक्षा: " + exam;
+    var waUrl = "https://wa.me/918875472511?text=" + encodeURIComponent(msg);
+
+    try { localStorage.setItem(LEAD_KEY, "1"); } catch (e) {}
+    unlockModal();
+    window.open(waUrl, "_blank", "noopener");
+  });
+})();
+</script>
 </body>
 </html>
