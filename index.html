@@ -132,7 +132,7 @@ nav {
 nav::-webkit-scrollbar { display: none; }
 nav a {
   flex: none; display: inline-flex; align-items: center; text-decoration: none; font-weight: 600; color: var(--ink);
-  padding: .4rem .9rem; border-radius: 999px; font-size: .95rem;
+  padding: .22rem .5rem; border-radius: 999px; font-size: .68rem;
   background: linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,.15));
   -webkit-backdrop-filter: blur(12px) saturate(160%);
   backdrop-filter: blur(12px) saturate(160%);
@@ -526,7 +526,7 @@ body { background: radial-gradient(900px 420px at 100% -5%, rgba(255,200,61,.2),
 header#siteHeader { background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--rule); }
 .logo { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: .1rem; letter-spacing: 0; }
 .logo span { background: linear-gradient(90deg, #0a1450, #2b3fc0); -webkit-background-clip: text; background-clip: text; color: transparent; }
-nav a { background: #fff; border: 1px solid var(--rule); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; font-size: .9rem; }
+nav a { background: #fff; border: 1px solid var(--rule); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; font-size: .68rem; }
 nav a:hover { background: var(--ink); color: #fff; border-color: var(--ink); box-shadow: none; }
 
 /* Buttons */
@@ -837,6 +837,29 @@ ul.why { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
   background: none; border-radius: 0; padding-left: 0; padding-right: 0; box-shadow: none; border: 0;
 }
 
+/* ===== NAV: Sunday Test button (yellow highlight, like FREE GIFT) ===== */
+nav a.nav-test {
+  background: linear-gradient(180deg, #ffe680, #ffc83d);
+  border: 1px solid #f2a900;
+  color: #1b1400;
+  font-weight: 800;
+  box-shadow: 0 2px 10px rgba(242,169,0,.35);
+}
+nav a.nav-test:hover { background: #fff3c4; color: #1b1400; box-shadow: 0 4px 14px rgba(242,169,0,.45); }
+
+/* ===== Reusable glow button (used for Sunday Test CTA) ===== */
+.btn-glow-gold {
+  animation: goldPulse 1.8s infinite ease-in-out;
+  background: linear-gradient(180deg, #ffe07d, #ffb703) !important;
+  border-color: #f2a900 !important;
+  color: #1b1400 !important;
+  font-weight: 800;
+}
+.btn-glow-gold:hover { background: #fff3c4 !important; }
+
+/* Batch box CTA spacing */
+.batch-box .btn-glow-gold { margin-top: .9rem; }
+
 /* ===== AI SAHAYAK CHATBOT ===== */
 @keyframes aiGlowB {
   0%, 100% { box-shadow: 0 8px 22px rgba(10,20,80,.4), 0 0 0 0 rgba(56,189,248,.55); }
@@ -1037,8 +1060,8 @@ ul.why { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
   }
 
   nav a {
-    font-size: .95rem;
-    padding: .42rem .95rem;
+    font-size: .74rem;
+    padding: .28rem .6rem;
   }
 
   .hdr-bot-btn {
@@ -1383,6 +1406,7 @@ ul.why { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
     <span>Laser Classes</span>
   </a>
   <nav aria-label="मेन्यू" id="siteNav">
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLScMvmnZyRDrfdLeQP11vuADLgIXU5W1l3kXiFU5fVjV0DxQOA/viewform?usp=dialog" target="_blank" rel="noopener" class="nav-test">📝 SUNDAY TEST</a>
     <a href="notes.html">FREE GIFT</a>
     <a href="#courses">कोर्स</a>
     <a href="#results">सफलता</a>
@@ -1431,11 +1455,26 @@ ul.why { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
       <div><dt>1 to 1</dt><dd>व्यक्तिगत डाउट समाधान</dd></div>
     </dl>
 
+    <!-- SUNDAY TEST REGISTRATION CTA (glowing, right after hero — compact, multi-color) -->
+    <section id="sunday-test-cta" style="margin: 1rem 0 .5rem;">
+      <div style="position: relative; overflow: hidden; background: linear-gradient(120deg, #ff3d6e, #ff7a18 28%, #ffc83d 52%, #22c1a2 76%, #4b6bff); background-size: 280% 280%; animation: promoShine 7s ease infinite; border: 2px solid #fff; border-radius: 16px; padding: .85rem .9rem; text-align: center; box-shadow: 0 10px 26px rgba(80,40,120,.3), 0 0 0 3px rgba(255,255,255,.3);">
+        <span class="tag" style="margin-bottom: .35rem; font-size: .72rem; padding: .22rem .65rem; background: #fff; color: #5a2d00; border: 0; box-shadow: 0 0 10px rgba(0,0,0,.15);">⏰ सीटें सीमित — आज ही रजिस्टर करें</span>
+        <h3 style="color: #fff; font-size: 1.02rem; font-weight: 800; margin: .2rem 0 .25rem; line-height: 1.35; text-shadow: 0 2px 6px rgba(0,0,0,.25);">🎯 रविवार OMR टेस्ट — फ्री रजिस्ट्रेशन खुला है!</h3>
+        <p style="color: #fff; font-size: .78rem; margin: 0 0 .65rem; max-width: 28rem; margin-left: auto; margin-right: auto; line-height: 1.5; text-shadow: 0 1px 4px rgba(0,0,0,.2);">असली परीक्षा जैसा माहौल, पूरा एनालिसिस और रैंक पता करें — फॉर्म भरने में बस 1 मिनट लगेगा।</p>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScMvmnZyRDrfdLeQP11vuADLgIXU5W1l3kXiFU5fVjV0DxQOA/viewform?usp=dialog" target="_blank" rel="noopener" style="font-size: .82rem; padding: .45rem 1.05rem; border-radius: 40px; background: #fff; color: #5a2d00; font-weight: 800; border: 0; animation: goldPulse 1.8s infinite ease-in-out;">
+          📝 अभी रजिस्टर करें
+        </a>
+      </div>
+    </section>
+
     <!-- UPCOMING BATCH -->
     <section id="upcoming-batches" class="batch-box">
       <span class="tag">📢 New Batch Alert</span>
       <h3>BSTC, REET एवं RAJ-POLICE के नए बैच प्रारंभ!</h3>
       <p>सुबह और शाम दोनों पारियों में नए बैच संचालित हैं। सीटें सीमित हैं, अपनी सुविधानुसार समय और डेमो क्लास की जानकारी के लिए सीधे ऑफ़िस पधारें या हमारे नंबर पर संपर्क करें।</p>
+      <a class="btn hl btn-glow-gold" href="https://docs.google.com/forms/d/e/1FAIpQLScMvmnZyRDrfdLeQP11vuADLgIXU5W1l3kXiFU5fVjV0DxQOA/viewform?usp=dialog" target="_blank" rel="noopener" style="font-size: .85rem; padding: .5rem 1rem;">
+        📝 संडे टेस्ट रजिस्ट्रेशन फॉर्म भरें
+      </a>
     </section>
 
     <!-- COURSES -->
@@ -2213,6 +2252,7 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
   </div>
   <div class="ai-msgs" id="aiMsgs" aria-live="polite" aria-relevant="additions"></div>
   <div class="ai-chips" id="aiChips">
+    <button type="button" data-q="संडे टेस्ट फॉर्म कैसे भरें?">📝 संडे टेस्ट फॉर्म</button>
     <button type="button" data-q="WhatsApp कैसे करें?">💬 WhatsApp कैसे करें?</button>
     <button type="button" data-q="फ्री नोट्स और पेपर कैसे डाउनलोड करें?">📥 नोट्स कैसे डाउनलोड करें?</button>
     <button type="button" data-q="CET का सिलेबस डाउनलोड लिंक दें">📄 CET सिलेबस</button>
@@ -2240,6 +2280,8 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
   var input = document.getElementById("aiInput");
   var chips = document.getElementById("aiChips");
   if (!fab || !box || !msgs || !form || !input) return;
+
+  var SUNDAY_TEST_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScMvmnZyRDrfdLeQP11vuADLgIXU5W1l3kXiFU5fVjV0DxQOA/viewform?usp=dialog";
 
   var MINI_AV_SVG = '<svg viewBox="0 0 40 40" fill="none" aria-hidden="true">' +
     '<line x1="20" y1="4" x2="20" y2="9.5" stroke="#0a1450" stroke-width="2.5" stroke-linecap="round"/>' +
@@ -2270,6 +2312,7 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
   var CALL = { label: "📞 कॉल करें", href: "tel:+918875472511" };
   var EXAMS_L = { label: "📄 सिलेबस व टेस्ट पेपर", href: "notes.html#exams" };
   var BOOKS_L = { label: "📚 फ्री बुक्स व नोट्स", href: "notes.html#books" };
+  var SUNDAY_FORM_L = { label: "📝 संडे टेस्ट फॉर्म भरें", href: SUNDAY_TEST_FORM_URL, ext: true };
 
   var EX = [[/REET/, 0], [/BSTC/, 1], [/CET/, 2], [/VDO/, 3], [/पुलिस/, 4], [/LDC/, 5], [/PTET/, 6], [/4th/, 7], [/पटवारी/, 8]];
   var BK = [[/करंट/, 0], [/हिन्दी|हिंदी/, 1], [/भूगोल/, 2], [/इतिहास/, 3], [/संस्कृति/, 4], [/कंप्यूटर|कम्प्यूटर/, 5], [/पॉलिटी|राजनीति/, 6], [/शिक्षण/, 7]];
@@ -2297,6 +2340,12 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
   }
 
 var KB = [
+    {
+      id: "sunday_test_form",
+      keys: ["संडे टेस्ट फॉर्म", "sunday test form", "टेस्ट रजिस्ट्रेशन", "test registration", "रजिस्ट्रेशन फॉर्म", "google form", "गूगल फॉर्म", "फॉर्म भरें", "form bharo", "test form", "संडे टेस्ट", "sunday test", "रविवार टेस्ट फॉर्म", "test ka form"],
+      ans: "📝 हर रविवार होने वाले OMR टेस्ट के लिए रजिस्ट्रेशन फॉर्म नीचे दिए गए लिंक से अभी भरें — सिर्फ 1 मिनट लगेगा:",
+      acts: [SUNDAY_FORM_L, WA]
+    },
     {
       id: "hindi_pdf",
       keys: ["हिंदी की पीडीएफ", "हिन्दी की पीडीएफ", "हिंदी पीडीएफ", "हिन्दी पीडीएफ", "hindi pdf", "hindi ki pdf", "हिंदी नोट्स", "हिन्दी नोट्स", "हिंदी बुक", "हिन्दी बुक"],
@@ -2562,8 +2611,8 @@ var KB = [
     {
       id: "test_omr",
       keys: ["test", "टेस्ट", "omr", "sunday", "रविवार", "mock", "मॉक", "series", "सीरीज"],
-      ans: "📝 हर रविवार संस्थान में बिल्कुल परीक्षा जैसे माहौल में OMR शीट पर फुल-लेंथ टेस्ट होता है और क्लास में रिजल्ट का विश्लेषण (Analysis) भी किया जाता है। इसके अलावा मोबाइल ऐप पर ऑनलाइन मॉक टेस्ट और वेबसाइट पर 150 फ्री मॉडल पेपर PDF भी उपलब्ध हैं।",
-      acts: [{ label: "📂 फ्री मॉडल पेपर देखें", fn: "openNotes" }]
+      ans: "📝 हर रविवार संस्थान में बिल्कुल परीक्षा जैसे माहौल में OMR शीट पर फुल-लेंथ टेस्ट होता है और क्लास में रिजल्ट का विश्लेषण (Analysis) भी किया जाता है। टेस्ट के लिए रजिस्ट्रेशन फॉर्म नीचे से भर सकते हैं, और इसके अलावा मोबाइल ऐप पर ऑनलाइन मॉक टेस्ट और वेबसाइट पर 150 फ्री मॉडल पेपर PDF भी उपलब्ध हैं।",
+      acts: [SUNDAY_FORM_L, { label: "📂 फ्री मॉडल पेपर देखें", fn: "openNotes" }]
     },
     {
       id: "app_online",
