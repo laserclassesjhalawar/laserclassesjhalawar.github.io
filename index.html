@@ -1037,7 +1037,3194 @@ nav a.nav-test:hover { background: #fff3c4; color: #1b1400; box-shadow: 0 4px 14
   .ai-fab-circle { animation: none; }
   .ai-typing i { animation: none; }
 }
+
+/* =====================================================================
+   LAPTOP / DESKTOP LAYOUT POLISH (mobile stays untouched)
+   ===================================================================== */
+@media (min-width: 64rem) {
+  body {
+    font-size: 1.08rem;
+  }
+
+  .page {
+    max-width: 78rem;
+    padding: 0 1.75rem;
+  }
+
+  header#siteHeader {
+    padding: .75rem 2rem;
+  }
+
+  .logo {
+    font-size: 1.4rem;
+  }
+
+  nav a {
+    font-size: .74rem;
+    padding: .28rem .6rem;
+  }
+
+  .hdr-bot-btn {
+    width: 2.7rem;
+    height: 2.7rem;
+  }
+
+  .hero {
+    padding: 2.35rem 2.25rem 2.35rem;
+    border-radius: 28px;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+    max-width: 24ch;
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    max-width: 44rem;
+  }
+
+  .hero-stats {
+    gap: .65rem;
+    max-width: 42rem;
+  }
+
+  .hero-stats div {
+    padding: .6rem .5rem;
+    border-radius: 14px;
+  }
+
+  .hero-stats b {
+    font-size: 1.3rem;
+  }
+
+  .hero-stats span {
+    font-size: .84rem;
+  }
+
+  .hero .buttons {
+    grid-template-columns: repeat(2, minmax(12rem, 18rem));
+    gap: .85rem;
+  }
+
+  .stats {
+    margin: -1.5rem 2.5rem 0;
+    padding: 1.25rem 1.75rem;
+  }
+
+  #courses, #gallery, #videos, #reviews, #why, #admission, #faq, #contact {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+  }
+  #results {
+    border-radius: 0 !important;
+    padding-left: max(1.75rem, calc((100vw - 78rem) / 2 + 1.75rem));
+    padding-right: max(1.75rem, calc((100vw - 78rem) / 2 + 1.75rem));
+  }
+  #results h2 { font-size: 1.38rem; }
+  #results .note { font-size: .84rem; }
+
+  .course-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  #results .people {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+    overflow-x: visible;
+  }
+
+  #results .people > * {
+    width: auto;
+    min-width: 0;
+  }
+
+  #results .people figure {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: .5rem;
+    border-radius: 16px;
+  }
+
+  #results .people img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 12px;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  #results .people strong {
+    font-size: .92rem;
+  }
+
+  #results .people span {
+    font-size: .78rem;
+  }
+
+  .people.two-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-auto-flow: row;
+    gap: 1rem;
+    overflow-x: visible;
+  }
+
+  .people.two-row > * {
+    width: auto;
+    min-width: 0;
+  }
+
+  .people.two-row figure {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: .5rem .5rem .7rem;
+    border-radius: 16px;
+  }
+
+  .people.two-row img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 12px;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .people.two-row figcaption {
+    text-align: center;
+  }
+
+  .people.two-row strong {
+    font-size: 1.05rem;
+  }
+
+  .people.two-row span {
+    font-size: .88rem;
+  }
+
+  #gallery {
+    max-width: 62rem;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 22px;
+    padding: 1.2rem 1.4rem 1.1rem;
+  }
+
+  #gallery h2 {
+    font-size: 1.5rem;
+    margin-bottom: .65rem;
+  }
+
+  #gallery .note {
+    font-size: .9rem;
+    margin-bottom: .8rem;
+  }
+
+  .gallery > * {
+    width: 8.5rem;
+  }
+
+  .review-grid.two-row {
+    grid-auto-columns: 16.5rem;
+    gap: .75rem;
+  }
+
+  .vgrid {
+    grid-auto-columns: 16.5rem;
+  }
+
+  .map {
+    height: 22rem;
+  }
+
+  .ai-box {
+    right: 1.75rem;
+    top: auto;
+    bottom: 15.8rem;
+    width: 26.5rem;
+    height: min(68dvh, 36rem);
+  }
+}
+
+
+/* Smooth light transition when opening notes.html */
+.page-go-anim {
+  position: fixed; inset: 0; z-index: 180;
+  display: grid; place-items: center; padding: 1rem;
+  background: radial-gradient(circle at 50% 45%, rgba(25,43,138,.92), rgba(10,20,80,.96));
+  color: #fff; text-align: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity .26s ease;
+}
+.page-go-anim.show { opacity: 1; pointer-events: auto; }
+.pga-card {
+  background: rgba(255,255,255,.1);
+  border: 1.5px solid rgba(255,200,61,.75);
+  border-radius: 20px; padding: 1.15rem 1.5rem;
+  box-shadow: 0 16px 40px rgba(0,0,0,.35);
+  animation: pgaPop .32s ease both;
+}
+.pga-ic { font-size: 2.1rem; line-height: 1.2; margin-bottom: .35rem; }
+.pga-tx { font: 700 1rem/1.4 var(--head); color: #ffd45e; }
+.pga-sub { font-size: .82rem; color: #dbe4ff; margin-top: .2rem; }
+@keyframes pgaPop {
+  from { opacity: 0; transform: translateY(10px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-go-anim, .pga-card { transition: none !important; animation: none !important; }
+}
+
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(14px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* =====================================================================
+   INDEX V2 VISUAL POLISH (Matching notes.html Royal Navy + Gold Theme)
+   ===================================================================== */
+
+/* 1. Top Gold Scroll Progress Bar under Sticky Header */
+.scroll-prog {
+  position: absolute; left: 0; bottom: 0; height: 2.5px; width: 0%;
+  background: linear-gradient(90deg, #ffc83d, #e8590c, #ffe48a);
+  box-shadow: 0 0 10px rgba(255,200,61,.7);
+  transition: width .08s linear;
+  pointer-events: none;
+}
+
+/* 2. Crisp Header Navigation Typography & Padding */
+nav { gap: .45rem; }
+nav a {
+  font-size: .8rem;
+  padding: .34rem .72rem;
+  line-height: 1.3;
+  letter-spacing: .01em;
+}
+@media (min-width: 64rem) {
+  nav { gap: .5rem; }
+  nav a {
+    font-size: .84rem;
+    padding: .38rem .78rem;
+  }
+}
+
+/* 3. Subtle Dot-Grid Texture on Hero (matching notes.html) */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.11) 1px, transparent 1px);
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 35%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 35%, #000 45%, transparent 100%);
+  opacity: .7;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 4. Sunday Test CTA: Royal Navy + Gold + Warm Orange Theme */
+.sunday-cta-box {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(360px 180px at 95% 0%, rgba(255,200,61,.28), transparent 65%),
+    radial-gradient(320px 180px at 0% 100%, rgba(232,89,12,.32), transparent 65%),
+    linear-gradient(135deg, #0a1450 0%, #16267c 58%, #2139a8 100%);
+  border: 2px solid #ffc83d;
+  border-radius: 20px;
+  padding: 1.15rem 1rem;
+  text-align: center;
+  box-shadow: 0 14px 32px rgba(10,20,80,.26), 0 0 0 3px rgba(255,200,61,.16);
+}
+.sunday-cta-box .tag {
+  margin-bottom: .45rem;
+  font-size: .78rem;
+  padding: .24rem .8rem;
+  background: linear-gradient(180deg, #ffe48a, #ffc83d);
+  color: #0a1450;
+  border: 0;
+  font-weight: 800;
+}
+.sunday-cta-box h3 {
+  color: #ffd45e;
+  font-size: 1.18rem;
+  font-weight: 800;
+  margin: .2rem 0 .35rem;
+  line-height: 1.35;
+}
+.sunday-cta-box p {
+  color: #dbe4ff;
+  font-size: .88rem;
+  margin: 0 auto .8rem;
+  max-width: 30rem;
+  line-height: 1.55;
+}
+.sunday-cta-box .btn {
+  font-size: .9rem;
+  padding: .56rem 1.3rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe07d, #ffb703);
+  color: #0a1450;
+  font-weight: 800;
+  border: 1.5px solid #fff3c4;
+  animation: goldPulse 2s infinite ease-in-out;
+}
+.sunday-cta-box .btn:hover { background: #fff3c4; }
+
+/* 5. Free Notes Promo Box: Royal Navy + Gold Theme (replacing purple/pink) */
+.promo-box {
+  background:
+    radial-gradient(460px 240px at 90% 0%, rgba(255,200,61,.26), transparent 65%),
+    radial-gradient(420px 240px at 5% 100%, rgba(232,89,12,.22), transparent 65%),
+    linear-gradient(135deg, #081142 0%, #14257a 55%, #1e3aa8 100%);
+  background-size: 100% 100%;
+  animation: none;
+  border: 2px solid #ffc83d;
+  box-shadow: 0 16px 36px rgba(10,20,80,.32), 0 0 0 3px rgba(255,200,61,.18);
+}
+.promo-box .tag { color: #0a1450; }
+.promo-box .btn.glow-red { color: #0a1450; }
+.promo-sub, .promo-steps { color: #dbe4ff; }
+
+/* 6. Selected Students & Teachers Cards: Subtle Hover Zoom + Gold Border Glow */
+#results .people figure,
+.people.two-row figure {
+  overflow: hidden;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+#results .people figure:hover,
+.people.two-row figure:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,200,61,.85);
+  box-shadow: 0 10px 24px rgba(10,20,80,.16), 0 0 0 2px rgba(255,200,61,.25);
+}
+#results .people img,
+.people.two-row img {
+  transition: transform .28s ease;
+}
+#results .people figure:hover img,
+.people.two-row figure:hover img {
+  transform: scale(1.04);
+}
+
+/* 7. Cleaner Floating Buttons Spacing (Desktop & Mobile) */
+.fab-notes {
+  right: 1rem;
+  bottom: 5.2rem;
+  width: 3.9rem;
+  height: 3.9rem;
+}
+.ai-fab {
+  right: 1rem;
+  bottom: 9.8rem;
+}
+.ai-hint {
+  right: 4.9rem;
+  bottom: 10.5rem;
+}
+.ai-box {
+  bottom: 14.5rem;
+}
+@media (max-width: 47.99rem) {
+  .fab-notes {
+    right: .75rem;
+    bottom: calc(4.15rem + env(safe-area-inset-bottom));
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+  .ai-fab {
+    right: .75rem;
+    bottom: calc(8.05rem + env(safe-area-inset-bottom));
+  }
+  .ai-fab-circle {
+    width: 3.1rem;
+    height: 3.1rem;
+  }
+  .ai-hint {
+    right: 4.2rem;
+    bottom: calc(8.75rem + env(safe-area-inset-bottom));
+  }
+  .ai-box {
+    bottom: calc(12.2rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunday-cta-box .btn { animation: none; }
+}
+
+/* =====================================================================
+   INDEX V3 UPGRADES: Countdown, Exam Finder, Map Preview, Dark Mode
+   ===================================================================== */
+
+/* Theme Toggle Button in Header */
+.theme-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .3rem;
+  height: 2.25rem; min-width: 2.25rem; padding: 0 .65rem;
+  border-radius: 999px; border: 1.5px solid var(--rule);
+  background: #fff; color: var(--ink);
+  font: 700 .8rem var(--body); cursor: pointer; flex: none;
+  box-shadow: 0 2px 8px rgba(10,20,80,.1);
+  transition: transform .15s ease, background .2s ease, border-color .2s ease;
+}
+.theme-btn:hover { transform: translateY(-1px); border-color: var(--mark); }
+.theme-btn:active { transform: scale(.94); }
+.theme-btn .tb-ic { font-size: 1rem; line-height: 1; }
+@media (max-width: 47.99rem) {
+  .theme-btn .tb-tx { display: none; }
+  .theme-btn { padding: 0; width: 2.3rem; height: 2.3rem; }
+}
+
+/* Sunday Test Live Countdown Timer */
+.st-timer-wrap {
+  margin: .55rem auto .85rem;
+  max-width: 23rem;
+}
+.st-timer-lbl {
+  font-size: .78rem; font-weight: 700; color: #ffe48a;
+  margin-bottom: .42rem; letter-spacing: .01em;
+}
+.st-timer {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: .45rem;
+}
+.st-unit {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,200,61,.45);
+  border-radius: 12px;
+  padding: .42rem .2rem;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.st-unit b {
+  display: block; font: 800 1.25rem/1.15 var(--head); color: #ffd45e;
+  font-variant-numeric: tabular-nums;
+}
+.st-unit span {
+  display: block; font-size: .68rem; color: #e8edff; font-weight: 600;
+}
+.st-live-msg {
+  display: inline-block; padding: .35rem .85rem; border-radius: 999px;
+  background: rgba(37,211,102,.2); border: 1px solid rgba(37,211,102,.65);
+  color: #b7ffcf; font: 700 .84rem var(--body);
+}
+
+/* Batch & Exam Finder (12th / Graduation Selector) */
+.finder-box {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  padding: 1.3rem 1.1rem;
+  margin: 1.6rem 0 .4rem;
+  box-shadow: var(--sh);
+}
+.finder-top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .7rem 1rem; margin-bottom: .95rem;
+}
+.finder-top h3 {
+  font-size: 1.18rem; font-weight: 800; color: var(--ink); margin: 0;
+}
+.finder-sub {
+  font-size: .86rem; color: var(--soft); margin-top: .15rem;
+}
+.finder-tabs {
+  display: inline-flex; gap: .35rem; padding: .26rem;
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 999px;
+}
+.finder-tabs button {
+  cursor: pointer; border: 0; border-radius: 999px;
+  padding: .42rem .95rem; background: transparent; color: var(--soft);
+  font: 700 .86rem var(--body);
+  transition: background .2s ease, color .2s ease, transform .12s ease;
+}
+.finder-tabs button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #ffd45e, #ffb703);
+  color: #0a1450;
+  box-shadow: 0 3px 10px rgba(242,169,0,.3);
+}
+.finder-tabs button:active { transform: scale(.96); }
+.finder-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem;
+}
+@media (min-width: 48rem) {
+  .finder-grid { grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+}
+.f-item {
+  display: flex; flex-direction: column; justify-content: space-between; gap: .45rem;
+  padding: .75rem .8rem; border-radius: 14px;
+  background: var(--paper); border: 1px solid var(--rule);
+  border-left: 4px solid var(--fc, #1d4ed8);
+  transition: transform .16s ease, box-shadow .18s ease;
+}
+.f-item:hover { transform: translateY(-2px); box-shadow: var(--sh); }
+.f-item strong { font: 700 .94rem/1.3 var(--head); color: var(--ink); display: block; }
+.f-item small { font-size: .78rem; color: var(--soft); line-height: 1.4; display: block; }
+.f-link {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: .25rem;
+  font: 700 .76rem var(--body); text-decoration: none;
+  padding: .24rem .68rem; border-radius: 999px;
+  background: #fff; color: var(--ink); border: 1px solid var(--rule);
+}
+.f-link:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.finder-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .65rem; margin-top: .95rem; padding-top: .85rem;
+  border-top: 1px solid var(--rule); font-size: .86rem; color: var(--soft);
+}
+.finder-foot .btn { padding: .48rem 1rem; font-size: .85rem; }
+
+/* Embedded Google Map inside Footer */
+.footer-map-wrap {
+  margin-top: 1rem;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255,200,61,.35);
+  box-shadow: 0 10px 26px rgba(0,0,0,.35);
+  background: #0d1645;
+}
+.footer-map-wrap .map {
+  margin-top: 0;
+  height: 14.5rem;
+  border-radius: 0;
+}
+@media (min-width: 48rem) {
+  .footer-map-wrap .map { height: 17rem; }
+}
+
+/* =====================================================================
+   DARK MODE THEME ([data-theme="dark"])
+   ===================================================================== */
+html[data-theme="dark"] {
+  --paper: #090f28;
+  --rule: #243066;
+  --ink: #eef2ff;
+  --soft: #b2bfe8;
+  --sh: 0 8px 24px rgba(0,0,0,.42);
+}
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(900px 420px at 100% -5%, rgba(255,200,61,.1), transparent 60%),
+    radial-gradient(800px 420px at -10% 8%, rgba(56,110,255,.16), transparent 60%),
+    var(--paper);
+  color: var(--ink);
+}
+html[data-theme="dark"] header#siteHeader {
+  background: rgba(9,15,40,.92);
+  border-bottom-color: rgba(255,200,61,.22);
+}
+html[data-theme="dark"] .logo span {
+  background: linear-gradient(90deg, #fff, #ffd45e);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+html[data-theme="dark"] nav a {
+  background: #131c46; border-color: #293878; color: #e8edff;
+}
+html[data-theme="dark"] nav a:hover {
+  background: var(--mark); color: #0a1450; border-color: var(--mark);
+}
+html[data-theme="dark"] nav a.nav-test {
+  background: linear-gradient(180deg, #ffe680, #ffc83d);
+  color: #1b1400; border-color: #f2a900;
+}
+html[data-theme="dark"] .theme-btn {
+  background: #131c46; border-color: rgba(255,200,61,.45); color: #ffd45e;
+}
+html[data-theme="dark"] .stats,
+html[data-theme="dark"] #why,
+html[data-theme="dark"] #admission,
+html[data-theme="dark"] #faq,
+html[data-theme="dark"] .finder-box,
+html[data-theme="dark"] .course-card,
+html[data-theme="dark"] .people figure,
+html[data-theme="dark"] .review-card,
+html[data-theme="dark"] .why li,
+html[data-theme="dark"] details[open] {
+  background: #11183c;
+  border-color: #243066;
+}
+html[data-theme="dark"] .batch-box {
+  background: linear-gradient(135deg, #161f4d, #101738);
+  border-color: rgba(255,200,61,.45);
+}
+html[data-theme="dark"] .step,
+html[data-theme="dark"] details,
+html[data-theme="dark"] .f-item,
+html[data-theme="dark"] .finder-tabs {
+  background: #0d1433;
+  border-color: #243066;
+}
+html[data-theme="dark"] .f-link {
+  background: #182356; border-color: #30418a; color: #eef2ff;
+}
+html[data-theme="dark"] .f-link:hover {
+  background: var(--mark); color: #0a1450; border-color: var(--mark);
+}
+html[data-theme="dark"] .course-icon {
+  background: rgba(255,255,255,.08);
+}
+html[data-theme="dark"] .why .why-ic {
+  background: rgba(255,200,61,.15);
+}
+html[data-theme="dark"] .tag {
+  background: rgba(255,200,61,.16);
+  border-color: rgba(255,200,61,.42);
+  color: #ffd45e;
+}
+html[data-theme="dark"] .hero .tag,
+html[data-theme="dark"] .sunday-cta-box .tag,
+html[data-theme="dark"] .promo-box .tag {
+  color: #0a1450;
+}
+html[data-theme="dark"] .hero .tag { color: #fff; }
+html[data-theme="dark"] .rating-chip {
+  background: linear-gradient(180deg, #ffe07d, #ffc83d);
+  color: #0a1450; border-color: #f2a900;
+}
+html[data-theme="dark"] .review-card::before { color: rgba(255,200,61,.22); }
+html[data-theme="dark"] .rc-reply {
+  background: #1a2456; border-left-color: var(--mark); color: #e8edff;
+}
+html[data-theme="dark"] .year-tabs button {
+  background: #131c46; border-color: #3b4da0; color: #e8edff;
+}
+html[data-theme="dark"] .year-tabs button[aria-pressed="true"] {
+  background: var(--mark); border-color: var(--mark); color: #0a1450;
+}
+html[data-theme="dark"] .gal-arrow {
+  background: rgba(17,24,60,.92); color: #ffd45e; border: 1px solid rgba(255,200,61,.4);
+}
+html[data-theme="dark"] .wa-panel,
+html[data-theme="dark"] .rv-box,
+html[data-theme="dark"] .ai-box {
+  background: #11183c; color: #eef2ff; border-color: #2c3a7a;
+}
+html[data-theme="dark"] .wa-panel input,
+html[data-theme="dark"] .rv-box input[type=text],
+html[data-theme="dark"] .rv-box select,
+html[data-theme="dark"] .rv-box textarea,
+html[data-theme="dark"] .ai-form input {
+  background: #0a102b; color: #fff; border-color: #2e3d82;
+}
+html[data-theme="dark"] .wa-chip {
+  background: #162052; border-color: #31428c; color: #eef2ff;
+}
+html[data-theme="dark"] .ai-row.bot .ai-m,
+html[data-theme="dark"] .ai-typing {
+  background: #182356; border-color: #2e3d82; color: #eef2ff;
+}
+html[data-theme="dark"] .ai-chips,
+html[data-theme="dark"] .ai-form {
+  background: #0d1433; border-top-color: #243066;
+}
+html[data-theme="dark"] .ai-chips button {
+  background: #162052; border-color: #31428c; color: #eef2ff;
+}
+html[data-theme="dark"] .ai-hint {
+  background: #131c46; color: #fff; border-color: var(--mark);
+}
+html[data-theme="dark"] .ai-hint::after {
+  border-color: transparent transparent transparent #131c46;
+}
+html[data-theme="dark"] .wa {
+  background: rgba(17,24,60,.9); color: #fff; border-color: rgba(37,211,102,.65);
+}
+html[data-theme="dark"] .callbar {
+  background: #0a102b; border-top-color: #243066;
+}
+html[data-theme="dark"] footer {
+  background: #040821;
+  border-top: 1px solid rgba(255,200,61,.2);
+}
+
+/* =====================================================================
+   INDEX V4 DESIGN POLISH: FAQ Accordion, Footer 2-Col, Timeline, Sheen, Hero
+   ===================================================================== */
+
+/* 1. Hero Title Gold-White Gradient & Frosted-Glass Stat Boxes */
+.hero h1 {
+  background: linear-gradient(105deg, #ffffff 0%, #fff6d6 35%, #ffd45e 68%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 3px 14px rgba(0,0,0,.22));
+}
+.hero-stats div {
+  background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.06));
+  border: 1px solid rgba(255,212,94,.38);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 6px 16px rgba(0,0,0,.18);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.hero-stats div:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255,212,94,.75);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 8px 20px rgba(255,200,61,.2);
+}
+
+/* 2. Course & Why-Us Cards: Diagonal Glass-Sheen Hover Effect */
+.course-card,
+.why li {
+  position: relative;
+  overflow: hidden;
+}
+.course-card::after,
+.why li::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -135%;
+  width: 58%;
+  height: 140%;
+  background: linear-gradient(105deg, transparent 15%, rgba(255,255,255,.42) 50%, transparent 85%);
+  transform: skewX(-18deg);
+  transition: left .55s cubic-bezier(.2,.8,.2,1);
+  pointer-events: none;
+}
+html[data-theme="dark"] .course-card::after,
+html[data-theme="dark"] .why li::after {
+  background: linear-gradient(105deg, transparent 15%, rgba(255,212,94,.16) 50%, transparent 85%);
+}
+.course-card:hover::after,
+.why li:hover::after {
+  left: 145%;
+}
+.course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(10,20,80,.14), 0 0 0 1px rgba(255,200,61,.35);
+}
+.why li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(10,20,80,.12), 0 0 0 1px rgba(255,200,61,.3);
+}
+
+/* 3. Admission Steps: Connected Gold Timeline on Desktop */
+.steps {
+  position: relative;
+}
+.step {
+  position: relative;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.step:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255,200,61,.75);
+  box-shadow: 0 10px 22px rgba(10,20,80,.1);
+}
+.step-no {
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 4px 12px rgba(242,169,0,.35);
+}
+@media (min-width: 48rem) {
+  .step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 2.05rem;
+    left: calc(50% + 1.45rem);
+    width: calc(100% + .75rem - 2.9rem);
+    height: 3px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #ffc83d, #e8590c);
+    opacity: .65;
+    z-index: 1;
+    pointer-events: none;
+  }
+}
+
+/* 4. FAQ: Modern + / - Circular Accordion */
+#faq details {
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+#faq details[open] {
+  border-color: rgba(255,200,61,.85);
+  box-shadow: 0 8px 22px rgba(10,20,80,.1), 0 0 0 2px rgba(255,200,61,.18);
+}
+#faq summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem;
+}
+#faq summary::-webkit-details-marker {
+  display: none;
+}
+#faq summary::after {
+  content: "+";
+  flex: none;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 700 1.2rem/1 var(--head);
+  color: var(--ink);
+  background: rgba(255,200,61,.22);
+  border: 1px solid rgba(255,200,61,.65);
+  transition: transform .22s ease, background .2s ease, color .2s ease;
+}
+#faq details[open] summary::after {
+  content: "−";
+  background: linear-gradient(180deg, #ffd45e, #ffb703);
+  color: #0a1450;
+  border-color: #f2a900;
+  transform: rotate(180deg);
+}
+html[data-theme="dark"] #faq summary::after {
+  color: #ffd45e;
+  background: rgba(255,200,61,.14);
+  border-color: rgba(255,200,61,.45);
+}
+html[data-theme="dark"] #faq details[open] summary::after {
+  color: #0a1450;
+}
+
+/* 5. Footer: 2-Column Compact Grid on Desktop */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.4rem;
+}
+.footer-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+.footer-grid .footer-section {
+  margin-bottom: 0;
+}
+@media (min-width: 52rem) {
+  .footer-grid {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-card::after, .why li::after, #faq summary::after {
+    transition: none !important;
+  }
+}
+
+/* =====================================================================
+   INDEX V5 MOBILE COMPACT POLISH
+   ===================================================================== */
+@media (max-width: 47.99rem) {
+  /* Exam Finder: 3 columns on mobile, compact labels, hide long description */
+  .finder-box {
+    padding: 1rem .75rem;
+    border-radius: 18px;
+  }
+  .finder-top h3 {
+    font-size: 1.05rem;
+  }
+  .finder-sub {
+    font-size: .78rem;
+  }
+  .finder-tabs button {
+    padding: .34rem .72rem;
+    font-size: .78rem;
+  }
+  .finder-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .42rem;
+  }
+  .f-item {
+    padding: .55rem .45rem;
+    border-radius: 11px;
+    border-left-width: 3px;
+    gap: .35rem;
+    min-width: 0;
+  }
+  .f-item small {
+    display: none;
+  }
+  .f-item strong {
+    font-size: .72rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .f-link {
+    font-size: .64rem;
+    padding: .18rem .42rem;
+    width: 100%;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  .finder-foot {
+    font-size: .78rem;
+    gap: .5rem;
+  }
+  .finder-foot .btn {
+    padding: .42rem .78rem;
+    font-size: .76rem;
+  }
+
+  /* Why Us: Option A compact 2-col spacing + right clearance from floating buttons */
+  #why {
+    padding: 1.15rem .75rem 1.05rem;
+    padding-right: 4.35rem;
+  }
+  #why h2 {
+    font-size: 1.28rem;
+    margin-bottom: .75rem;
+  }
+  ul.why {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .45rem;
+  }
+  .why li {
+    padding: .58rem .52rem .62rem;
+    font-size: .78rem;
+    line-height: 1.32;
+    border-top-width: 2.5px;
+    overflow-wrap: anywhere;
+  }
+  .why .why-ic {
+    width: 1.85rem;
+    height: 1.85rem;
+    font-size: 1rem;
+    margin-bottom: .3rem;
+    border-radius: 9px;
+  }
+
+  /* Keep floating buttons slightly tighter on mobile */
+  .fab-notes {
+    right: .55rem;
+    width: 3rem;
+    height: 3rem;
+  }
+  .ai-fab {
+    right: .55rem;
+  }
+  .ai-fab-circle {
+    width: 2.9rem;
+    height: 2.9rem;
+  }
+  .ai-fab-lbl {
+    font-size: .58rem;
+    padding: .08rem .4rem;
+  }
+}
+
+/* =====================================================================
+   INDEX V6 / V7 MOBILE CARD SIZING (Courses + Why Us 3-Col Compact)
+   ===================================================================== */
+@media (max-width: 47.99rem) {
+  /* Touch cards (#courses): 3 cards per row, narrower width, taller feel */
+  #courses {
+    padding-left: .65rem;
+    padding-right: .65rem;
+  }
+  #courses h2 {
+    font-size: 1.22rem;
+    margin-bottom: .7rem;
+  }
+  .course-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .4rem;
+  }
+  .course-grid .course-card:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+  .course-card {
+    padding: .68rem .42rem .75rem;
+    border-radius: 12px;
+    border-top-width: 3px;
+    gap: .25rem;
+    min-height: 8.6rem;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: rgba(255,200,61,.25);
+  }
+  .course-card:active {
+    transform: scale(.96);
+  }
+  .course-icon {
+    width: 1.95rem;
+    height: 1.95rem;
+    font-size: 1rem;
+    border-radius: 9px;
+    margin-bottom: .1rem;
+  }
+  .course-card strong {
+    font-size: .72rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .course-card span:not(.course-icon) {
+    font-size: .62rem;
+    line-height: 1.28;
+    overflow-wrap: anywhere;
+  }
+
+  /* Why Us: 3 cards per row on mobile, narrower & taller, clear of floating buttons */
+  #why {
+    padding: 1.05rem .6rem 1rem;
+  }
+  #why h2 {
+    font-size: 1.22rem;
+    margin-bottom: .7rem;
+  }
+  ul.why {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .38rem;
+    padding-right: 3.45rem;
+  }
+  .why li {
+    padding: .72rem .42rem .8rem;
+    font-size: .68rem;
+    line-height: 1.28;
+    min-height: 8.8rem;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    border-top-width: 2.5px;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+  }
+  .why .why-ic {
+    position: static;
+    transform: none;
+    width: 1.85rem;
+    height: 1.85rem;
+    font-size: .95rem;
+    margin-bottom: .35rem;
+    border-radius: 9px;
+  }
+}
+
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["EducationalOrganization", "LocalBusiness"],
+  "@id": "https://laserclassesjhalawar.github.io/#organization",
+  "name": "Laser Classes Jhalawar",
+  "url": "https://laserclassesjhalawar.github.io/",
+  "image": "https://laserclassesjhalawar.github.io/images/og-banner.png",
+  "logo": "https://laserclassesjhalawar.github.io/favicon.png",
+  "areaServed": "झालावाड़, राजस्थान",
+  "founder": { "@type": "Person", "name": "मनीष कुलारिया", "alternateName": "Manish Sir" },
+  "employee": [
+    { "@type": "Person", "name": "मनीष कुलारिया", "alternateName": "Manish Sir", "jobTitle": "Founder & सामान्य हिन्दी शिक्षक" },
+    { "@type": "Person", "name": "Bhupendra Kumar Lodha", "alternateName": "Bhupendra Sir", "jobTitle": "Website, App & Online Systems Administrator", "sameAs": "https://www.instagram.com/navvbhupendra" },
+    { "@type": "Person", "name": "आर. एस. सिसोदिया", "jobTitle": "संविधान एवं राजव्यवस्था शिक्षक" },
+    { "@type": "Person", "name": "लोकेश गुर्जर", "jobTitle": "रीज़निंग एवं गणित शिक्षक" },
+    { "@type": "Person", "name": "नवीन सुमन", "jobTitle": "राजस्थान इतिहास शिक्षक" },
+    { "@type": "Person", "name": "मनोज मेरोठा", "jobTitle": "राजस्थान भूगोल शिक्षक" },
+    { "@type": "Person", "name": "हरिओम सुमन", "alternateName": "Hariom Sir", "jobTitle": "राजस्थान कला और संस्कृति शिक्षक" },
+    { "@type": "Person", "name": "दुर्गालाल राठोर", "jobTitle": "संस्कृत शिक्षक" },
+    { "@type": "Person", "name": "सुष्मिता मैम", "jobTitle": "भारत का भूगोल शिक्षिका" },
+    { "@type": "Person", "name": "भानूप्रताप सिंह", "jobTitle": "कंप्यूटर शिक्षक" },
+    { "@type": "Person", "name": "लखन राठोर", "jobTitle": "विज्ञान" }
+  ],
+  "telephone": ["+91-8875472511", "+91-9252120834"],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "यूनियन बैंक के सामने, तांगा अड्डा, मंगलपुरा",
+    "addressLocality": "झालावाड़",
+    "addressRegion": "राजस्थान",
+    "postalCode": "326001",
+    "addressCountry": "IN"
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "opens": "07:00",
+    "closes": "19:00"
+  },
+  "sameAs": [
+    "https://www.instagram.com/laser_classes_jhalawar",
+    "https://youtube.com/@laserclasses"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "क्या मैं एडमिशन से पहले डेमो क्लास ले सकता हूँ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "हाँ, आप सीधे संस्थान आकर 3 दिन की फ्री डेमो क्लास ले सकते हैं और पढ़ाने का तरीका परख सकते हैं।"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "एडमिशन कैसे लें?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "आप कॉल या WhatsApp कर सकते हैं, या सीधे हमारे ऑफ़िस पधार सकते हैं। एडमिशन प्रक्रिया बहुत सरल है।"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "क्या ऑनलाइन पढ़ाई और टेस्ट सीरीज उपलब्ध है?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "हाँ, हमारे मोबाइल ऐप पर ऑनलाइन मॉक टेस्ट और संपूर्ण स्टडी मटेरियल उपलब्ध है।"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "फीस और किस्तों (Installment) की क्या सुविधा है?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "कोर्स के अनुसार उचित फीस रखी गई है। विस्तृत जानकारी के लिए आप हमें WhatsApp या कॉल कर सकते हैं।"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "name": "Laser Classes Jhalawar के कोर्स",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "item": { "@type": "Course", "name": "BSTC एवं PTET", "provider": { "@type": "EducationalOrganization", "name": "Laser Classes Jhalawar", "sameAs": "https://laserclassesjhalawar.github.io/" } } },
+    { "@type": "ListItem", "position": 2, "item": { "@type": "Course", "name": "CET, पटवारी, SI, VDO", "provider": { "@type": "EducationalOrganization", "name": "Laser Classes Jhalawar", "sameAs": "https://laserclassesjhalawar.github.io/" } } },
+    { "@type": "ListItem", "position": 3, "item": { "@type": "Course", "name": "REET शिक्षक ग्रेड 1, 2, 3", "provider": { "@type": "EducationalOrganization", "name": "Laser Classes Jhalawar", "sameAs": "https://laserclassesjhalawar.github.io/" } } },
+    { "@type": "ListItem", "position": 4, "item": { "@type": "Course", "name": "राजस्थान पुलिस एवं 4th Grade", "provider": { "@type": "EducationalOrganization", "name": "Laser Classes Jhalawar", "sameAs": "https://laserclassesjhalawar.github.io/" } } },
+    { "@type": "ListItem", "position": 5, "item": { "@type": "Course", "name": "RAS फाउंडेशन बैच", "provider": { "@type": "EducationalOrganization", "name": "Laser Classes Jhalawar", "sameAs": "https://laserclassesjhalawar.github.io/" } } }
+   ]
+  }
+ ]
+}
+</script>
+<script>
+try{if(localStorage.getItem("lc_theme_v1")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}
+</script>
 </head>
 <body>
-<!-- ... बाकी HTML बिल्कुल वैसा ही रखें, सिर्फ़ नीचे दिया गया <script> ब्लॉक अपडेट करें ... -->
+
+<!-- ICONS -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".4" stop-color="#fa7e1e"/><stop offset=".7" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs>
+  <symbol id="i-wa" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#25d366"/><path d="M12 5.5a6.5 6.5 0 0 0-5.6 9.8l-.9 3.2 3.3-.9A6.5 6.5 0 1 0 12 5.5z" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M9.6 9.2c.2-.4.5-.4.7-.3l.6 1.3c.1.2 0 .4-.1.5l-.4.5c.5 1 1.3 1.8 2.3 2.3l.5-.4c.2-.1.4-.2.6-.1l1.3.6c.2.1.2.4 0 .8-.3.7-1.2 1.1-2 .9-2.2-.6-4-2.4-4.5-4.6-.1-.6.1-1.2.5-1.5z" fill="#fff"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#ig)"/><rect x="6.5" y="6.5" width="11" height="11" rx="3.5" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="15.6" cy="8.4" r=".9" fill="#fff"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#f00"/><path d="M10 8.7v6.6l5.6-3.3z" fill="#fff"/></symbol>
+  <symbol id="i-gp" viewBox="0 0 24 24"><path d="M4 3v18l8.5-9z" fill="#00c3ff"/><path d="M4 3l8.5 9 3.9-2.3z" fill="#00f076"/><path d="M4 21l8.5-9 3.9 2.3z" fill="#ff3a44"/><path d="M16.4 9.7L20.5 12l-4.1 2.3-3.9-2.3z" fill="#ffd500"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#ea4335"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></symbol>
+</svg>
+
+<!-- HEADER -->
+<header id="siteHeader">
+  <a class="logo" href="#">
+    <img src="favicon.png" alt="Laser Classes Jhalawar Logo - Best Coaching in Jhalawar" width="36" height="36">
+    <span>Laser Classes</span>
+  </a>
+  <button type="button" class="theme-btn" id="themeToggle" aria-label="डार्क या लाइट मोड बदलें" title="डार्क / लाइट मोड">
+    <span class="tb-ic" id="themeIc" aria-hidden="true">🌙</span>
+    <span class="tb-tx" id="themeTx">डार्क</span>
+  </button>
+  <nav aria-label="मेन्यू" id="siteNav">
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLScMvmnZyRDrfdLeQP11vuADLgIXU5W1l3kXiFU5fVjV0DxQOA/viewform?usp=dialog" target="_blank" rel="noopener" class="nav-test">📝 SUNDAY TEST</a>
+    <a href="notes.html">FREE GIFT</a>
+    <a href="#courses">कोर्स</a>
+    <a href="#results">सफलता</a>
+    <a href="#teachers">शिक्षक</a>
+    <a href="#why">विशेषताएं</a>
+    <a href="#admission">एडमिशन</a>
+    <a href="#gallery">गैलरी</a>
+    <a href="#reviews">रिव्यू</a>
+    <a href="#faq">सवाल-जवाब</a>
+    <a href="#footer-contact-heading">संपर्क</a>
+  </nav>
+  <div class="scroll-prog" id="scrollProg" aria-hidden="true"></div>
+</header>
+
+<div class="page">
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <span class="tag">🔥 नया बैच प्रारंभ | 3 दिन की फ्री डेमो क्लास उपलब्ध</span>
+      <h1>Laser Classes Jhalawar – REET, BSTC, CET एवं राजस्थान प्रतियोगी परीक्षाओं की तैयारी</h1>
+      <p>CET, BSTC, REET, पटवारी और राजस्थान की अन्य प्रतियोगी परीक्षाओं की तैयारी। अनुभवी फैकल्टी, नियमित OMR टेस्ट और व्यक्तिगत मार्गदर्शन के साथ।</p>
+      <div class="hero-stats">
+        <div><b>10+</b><span>अनुभवी शिक्षक</span></div>
+        <div><b>3 दिन</b><span>फ्री डेमो</span></div>
+        <div><b>50+</b><span>OMR टेस्ट</span></div>
+        <div><b>150</b><span>फ्री मॉडल पेपर</span></div>
+      </div>
+      <div class="buttons">
+        <a class="btn hl" href="https://play.google.com/store/apps/details?id=com.hkfywo.mrblyu" target="_blank" rel="noopener">
+          <svg class="ic" aria-hidden="true"><use href="#i-gp"/></svg>ऐप डाउनलोड करें
+        </a>
+        <a class="btn" href="https://t.me/Laserclasses01" target="_blank" rel="noopener" style="background: linear-gradient(180deg, rgba(0,136,204,.85), rgba(0,102,153,.65)); border-color: rgba(255,255,255,.4);">
+          <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.06-.49-.83-.27-1.49-.42-1.43-.89.03-.25.38-.51 1.06-.78 4.15-1.81 6.91-3.01 8.28-3.6 3.94-1.67 4.76-1.96 5.29-1.97.12 0 .39.03.56.17.15.12.19.28.21.4-.01.07.01.38-.03.7z" fill="#fff"/></svg>Telegram चैनल ज्वाइन करें
+        </a>
+      </div>
+      <svg class="hero-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,30 C 240,60 480,0 720,20 C 960,40 1200,10 1440,30 L1440,60 L0,60 Z"></path>
+      </svg>
+    </section>
+
+    <!-- STATS -->
+    <dl class="stats">
+      <div><dt>30+</dt><dd>छात्र प्रति बैच (सीमित सीटें)</dd></div>
+      <div><dt>50+</dt><dd>फुल लेंथ OMR टेस्ट आयोजित</dd></div>
+      <div><dt>100%</dt><dd>नवीनतम सिलेबस आधारित नोट्स</dd></div>
+      <div><dt>1 to 1</dt><dd>व्यक्तिगत डाउट समाधान</dd></div>
+    </dl>
+
+    <section id="sunday-test-cta" style="margin: 1rem 0 .5rem; padding-top: .5rem;">
+      <div class="sunday-cta-box">
+        <span class="tag">⏰ सीटें सीमित — आज ही रजिस्टर करें</span>
+        <h3>🎯 रविवार OMR टेस्ट — फ्री रजिस्ट्रेशन खुला है!</h3>
+        <p>असली परीक्षा जैसा माहौल, पूरा एनालिसिस और रैंक पता करें — फॉर्म भरने में बस 1 मिनट लगेगा।</p>
+        <div class="st-timer-wrap" aria-live="polite">
+          <div class="st-timer-lbl" id="stTimerLbl">⏳ अगला रविवार OMR टेस्ट शुरू होने में:</div>
+          <div class="st-timer" id="stTimer">
+            <div class="st-unit"><b id="stDays">00</b><span>दिन</span></div>
+            <div class="st-unit"><b id="stHours">00</b><span>घंटे</span></div>
+            <div class="st-unit"><b id="stMins">00</b><span>मिनट</span></div>
+            <div class="st-unit"><b id="stSecs">00</b><span>सेकंड</span></div>
+          </div>
+        </div>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScMvmnZyRDrfdLeQP11vuADLgIXU5W1l3kXiFU5fVjV0DxQOA/viewform?usp=dialog" target="_blank" rel="noopener">
+          📝 अभी रजिस्टर करें
+        </a>
+      </div>
+    </section>
+
+    <section id="upcoming-batches" class="batch-box">
+      <span class="tag">📢 New Batch Alert</span>
+      <h3>BSTC, REET एवं RAJ-POLICE के नए बैच प्रारंभ!</h3>
+      <p>सुबह और शाम दोनों पारियों में नए बैच संचालित हैं। सीटें सीमित हैं, अपनी सुविधानुसार समय और डेमो क्लास की जानकारी के लिए सीधे ऑफ़िस पधारें या हमारे नंबर पर संपर्क करें।</p>
+      <a class="btn hl openWaBtn" href="https://wa.me/918875472511?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%B8%E0%A4%B0%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%203%20%E0%A4%A6%E0%A4%BF%E0%A4%A8%20%E0%A4%95%E0%A5%80%20%E0%A4%AB%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%A1%E0%A5%87%E0%A4%AE%E0%A5%8B%20%E0%A4%95%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%B8%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener" style="font-size: .88rem; padding: .52rem 1.1rem; margin-top: .85rem;">
+        <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>3 दिन की फ्री डेमो बुक करें
+      </a>
+    </section>
+
+    <section id="exam-finder" class="finder-box" aria-labelledby="finderHeading">
+      <div class="finder-top">
+        <div>
+          <h3 id="finderHeading">🎯 योग्यता के अनुसार परीक्षा चुनें</h3>
+          <p class="finder-sub">अपनी पढ़ाई चुनें और देखें आप किन-किन सरकारी परीक्षाओं के लिए योग्य हैं:</p>
+        </div>
+        <div class="finder-tabs" role="tablist" aria-label="योग्यता चुनें">
+          <button type="button" data-qual="12th" aria-pressed="true">📘 12वीं पास</button>
+          <button type="button" data-qual="grad" aria-pressed="false">🎓 ग्रेजुएशन</button>
+        </div>
+      </div>
+      <div class="finder-grid" id="finderGrid"></div>
+      <div class="finder-foot">
+        <span>सही बैच चुनने में मदद चाहिए?</span>
+        <a class="btn hl openWaBtn" href="https://wa.me/918875472511?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%B8%E0%A4%B0%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%85%E0%A4%AA%E0%A4%A8%E0%A5%80%20%E0%A4%AF%E0%A5%8B%E0%A4%97%E0%A5%8D%E0%A4%AF%E0%A4%A4%E0%A4%BE%20%E0%A4%95%E0%A5%87%20%E0%A4%B9%E0%A4%BF%E0%A4%B8%E0%A4%BE%E0%A4%AC%20%E0%A4%B8%E0%A5%87%20%E0%A4%B8%E0%A4%B9%E0%A5%80%20%E0%A4%AC%E0%A5%88%E0%A4%9A%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener">
+          <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>सर से गाइडेंस लें
+        </a>
+      </div>
+    </section>
+
+    <section id="courses">
+      <h2>हमारे प्रमुख कोर्स</h2>
+      <div class="course-grid">
+        <div class="course-card" role="button" tabindex="0" data-course="BSTC / PTET"><span class="course-icon">🎓</span><strong>BSTC एवं PTET</strong><span>कॉलेज चयन की तैयारी</span></div>
+        <div class="course-card" role="button" tabindex="0" data-course="CET"><span class="course-icon">📋</span><strong>CET · पटवारी · VDO</strong><span>अधीनस्थ सेवा तैयारी</span></div>
+        <div class="course-card" role="button" tabindex="0" data-course="REET"><span class="course-icon">📚</span><strong>REET ग्रेड 1, 2, 3</strong><span>शिक्षक भर्ती तैयारी</span></div>
+        <div class="course-card" role="button" tabindex="0" data-course="राजस्थान पुलिस"><span class="course-icon">🛡️</span><strong>पुलिस व 4th Grade</strong><span>नवीनतम सिलेबस बैच</span></div>
+        <div class="course-card" role="button" tabindex="0" data-course="RAS"><span class="course-icon">🏛️</span><strong>RAS फाउंडेशन</strong><span>Prelims + Mains</span></div>
+      </div>
+    </section>
+
+    <section id="results">
+      <h2>हमारे चयनित होनहार विद्यार्थी</h2>
+      <p class="note">BSTC एवं प्रतियोगी परीक्षाओं में Laser Classes के चमकते सितारे:</p>
+      <div class="sel-count">🏆 <b id="selNum" data-total="">0</b> चयनित विद्यार्थी</div>
+      <div class="year-tabs" id="yearTabs" hidden></div>
+      <div class="people" id="resultsRow">
+        <figure><img src="images/student1.jpeg" alt="रवीना लोधा" width="400" height="500" loading="lazy" decoding="async"><figcaption><span class="badge-selected">✓ चयनित</span><strong>रवीना लोधा</strong><span>BSTC 2026 · निर्मल कॉलेज झालावाड़</span></figcaption></figure>
+        <figure><img src="images/student2.png" alt="BSTC चयनित विद्यार्थी" width="400" height="500" loading="lazy" decoding="async"><figcaption><span class="badge-selected">✓ चयनित</span><strong>लोकेश भील</strong><span>BSTC 2026 · विद्या भारती कॉलेज सीकर</span></figcaption></figure>
+        <figure><img src="images/student3.jpeg" alt="BSTC चयनित विद्यार्थी" width="400" height="500" loading="lazy" decoding="async"><figcaption><span class="badge-selected">✓ चयनित</span><strong>आशीष वर्मा</strong><span>BSTC 2026 · निर्मल कॉलेज झालावाड़</span></figcaption></figure>
+        <figure><img src="images/student4.jpeg" alt="BSTC चयनित विद्यार्थी" width="400" height="500" loading="lazy" decoding="async"><figcaption><span class="badge-selected">✓ चयनित</span><strong>नितेश मेघवाल</strong><span>BSTC 2026 · दर्शन कॉलेज झालावाड़</span></figcaption></figure>
+        <figure><img src="images/student2.png" alt="BSTC चयनित विद्यार्थी" width="400" height="500" loading="lazy" decoding="async"><figcaption><span class="badge-selected">✓ चयनित</span><strong>अर्जुन प्रजापति</strong><span>BSTC 2026 · लोकमान्य तिलक उदयपुर</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section id="why">
+      <h2>हमें ही क्यों चुनें?</h2>
+      <ul class="why">
+        <li><span class="why-ic" aria-hidden="true">🏫</span>झालावाड़ का एकमात्र हाइब्रिड संस्थान (ऑफलाइन क्लास + ऑनलाइन ऐप सपोर्ट)</li>
+        <li><span class="why-ic" aria-hidden="true">🎯</span>3 दिन की निःशुल्क डेमो क्लास — पहले देखें, समझें, फिर तय करें</li>
+        <li><span class="why-ic" aria-hidden="true">👨‍🏫</span>अनुभवी विषय-विशेषज्ञों द्वारा अध्यापन और व्यक्तिगत मार्गदर्शन</li>
+        <li><span class="why-ic" aria-hidden="true">📝</span>हर रविवार OMR शीट पर टेस्ट — बिल्कुल परीक्षा जैसा माहौल</li>
+        <li><span class="why-ic" aria-hidden="true">📊</span>क्लास में रिजल्ट की समीक्षा और परफॉर्मेंस एनालिसिस</li>
+        <li><span class="why-ic" aria-hidden="true">📚</span>अपडेटेड प्रिंटेड नोट्स और टॉपिक-वाइज़ टेस्ट सीरीज</li>
+        <li><span class="why-ic" aria-hidden="true">🙋</span>डाउट क्लास में सवाल पूछने की पूरी आज़ादी</li>
+        <li><span class="why-ic" aria-hidden="true">👪</span>अभिभावकों को नियमित प्रगति रिपोर्ट (Student Progress Report)</li>
+      </ul>
+    </section>
+
+    <section class="promo">
+      <div class="promo-box">
+        <span class="tag">🎓 विद्यार्थियों के लिए विशेष सौगात</span>
+        <h3>🎁 फ्री स्टडी मटेरियल</h3>
+        <details class="promo-more">
+          <summary>📖 पूरी जानकारी देखें</summary>
+          <p class="promo-sub">REET, BSTC, CET (12+ व Graduation), VDO, पुलिस, LDC, PTET, 4th Grade और पटवारी के संपूर्ण सिलेबस और हर कोर्स के 15 फुल-लेंथ मॉडल टेस्ट पेपर — बिल्कुल फ्री डाउनलोड करें।</p>
+        </details>
+        <div class="promo-stats">
+          <div><b>13</b><span>सिलेबस</span></div>
+          <div><b>150</b><span>टेस्ट पेपर</span></div>
+          <div><b>100%</b><span>फ्री</span></div>
+        </div>
+       
+        <a class="btn glow-red" href="notes.html">📥 अभी फ्री डाउनलोड करें</a>
+        <p class="promo-steps">1️⃣ कोर्स चुनें &nbsp;→&nbsp; 2️⃣ PDF डाउनलोड करें</p>
+      </div>
+    </section>
+
+    <section id="teachers">
+      <h2>हमारे शिक्षक</h2>
+      <div class="people two-row">
+        <figure><img src="images/teacher1.jpeg" alt="मनीष कुलारिया" width="400" height="500" loading="lazy" decoding="async"><figcaption><strong>मनीष कुलारिया</strong><span>सामान्य हिन्दी</span></figcaption></figure>
+        <figure><img src="images/teacher2.png" alt="आर. एस. सिसोदिया" width="400" height="500" loading="lazy" decoding="async"><figcaption><strong>आर. एस. सिसोदिया</strong><span>संविधान एवं राजव्यवस्था</span></figcaption></figure>
+        <figure><img src="images/teacher4.jpeg" alt="नवीन सुमन" width="400" height="500" loading="lazy" decoding="async"><figcaption><strong>नवीन सुमन</strong><span>राजस्थान इतिहास</span></figcaption></figure>
+        <figure><img src="images/teacher3.png" alt="लोकेश गुर्जर" width="400" height="500" loading="lazy" decoding="async"><figcaption><strong>लोकेश गुर्जर</strong><span>रीज़निंग एवं गणित</span></figcaption></figure>
+        <figure><img src="images/teacher10.jpeg" alt="मनोज मेरोठा" width="400" height="500" loading="lazy" decoding="async"><figcaption><strong>मनोज मेरोठा</strong><span>राजस्थान भूगोल</span></figcaption></figure>
+        <figure><img src="images/teacher6.jpeg" alt="हरिओम सुमन" width="400" height="500" loading="lazy" decoding="async"><figcaption><strong>हरिओम सुमन</strong><span>राजस्थान कला और संस्कृति</span></figcaption></figure>
+        <figure><img src="images/teacher7.png" alt="दुर्गालाल राठोर" width="400" height="500" loading="lazy" decoding="async"><figcaption><strong>दुर्गालाल राठोर</strong><span>संस्कृत</span></figcaption></figure>
+        <figure><img src="images/teacher8.jpeg" alt="सुष्मिता मैम" width="400" height="500" loading="lazy" decoding="async"><figcaption><strong>सुष्मिता मैम</strong><span>भारत का भूगोल</span></figcaption></figure>
+        <figure><img src="images/teacher9.png" alt="भानूप्रताप सिंह" width="400" height="500" loading="lazy" decoding="async"><figcaption><strong>भानूप्रताप सिंह</strong><span>कंप्यूटर</span></figcaption></figure>
+        <figure><img src="images/teacher10.png" alt="लखन राठोर" width="400" height="500" loading="lazy" decoding="async"><figcaption><strong>लखन राठोर</strong><span>विज्ञान</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section id="admission">
+      <h2>एडमिशन कैसे लें</h2>
+      <p class="note">सिर्फ़ 4 आसान स्टेप, बस इतना करना है:</p>
+      <div class="steps">
+        <div class="step"><span class="step-no">1</span><strong>कॉल या WhatsApp करें</strong><span>हमें नंबर पर संपर्क करें</span></div>
+        <div class="step"><span class="step-no">2</span><strong>फ्री डेमो क्लास लें</strong><span>3 दिन खुद पढ़ाई का तरीका देखें</span></div>
+        <div class="step"><span class="step-no">3</span><strong>फीस जमा करें</strong><span>ऑफ़िस आकर एडमिशन पक्का करें</span></div>
+        <div class="step"><span class="step-no">4</span><strong>बैच जॉइन करें</strong><span>क्लास, टेस्ट और ऐप शुरू</span></div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2>हमारी कोचिंग का माहौल</h2>
+      <p class="note">क्लासरूम, और रविवार OMR टेस्ट के दौरान की तस्वीरें।</p>
+      <div class="gal-wrap"><button type="button" class="gal-arrow prev" aria-label="पिछली फोटो">‹</button><button type="button" class="gal-arrow next" aria-label="अगली फोटो">›</button>
+      <div class="gallery">
+        <img class="zoomable" src="images/class7.jpeg" alt="क्लासरूम" width="800" height="600" loading="lazy" decoding="async">
+        <img class="zoomable" src="images/class4.png" alt="रविवार OMR टेस्ट " width="800" height="600" loading="lazy" decoding="async">
+        <img class="zoomable" src="images/class9.jpeg" alt="क्लासरूम" width="800" height="600" loading="lazy" decoding="async">
+        <img class="zoomable" src="images/class1.jpeg" alt="क्लासरूम " width="800" height="600" loading="lazy" decoding="async">
+        <img class="zoomable" src="images/class2.jpeg" alt="क्लासरूम" width="800" height="600" loading="lazy" decoding="async">
+        <img class="zoomable" src="images/class6.jpeg" alt="कोचिंग कैंपस" width="800" height="600" loading="lazy" decoding="async">
+        <img class="zoomable" src="images/class3.jpeg" alt="टेस्ट सेशन" width="800" height="600" loading="lazy" decoding="async">
+        <img class="zoomable" src="images/class8.jpeg" alt="टेस्ट सेशन" width="800" height="600" loading="lazy" decoding="async">
+        <img class="zoomable" src="images/class10.jpeg" alt="टेस्ट सेशन" width="800" height="600" loading="lazy" decoding="async">
+        <img class="zoomable" src="images/class5.jpeg" alt="टेस्ट सेशन" width="800" height="600" loading="lazy" decoding="async">
+      </div></div>
+    </section>
+
+    <section id="reviews">
+      <h2>विद्यार्थियों की राय</h2>
+      <p class="note">
+        हमारे Google पेज पर जाकर और रिव्यू पढ़ें —
+        <a href="https://maps.app.goo.gl/fHx7DEpm4M8mp63F8" target="_blank" rel="noopener" class="rating-chip">⭐ Google रेटिंग देखें</a>
+        <button type="button" class="rv-add" id="rvOpen" hidden>✍️ रिव्यू लिखें</button>
+      </p>
+      <div class="review-grid two-row">
+        <div class="review-card">
+          <div class="rc-who"><div class="rc-av" aria-hidden="true"></div><div class="rc-info"><strong>Rakesh Lodha<span class="rc-stars"> ★★★★★</span></strong><span>BSTC बैच</span></div></div>
+          <p class="rc-text">“Laser Classes me padhai ka tarika bahut clear hai. Teachers har doubt patiently solve karte hain, aur weekly OMR test se exam ka real feel mil jata hai.”</p>
+          <button type="button" class="rc-more" hidden>पूरा पढ़ें ⌄</button>
+        </div>
+        <div class="review-card">
+          <div class="rc-who"><div class="rc-av" aria-hidden="true"></div><div class="rc-info"><strong>Yachana Gupta<span class="rc-stars"> ★★★★★</span></strong><span>REET बैच</span></div></div>
+          <p class="rc-text">“Pehle self-study me bahut confuse hoti thi, yaha aane ke baad syllabus ek dum clear हो गया. Notes bhi updated milte hain, revision aasan ho gaya.”</p>
+          <button type="button" class="rc-more" hidden>पूरा पढ़ें ⌄</button>
+        </div>
+        <div class="review-card">
+          <div class="rc-who"><div class="rc-av" aria-hidden="true"></div><div class="rc-info"><strong>Dev Gurjar<span class="rc-stars"> ★★★★★</span></strong><span>पटवारी बैच</span></div></div>
+          <p class="rc-text">“Sir log motivate bhi karte rehte hain, sirf padhai hi nahi. Fees bhi affordable hai aur result-oriented teaching hai.”</p>
+          <button type="button" class="rc-more" hidden>पूरा पढ़ें ⌄</button>
+        </div>
+        <div class="review-card">
+          <div class="rc-who"><div class="rc-av" aria-hidden="true"></div><div class="rc-info"><strong>Mohit Kumar<span class="rc-stars"> ★★★★★</span></strong><span>CET बैच</span></div></div>
+          <p class="rc-text">“Reasoning aur Maths jo pehle mushkil lagti thi, ab step-by-step samajh aati है. Doubt class me jitni baar pucho, utni baar samjhaya jata hai.”</p>
+          <button type="button" class="rc-more" hidden>पूरा पढ़ें ⌄</button>
+        </div>
+        <div class="review-card">
+          <div class="rc-who"><div class="rc-av" aria-hidden="true"></div><div class="rc-info"><strong>Rahul Rathore<span class="rc-stars"> ★★★★★</span></strong><span>BSTC बैच</span></div></div>
+          <p class="rc-text">“App me mock test dene se exam ka pressure kam feel hota है. Rajasthan GK के notes bahut helpful hain, sab kuch एक जगह mil jata है.”</p>
+          <button type="button" class="rc-more" hidden>पूरा पढ़ें ⌄</button>
+        </div>
+        <div class="review-card">
+          <div class="rc-who"><div class="rc-av" aria-hidden="true"></div><div class="rc-info"><strong>Tanmay Gautam<span class="rc-stars"> ★★★★★</span></strong><span>4th Grade बैच</span></div></div>
+          <p class="rc-text">“Pehle batch choti hoti thi to personal attention milta tha, har galti turant pakad ke batate hain. Environment bhi padhai wala hi rehta है.”</p>
+          <button type="button" class="rc-more" hidden>पूरा पढ़ें ⌄</button>
+        </div>
+        <div class="review-card">
+          <div class="rc-who"><div class="rc-av" aria-hidden="true"></div><div class="rc-info"><strong>Aayushi Verma<span class="rc-stars"> ★★★★★</span></strong><span>BSTC बैच</span></div></div>
+          <p class="rc-text">“Teachers का experience saaf dikhta है padhane me, mushkil topic भी aasan lagne lagta है. Printed notes से revision में बहुत time bachta है.”</p>
+          <button type="button" class="rc-more" hidden>पूरा पढ़ें ⌄</button>
+        </div>
+        <div class="review-card">
+          <div class="rc-who"><div class="rc-av" aria-hidden="true"></div><div class="rc-info"><strong>Muskan Sharma<span class="rc-stars"> ★★★★★</span></strong><span>VDO बैच</span></div></div>
+          <p class="rc-text">“Yaha ka mahaul bahut positive है, Sunday test के बाद result discuss karte hain to apni kami pata chal jati है. Fees भी genuine hai.”</p>
+          <button type="button" class="rc-more" hidden>पूरा पढ़ें ⌄</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="youtube">
+      <h2>एडमिशन से पहले ज़रूर देखें</h2>
+      <span class="tag">📢 एडमिशन लेने से पहले यह 2 मिनट का वीडियो ज़रूर देखें</span>
+      <div class="videos">
+        <iframe src="https://www.youtube.com/embed/ubxNAV6s-Jg" title="Laser Classes: एडमिशन से पहले देखें" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; fullscreen" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <section id="videos">
+      <span class="tag">▶ LATEST FROM YOUTUBE</span>
+      <h2>हमारे लेटेस्ट फ्री सेशन देखें</h2>
+      <p class="note">फ्री डेमो क्लास, मैराथन सेशन और परीक्षा की रणनीति के वीडियो।</p>
+      <div class="vgrid">
+        <button class="vcard" data-id="oeWIxqofzWc" aria-label="वीडियो चलाएँ"></button>
+        <button class="vcard" data-id="aVXnDNnw-Kw" aria-label="वीडियो चलाएँ"></button>
+        <button class="vcard" data-id="kLGIfkYMUT8" aria-label="वीडियो चलाएँ"></button>
+        <button class="vcard" data-id="Gj6Y7Es_9Zs" aria-label="वीडियो चलाएँ"></button>
+        <button class="vcard" data-id="qP1SEp8ECU8" aria-label="वीडियो चलाएँ"></button> 
+        <button class="vcard" data-id="jW5Qc-OlhFc" aria-label="वीडियो चलाएँ"></button>
+        <button class="vcard" data-id="6U1fhY6Mcpw" aria-label="वीडियो चलाएँ"></button>
+        <button class="vcard" data-id="BRwYvLhbFrQ" aria-label="वीडियो चलाएँ"></button>
+        <button class="vcard" data-id="6IfEpKFDT_g" aria-label="वीडियो चलाएँ"></button>
+        <button class="vcard" data-id="XRhjnQ1kENQ" aria-label="वीडियो चलाएँ"></button>
+        <button class="vcard" data-id="LNJ6CQjElkw" aria-label="वीडियो चलाएँ"></button>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>अक्सर पूछे जाने वाले सवाल</h2>
+      <details><summary>क्या मैं एडमिशन से पहले डेमो क्लास ले सकता हूँ?</summary><p>हाँ, आप सीधे संस्थान आकर 3 दिन की फ्री डेमो क्लास ले सकते हैं और पढ़ाने का तरीका परख सकते हैं।</p></details>
+      <details><summary>एडमिशन कैसे लें?</summary><p>आप कॉल या WhatsApp कर सकते हैं, या सीधे हमारे ऑफ़िस पधार सकते हैं। एडमिशन प्रक्रिया बहुत सरल है।</p></details>
+      <details><summary>क्या ऑनलाइन पढ़ाई और टेस्ट सीरीज उपलब्ध है?</summary><p>हाँ, हमारे मोबाइल ऐप पर ऑनलाइन मॉक टेस्ट और संपूर्ण स्टडी मटेरियल उपलब्ध है।</p></details>
+      <details><summary>फीस और किस्तों (Installment) की क्या सुविधा है?</summary><p>कोर्स के अनुसार उचित फीस रखी गई है। विस्तृत जानकारी के लिए आप हमें WhatsApp या कॉल कर सकते हैं।</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+      <section class="footer-section" aria-labelledby="footer-contact-heading">
+        <h2 class="footer-heading" id="footer-contact-heading">पता एवं संपर्क</h2>
+        <p class="footer-line">यूनियन बैंक के सामने, तांगा अड्डा, मंगलपुरा, झालावाड़, राजस्थान</p>
+        <p class="footer-line"><strong>फ़ोन:</strong> <a href="tel:+918875472511">88754 72511</a> · <a href="tel:+919252120834">92521 20834</a></p>
+        <p class="footer-line"><strong>कार्यालय समय:</strong> सोमवार – शनिवार (सुबह 7:00 बजे – शाम 7:00 बजे) | रविवार: केवल टेस्ट एवं डाउट सत्र</p>
+        <div class="footer-social-links" aria-label="सोशल मीडिया और लोकेशन लिंक">
+          <a class="footer-social-btn footer-wa" href="https://wa.me/918875472511?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%B8%E0%A4%B0%2C%20%E0%A4%AE%E0%A5%88%E0%A4%82%20Laser%20Classes%20%E0%A4%95%E0%A5%80%20%E0%A4%B5%E0%A5%87%E0%A4%AC%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%9F%20%E0%A4%B8%E0%A5%87%20%E0%A4%86%E0%A4%AF%E0%A4%BE%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%95%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%B8%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%94%E0%A4%B0%20%E0%A4%AB%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%A1%E0%A5%87%E0%A4%AE%E0%A5%8B%20%E0%A4%95%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%B8%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener">
+            <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp
+          </a>
+          <a class="footer-social-btn footer-yt" href="https://youtube.com/@laserclasses" target="_blank" rel="noopener">
+            <svg class="ic" aria-hidden="true"><use href="#i-yt"/></svg> YouTube
+          </a>
+          <a class="footer-social-btn footer-ig" href="https://www.instagram.com/laser_classes_jhalawar" target="_blank" rel="noopener">
+            <svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg> Instagram
+          </a>
+          <a class="footer-social-btn footer-map" href="https://maps.app.goo.gl/fHx7DEpm4M8mp63F8" target="_blank" rel="noopener">
+            <svg class="ic" aria-hidden="true"><use href="#i-map"/></svg> Google Map
+          </a>
+        </div>
+        <div class="footer-map-wrap">
+          <iframe class="map" title="Laser Classes Jhalawar Location Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Laser%20Classes%20Tanga%20Adda%20Mangalpura%20Jhalawar%20Rajasthan&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+        </div>
+      </section>
+
+      <div class="footer-col-right">
+      <section class="footer-section" aria-labelledby="footer-institution-heading">
+        <h2 class="footer-heading" id="footer-institution-heading">संस्थान विवरण</h2>
+        <p class="footer-line"><strong>संस्थान का नाम:</strong> लेज़र क्लासेज झालावाड़ (Laser Classes Jhalawar)</p>
+        <p class="footer-line"><strong>संचालक / संस्थापक:</strong> मनीष कुलारिया सर (Manish Sir)</p>
+        <p class="footer-line"><strong>मुख्य परीक्षाएँ:</strong> REET, BSTC, CET, पटवारी, VDO, राजस्थान पुलिस एवं RAS फाउंडेशन बैच</p>
+      </section>
+
+      <section class="footer-section" aria-labelledby="footer-about-heading">
+        <h2 class="footer-heading" id="footer-about-heading">हमारे बारे में (About Us)</h2>
+        <p class="footer-about">लेज़र क्लासेज झालावाड़, झालावाड़ (राजस्थान) में प्रतियोगी परीक्षाओं की तैयारी कराने वाला एक समर्पित शिक्षण संस्थान है। यहाँ विद्यार्थियों को अनुभवी विषय-विशेषज्ञों के मार्गदर्शन में REET, BSTC, CET एवं राजस्थान की अन्य प्रतियोगी परीक्षाओं की तैयारी कराई जाती है। संस्थान में 3 दिन की निःशुल्क डेमो क्लास, अपडेटेड प्रिंटेड नोट्स, नियमित OMR आधारित परीक्षा-स्तरीय टेस्ट तथा मोबाइल ऐप के माध्यम से ऑनलाइन टेस्ट सीरीज़ की सुविधा उपलब्ध है। हमारा उद्देश्य विद्यार्थियों को कक्षा शिक्षण, अभ्यास और नियमित मूल्यांकन के माध्यम से बेहतर तैयारी में सहयोग देना है।</p>
+      </section>
+
+      </div>
+      </div>
+
+      <hr class="footer-divider">
+      <p class="footer-admin">
+        Website, App &amp; Online Systems Administrator: <strong>Bhupendra Sir</strong>
+<a href="https://www.instagram.com/navvbhupendra" target="_blank" rel="noopener" style="white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; text-decoration: none;">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+    </svg>
+    <span>@navvbhupendra</span>
+  </a>
+      </p>
+      <p class="footer-copy">© 2026 लेज़र क्लासेज, झालावाड़। सर्वाधिकार सुरक्षित।</p>
+    </div>
+  </footer>
+</div>
+
+<!-- MOBILE CALL BAR -->
+<div class="callbar">
+  <a class="cb-call" href="tel:+918875472511">📞 कॉल करें</a>
+  <a class="cb-wa openWaBtn" href="https://wa.me/918875472511?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%B8%E0%A4%B0%2C%20%E0%A4%AE%E0%A5%88%E0%A4%82%20Laser%20Classes%20%E0%A4%95%E0%A5%80%20%E0%A4%B5%E0%A5%87%E0%A4%AC%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%9F%20%E0%A4%B8%E0%A5%87%20%E0%A4%86%E0%A4%AF%E0%A4%BE%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%95%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%B8%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%94%E0%A4%B0%20%E0%A4%AB%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%A1%E0%A5%87%E0%A4%AE%E0%A5%8B%20%E0%A4%95%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%B8%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+</div>
+
+
+<!-- LIGHT TRANSITION WHEN OPENING NOTES PAGE -->
+<div id="pageGoAnim" class="page-go-anim" aria-hidden="true">
+  <div class="pga-card">
+    <div class="pga-ic">📂</div>
+    <div class="pga-tx">स्टडी लाइब्रेरी खुल रही है...</div>
+    <div class="pga-sub">कृपया प्रतीक्षा करें</div>
+  </div>
+</div>
+
+<!-- VIDEO POPUP -->
+<div id="vmodal" class="vmodal" hidden>
+  <button class="vclose" aria-label="बंद करें">✕</button>
+  <div class="vbox"></div>
+</div>
+
+<!-- IMAGE LIGHTBOX -->
+<div id="imodal" class="vmodal" hidden>
+  <button class="vclose" aria-label="बंद करें">✕</button>
+  <img id="ibig" src="" alt="">
+</div>
+
+<!-- WHATSAPP POPUP (naam + exam) -->
+<div id="waModal" class="vmodal" hidden role="dialog" aria-modal="true" aria-label="WhatsApp पर जानकारी पाएं">
+  <button class="vclose" aria-label="बंद करें">✕</button>
+  <div class="wa-panel">
+    <div class="wa-head">
+      <span class="wa-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></span>
+      <div><h3>WhatsApp पर जानकारी पाएं</h3><p>नाम लिखें और परीक्षा चुनें, मैसेज अपने आप बन जाएगा</p></div>
+    </div>
+    <label for="waName">1. आपका नाम</label>
+    <input id="waName" type="text" autocomplete="name" placeholder="अपना नाम लिखें">
+    <div class="wa-q">2. किस परीक्षा की तैयारी करनी है?</div>
+    <div class="wa-chips" id="waChips"></div>
+    <p class="wa-err" id="waErr" role="alert"></p>
+    <button type="button" class="btn wa-send" id="waSend"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp पर भेजें</button>
+  </div>
+</div>
+
+<!-- FLOATING FREE NOTES BUTTON -->
+<a class="fab-notes" href="notes.html" aria-label="फ्री नोट्स, सिलेबस और टेस्ट पेपर"><span class="fab-ic">📂</span><span class="fab-tx">फ्री नोट्स</span></a>
+
+<!-- FLOATING WHATSAPP (desktop) -->
+<a class="wa openWaBtn" href="https://wa.me/918875472511?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%B8%E0%A4%B0%2C%20%E0%A4%AE%E0%A5%88%E0%A4%82%20Laser%20Classes%20%E0%A4%95%E0%A5%80%20%E0%A4%B5%E0%A5%87%E0%A4%AC%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%9F%20%E0%A4%B8%E0%A5%87%20%E0%A4%86%E0%A4%AF%E0%A4%BE%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%95%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%B8%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%94%E0%A4%B0%20%E0%A4%AB%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%A1%E0%A5%87%E0%A4%AE%E0%A5%8B%20%E0%A4%95%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%B8%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener" aria-label="WhatsApp पर बात करें">
+  <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp
+</a>
+
+<script>
+/* WhatsApp: number 8875472511, message pehle se likha hua */
+window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + encodeURIComponent(msg); };
+(function () {
+  var f = document.getElementById("leadForm");
+  if (!f) return;
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("leadName").value.trim();
+    var course = document.getElementById("leadCourse").value;
+    var msg = "नमस्ते सर, " + (name ? "मेरा नाम " + name + " है। " : "") +
+      "मैं Laser Classes की वेबसाइट से आया हूँ। मुझे " + (course ? course + " की " : "कोर्स की ") + "जानकारी और फ्री डेमो क्लास चाहिए।";
+    window.open(window.LC_WA(msg), "_blank", "noopener");
+  });
+})();
+</script>
+<script>
+/* Sticky header shadow */
+(function () {
+  var header = document.getElementById("siteHeader");
+  var bar = document.getElementById("scrollProg");
+  function onScroll() {
+    if (header) header.classList.toggle("scrolled", window.scrollY > 40);
+    if (bar) {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0) + "%";
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  onScroll();
+})();
+
+/* Floating Free Notes: hero ke baad show ho, footer ke contact section tak visible rahe */
+(function () {
+  var fab = document.querySelector(".fab-notes");
+  if (!fab) return;
+  var hero = document.querySelector(".hero");
+  var contact = document.getElementById("footer-contact-heading");
+  if (!hero || !contact) return;
+
+  function update() {
+    var heroRect = hero.getBoundingClientRect();
+    var contactRect = contact.getBoundingClientRect();
+    var heroGone = heroRect.bottom <= 0;
+    var footerContactReached = contactRect.top <= window.innerHeight;
+
+    if (heroGone && !footerContactReached) {
+      fab.classList.add("fab-visible");
+    } else {
+      fab.classList.remove("fab-visible");
+    }
+  }
+
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update, { passive: true });
+  update();
+})();
+
+/* Gallery lightbox */
+(function () {
+  var modal = document.getElementById("imodal");
+  if (!modal) return;
+  var big = document.getElementById("ibig");
+  function close() { modal.hidden = true; big.src = ""; }
+  document.querySelectorAll(".gallery img.zoomable").forEach(function (img) {
+    img.addEventListener("click", function () { big.src = img.src; big.alt = img.alt; modal.hidden = false; });
+  });
+  modal.addEventListener("click", function (e) { if (e.target === modal || e.target.classList.contains("vclose")) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+})();
+
+/* Auto-scroll sliders (sirf tab, jab user touch/hover na kar raha ho) */
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".people, .gallery, .vgrid, .review-grid").forEach(function (row) {
+    var pausedUntil = 0;
+    function pause(ms) { pausedUntil = Date.now() + ms; }
+    ["mouseenter", "touchstart", "focusin", "wheel", "pointerdown"].forEach(function (ev) {
+      row.addEventListener(ev, function () { pause(8000); }, { passive: true });
+    });
+    row.addEventListener("scroll", function () { if (!row._auto) pause(4000); }, { passive: true });
+    setInterval(function () {
+      if (Date.now() < pausedUntil || !row.firstElementChild) return;
+      var r = row.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      var gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+      var step = row.firstElementChild.getBoundingClientRect().width + gap;
+      row._auto = true;
+      if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 4) row.scrollTo({ left: 0, behavior: "smooth" });
+      else row.scrollBy({ left: step, behavior: "smooth" });
+      setTimeout(function () { row._auto = false; }, 900);
+    }, 2500);
+  });
+})();
+
+/* YouTube popup */
+(function () {
+  var modal = document.getElementById("vmodal"), box = modal.querySelector(".vbox");
+  function close() { modal.hidden = true; box.innerHTML = ""; }
+  function setThumb(c) { c.style.backgroundImage = "url(https://img.youtube.com/vi/" + c.dataset.id + "/hqdefault.jpg)"; }
+  var thumbObs = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { setThumb(e.target); thumbObs.unobserve(e.target); } });
+  }, { rootMargin: "300px" }) : null;
+  document.querySelectorAll(".vcard").forEach(function (c) {
+    thumbObs ? thumbObs.observe(c) : setThumb(c);
+    c.addEventListener("click", function () {
+      box.innerHTML = '<iframe src="https://www.youtube.com/embed/' + c.dataset.id + '?autoplay=1" title="Laser Classes video" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
+      modal.hidden = false;
+    });
+  });
+  modal.addEventListener("click", function (e) { if (e.target === modal || e.target.classList.contains("vclose")) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+})();
+
+/* Scroll reveal + stats counter */
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+
+  var items = document.querySelectorAll("main > section:not(.hero), .stats");
+  var rev = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rev.unobserve(e.target); } });
+  }, { threshold: 0.05 });
+  items.forEach(function (el) { el.classList.add("reveal"); rev.observe(el); });
+
+  document.querySelectorAll(".stats dt").forEach(function (dt) {
+    var m = dt.textContent.trim().match(/^(\d+)([+%]?)$/);
+    if (!m) return;
+    var target = +m[1], suffix = m[2], done = false;
+    dt.textContent = "0" + suffix;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting || done) return;
+        done = true; io.disconnect();
+        var t0 = performance.now(), dur = 1400;
+        (function tick(now) {
+          var p = Math.min((now - t0) / dur, 1);
+          dt.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        })(t0);
+      });
+    }, { threshold: 0.5 });
+    io.observe(dt);
+  });
+})();
+</script>
+<script>
+/* WhatsApp popup: naam + exam -> WhatsApp (8875472511) me message pehle se likha */
+(function () {
+  var modal = document.getElementById("waModal");
+  if (!modal) return;
+  var EXAMS = ["REET", "BSTC / PTET", "CET", "पटवारी / SI / VDO", "राजस्थान पुलिस", "4th Grade", "LDC", "RAS"];
+  var nameEl = document.getElementById("waName"), chips = document.getElementById("waChips"), err = document.getElementById("waErr");
+  var picked = "";
+  EXAMS.forEach(function (x) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "wa-chip"; b.textContent = x; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () {
+      picked = x; err.textContent = "";
+      Array.prototype.forEach.call(chips.children, function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+    });
+    chips.appendChild(b);
+  });
+  function open(e) { if (e) e.preventDefault(); err.textContent = ""; modal.hidden = false; }
+  document.querySelectorAll(".openWaBtn").forEach(function (b) { b.addEventListener("click", open); });
+  document.getElementById("waSend").addEventListener("click", function () {
+    var name = nameEl.value.trim();
+    if (!name) { err.textContent = "कृपया अपना नाम लिखें"; nameEl.focus(); return; }
+    if (!picked) { err.textContent = "कृपया परीक्षा चुनें"; return; }
+    var msg = "नमस्ते सर, मेरा नाम " + name + " है। मैं " + picked + " की तैयारी करना चाहता हूँ।";
+    window.open(window.LC_WA(msg), "_blank", "noopener");
+    modal.hidden = true;
+  });
+  modal.addEventListener("click", function (e) { if (e.target === modal || e.target.classList.contains("vclose")) modal.hidden = true; });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") modal.hidden = true; });
+})();
+</script>
+
+<div id="rvModal" hidden role="dialog" aria-modal="true" aria-labelledby="rvTitle">
+  <div class="rv-box">
+    <button type="button" class="rv-x" id="rvClose" aria-label="बंद करें">✕</button>
+    <h3 id="rvTitle">अपना रिव्यू लिखें</h3>
+    <p class="note">आपका अनुभव दूसरे विद्यार्थियों की मदद करेगा।</p>
+    <div id="rvForm">
+      <label for="rvName">आपका नाम</label>
+      <input type="text" id="rvName" maxlength="40" autocomplete="name" placeholder="जैसे: प्रवीन प्रजापति ">
+      <label for="rvCourse">आप कौन सा बैच कर रहे हैं?</label>
+      <select id="rvCourse">
+        <option>REET</option><option>BSTC</option><option>CET</option><option>VDO</option>
+        <option>राजस्थान पुलिस</option><option>LDC</option><option>PTET</option><option>4th Grade</option><option>पटवारी</option><option>अन्य</option>
+      </select>
+      <label>रेटिंग</label>
+      <div class="rv-stars" id="rvStars" role="radiogroup" aria-label="रेटिंग"></div>
+      <label for="rvText">आपका रिव्यू</label>
+      <textarea id="rvText" maxlength="300" placeholder="कोचिंग में आपको क्या अच्छा लगा?"></textarea>
+      <div class="rv-count"><span id="rvCnt">0</span>/300</div>
+      <div class="rv-hp" aria-hidden="true"><label>Website <input type="text" id="rvHp" tabindex="-1" autocomplete="off"></label></div>
+      <button type="button" class="rv-send" id="rvSend">रिव्यू भेजें</button>
+      <div class="rv-msg" id="rvMsg" role="status"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== Student reviews (Firebase Firestore) ===== */
+(function () {
+  var FIREBASE_CONFIG = {
+    apiKey: "AIzaSyC4fqFmn65B3YnokGAmZ-8Z-D6o-iQflcw",
+    authDomain: "laser-classes.firebaseapp.com",
+    projectId: "laser-classes",
+    appId: "1:493919135060:web:1e61ca0665920f428a54c1"
+  };
+  var COOLDOWN_MS = 24 * 60 * 60 * 1000;
+
+  var section = document.getElementById("reviews");
+  var grid = section && section.querySelector(".review-grid");
+  var openBtn = document.getElementById("rvOpen");
+  if (!grid || !openBtn || !FIREBASE_CONFIG.projectId) return;
+
+  var modal = document.getElementById("rvModal"), msg = document.getElementById("rvMsg");
+  var nameI = document.getElementById("rvName"), courseI = document.getElementById("rvCourse"), textI = document.getElementById("rvText");
+  var hp = document.getElementById("rvHp"), send = document.getElementById("rvSend"), cnt = document.getElementById("rvCnt");
+  var starsBox = document.getElementById("rvStars"), rating = 5, db = null, fs = null;
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function stars(n) { return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n); }
+
+  function card(d) {
+    var c = el("div", "review-card rc-dyn");
+    if (d.id) c.dataset.rvId = d.id;
+    var who = el("div", "rc-who");
+    var av = el("div", "rc-av"); av.setAttribute("aria-hidden", "true");
+    var info = el("div", "rc-info");
+    var strong = el("strong", "", d.name);
+    strong.appendChild(el("span", "rc-stars", " " + stars(d.rating || 5)));
+    info.appendChild(strong);
+    info.appendChild(el("span", "", d.course + (d.course === "अन्य" ? "" : " बैच")));
+    who.appendChild(av); who.appendChild(info);
+    c.appendChild(who);
+    c.appendChild(el("p", "rc-text", "“" + d.text + "”"));
+
+    var replyText = typeof d.reply === "string" ? d.reply.trim() : "";
+    if (replyText) {
+      var replyBox = el("div", "rc-reply");
+      var replyLabel = el("strong", "", "Laser Classes का जवाब: ");
+      replyBox.appendChild(replyLabel);
+      replyBox.appendChild(document.createTextNode(replyText));
+      c.appendChild(replyBox);
+    }
+
+    var more = el("button", "rc-more", "पूरा पढ़ें ⌄"); more.type = "button"; more.hidden = true;
+    c.appendChild(more);
+    return c;
+  }
+
+  for (var i = 1; i <= 5; i++) (function (n) {
+    var b = el("button", "", "★"); b.type = "button";
+    b.setAttribute("role", "radio"); b.setAttribute("aria-label", n + " स्टार");
+    b.addEventListener("click", function () { rating = n; paint(); });
+    starsBox.appendChild(b);
+  })(i);
+  function paint() { Array.prototype.forEach.call(starsBox.children, function (b, k) { b.className = k < rating ? "on" : ""; b.setAttribute("aria-checked", k < rating ? "true" : "false"); }); }
+  paint();
+
+  textI.addEventListener("input", function () { cnt.textContent = textI.value.length; });
+  function setMsg(t, cls) { msg.textContent = t; msg.className = "rv-msg " + (cls || ""); }
+  function openM() { setMsg(""); modal.hidden = false; document.documentElement.style.overflow = "hidden"; setTimeout(function () { nameI.focus(); }, 50); }
+  function closeM() { modal.hidden = true; document.documentElement.style.overflow = ""; openBtn.focus(); }
+  openBtn.addEventListener("click", openM);
+  document.getElementById("rvClose").addEventListener("click", closeM);
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeM(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) closeM(); });
+
+  function lastTime() { try { return parseInt(localStorage.getItem("lc_rv_t"), 10) || 0; } catch (e) { return 0; } }
+  function markTime() { try { localStorage.setItem("lc_rv_t", String(Date.now())); } catch (e) {} }
+
+  send.addEventListener("click", function () {
+    if (hp.value) return;
+    var name = nameI.value.trim(), text = textI.value.trim();
+    if (name.length < 2) return setMsg("कृपया अपना नाम लिखें।", "err");
+    if (text.length < 15) return setMsg("रिव्यू कम से कम 15 अक्षर का लिखें।", "err");
+    if (Date.now() - lastTime() < COOLDOWN_MS) return setMsg("आप आज पहले ही रिव्यू दे चुके हैं। धन्यवाद!", "err");
+    send.disabled = true; setMsg("भेजा जा रहा है...");
+    var data = { name: name, course: courseI.value, text: text, rating: rating, approved: false, createdAt: fs.serverTimestamp() };
+    fs.addDoc(fs.collection(db, "reviews"), data).then(function () {
+      markTime();
+      setMsg("धन्यवाद! आपका रिव्यू जाँच के लिए भेज दिया गया है। स्वीकृति के बाद वेबसाइट पर दिखेगा।", "ok");
+      nameI.value = ""; textI.value = ""; cnt.textContent = "0";
+      setTimeout(closeM, 1800);
+    }).catch(function () { setMsg("रिव्यू नहीं जा पाया, कृपया थोड़ी देर बाद कोशिश करें।", "err"); })
+      .then(function () { send.disabled = false; });
+  });
+
+  var started = false;
+  function start() {
+    if (started) return; started = true;
+    var V = "https://www.gstatic.com/firebasejs/10.12.2/";
+    Promise.all([import(V + "firebase-app.js"), import(V + "firebase-firestore.js")]).then(function (m) {
+      fs = m[1];
+      var app = (m[0].getApps && m[0].getApps().length) ? m[0].getApp() : m[0].initializeApp(FIREBASE_CONFIG);
+      db = fs.getFirestore(app);
+      openBtn.hidden = false;
+      if (typeof window._lcOnFirebaseReady === "function") { window._lcOnFirebaseReady(fs, db); }
+      return fs.getDocs(fs.query(fs.collection(db, "reviews"), fs.where("approved", "==", true), fs.limit(40)));
+    }).then(function (snap) {
+      var list = [];
+      snap.forEach(function (d) { var data = d.data(); data.id = d.id; list.push(data); });
+      list.sort(function (a, b) { return (b.createdAt ? b.createdAt.seconds : 0) - (a.createdAt ? a.createdAt.seconds : 0); });
+      list.reverse().forEach(function (d) { grid.insertBefore(card(d), grid.firstChild); });
+    }).catch(function () {});
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (en, ob) { if (en[0].isIntersecting) { ob.disconnect(); start(); } }, { rootMargin: "400px" }).observe(section);
+  } else { start(); }
+})();
+</script>
+<script>
+/* Results (year tabs + counter), gallery arrows, review avatars and read-more */
+(function () {
+  var row = document.getElementById("resultsRow"), tabs = document.getElementById("yearTabs"), num = document.getElementById("selNum");
+  if (row && num) {
+    var figs = Array.prototype.slice.call(row.querySelectorAll("figure"));
+    var total = parseInt(num.getAttribute("data-total"), 10) || figs.length;
+    var years = [];
+    figs.forEach(function (f) { var y = f.getAttribute("data-year"); if (y && years.indexOf(y) < 0) years.push(y); });
+    years.sort().reverse();
+    if (years.length > 1) {
+      tabs.hidden = false;
+      var all = document.createElement("button"); all.type = "button"; all.textContent = "सभी"; all.setAttribute("aria-pressed", "true"); tabs.appendChild(all);
+      years.forEach(function (y) { var b = document.createElement("button"); b.type = "button"; b.textContent = y; b.setAttribute("aria-pressed", "false"); b.setAttribute("data-y", y); tabs.appendChild(b); });
+      all.setAttribute("data-y", "");
+      tabs.addEventListener("click", function (e) {
+        var b = e.target.closest("button"); if (!b) return;
+        var y = b.getAttribute("data-y");
+        Array.prototype.forEach.call(tabs.children, function (t) { t.setAttribute("aria-pressed", t === b ? "true" : "false"); });
+        figs.forEach(function (f) { f.hidden = !!y && f.getAttribute("data-year") !== y; });
+        row.scrollTo({ left: 0 });
+      });
+    }
+    var shown = false;
+    function count() {
+      var t0 = performance.now(), dur = 1200;
+      (function tick(now) {
+        var p = Math.min((now - t0) / dur, 1);
+        num.textContent = Math.round(total * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(tick);
+      })(t0);
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en, ob) { if (en[0].isIntersecting && !shown) { shown = true; ob.disconnect(); count(); } }, { threshold: 0.4 }).observe(num);
+    } else { num.textContent = total; }
+  }
+
+  var wrap = document.querySelector(".gal-wrap");
+  if (wrap) {
+    var g = wrap.querySelector(".gallery");
+    function go(dir) {
+      var gap = parseFloat(getComputedStyle(g).columnGap) || 16;
+      g.scrollBy({ left: dir * (g.firstElementChild.getBoundingClientRect().width + gap), behavior: "smooth" });
+    }
+    wrap.querySelector(".prev").addEventListener("click", function () { go(-1); });
+    wrap.querySelector(".next").addEventListener("click", function () { go(1); });
+  }
+
+  var COLORS = ["#1d4ed8", "#15803d", "#d9480f", "#7e22ce", "#c51d38", "#0e7490", "#b45309", "#be185d"];
+
+  function nameOnly(strongEl) {
+    var t = "";
+    Array.prototype.forEach.call(strongEl.childNodes, function (n) {
+      if (n.nodeType === 3) t += n.textContent;
+    });
+    return t.trim();
+  }
+
+  function initAvatar(card) {
+    var who = card.querySelector(".rc-who");
+    if (!who) return;
+    var av = who.querySelector(".rc-av");
+    var strong = who.querySelector("strong");
+    if (!av || !strong || av.textContent) return;
+    var name = nameOnly(strong);
+    var ch = name ? Array.from(name)[0].toUpperCase() : "?";
+    var sum = 0; for (var i = 0; i < name.length; i++) sum += name.charCodeAt(i);
+    var color = COLORS[sum % COLORS.length];
+    av.textContent = ch;
+    av.style.setProperty("--av", color);
+    card.style.setProperty("--rc", color);
+  }
+
+  function setupReadMore(card) {
+    var p = card.querySelector(".rc-text");
+    var btn = card.querySelector(".rc-more");
+    if (!p || !btn || btn.dataset.ready) return;
+    btn.dataset.ready = "1";
+    function check() {
+      p.classList.remove("expanded");
+      requestAnimationFrame(function () {
+        btn.hidden = p.scrollHeight <= p.clientHeight + 2;
+      });
+    }
+    check();
+    window.addEventListener("resize", check, { passive: true });
+    btn.addEventListener("click", function () {
+      var open = p.classList.toggle("expanded");
+      btn.textContent = open ? "कम दिखाएं ⌃" : "पूरा पढ़ें ⌄";
+    });
+  }
+
+  function enhanceCard(card) {
+    initAvatar(card);
+    setupReadMore(card);
+  }
+
+  var rg = document.querySelector(".review-grid");
+  if (rg) {
+    Array.prototype.forEach.call(rg.querySelectorAll(".review-card"), enhanceCard);
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        Array.prototype.forEach.call(m.addedNodes, function (n) {
+          if (n.nodeType === 1 && n.classList && n.classList.contains("review-card")) {
+            enhanceCard(n);
+          }
+        });
+      });
+    }).observe(rg, { childList: true });
+  }
+})();
+</script>
+
+<!-- LASER SAHAYAK (AI WEBSITE HELPER) -->
+<button type="button" class="ai-fab" id="aiFab" aria-label="सहायक - Laser Sahayak से पूछें" title="सहायक">
+  <span class="ai-fab-circle">
+    <span class="ai-dot" aria-hidden="true"></span>
+    <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+  <line x1="20" y1="4" x2="20" y2="9.5" stroke="#ffd45e" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="20" cy="4" r="2.6" fill="#ff7b29"/>
+  <rect x="4" y="15.5" width="3.5" height="7" rx="1.75" fill="#ffd45e"/>
+  <rect x="32.5" y="15.5" width="3.5" height="7" rx="1.75" fill="#ffd45e"/>
+  <rect x="8.5" y="9.5" width="23" height="19" rx="7" fill="#13268c" stroke="#ffd45e" stroke-width="2"/>
+  <rect x="12" y="13.5" width="16" height="9.5" rx="4.5" fill="#060d36"/>
+  <circle cx="16.5" cy="18.2" r="2.1" fill="#38bdf8"/>
+  <circle cx="23.5" cy="18.2" r="2.1" fill="#38bdf8"/>
+  <circle cx="17.1" cy="17.5" r=".7" fill="#fff"/>
+  <circle cx="24.1" cy="17.5" r=".7" fill="#fff"/>
+  <path d="M16.8 25.2c1 1.1 2.1 1.5 3.2 1.5s2.2-.4 3.2-1.5" stroke="#ffd45e" stroke-width="2" stroke-linecap="round"/>
+  <path d="M11 35.5c0-3.2 4-5.2 9-5.2s9 2 9 5.2" fill="#13268c" stroke="#ffd45e" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+  </span>
+  <span class="ai-fab-lbl">🤖 सहायक</span>
+</button>
+<div class="ai-hint" id="aiHint" role="status" aria-live="polite">👋 मैं आपकी क्या सहायता कर सकता हूँ?</div>
+
+<div class="ai-box" id="aiBox" hidden role="dialog" aria-modal="false" aria-label="Laser Sahayak Chat">
+  <div class="ai-head">
+    <div class="ai-htitle">
+      <div class="ai-avatar" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+  <line x1="20" y1="4" x2="20" y2="9.5" stroke="#0a1450" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="20" cy="4" r="2.6" fill="#e8590c"/>
+  <rect x="4" y="15.5" width="3.5" height="7" rx="1.75" fill="#0a1450"/>
+  <rect x="32.5" y="15.5" width="3.5" height="7" rx="1.75" fill="#0a1450"/>
+  <rect x="8.5" y="9.5" width="23" height="19" rx="7" fill="#0a1450"/>
+  <rect x="12" y="13.5" width="16" height="9.5" rx="4.5" fill="#1f3bb3"/>
+  <circle cx="16.5" cy="18.2" r="2.1" fill="#ffd45e"/>
+  <circle cx="23.5" cy="18.2" r="2.1" fill="#ffd45e"/>
+  <path d="M16.8 25.2c1 1.1 2.1 1.5 3.2 1.5s2.2-.4 3.2-1.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <path d="M11 35.5c0-3.2 4-5.2 9-5.2s9 2 9 5.2" fill="#0a1450"/>
+</svg></div>
+      <div>
+        <strong>Laser Sahayak</strong>
+        <span>वेबसाइट गाइड · 24×7 मदद</span>
+      </div>
+    </div>
+    <button type="button" class="ai-x" id="aiClose" aria-label="बंद करें">✕</button>
+  </div>
+  <div class="ai-msgs" id="aiMsgs" aria-live="polite" aria-relevant="additions"></div>
+  <div class="ai-chips" id="aiChips">
+    <button type="button" data-q="संडे टेस्ट फॉर्म कैसे भरें?">📝 संडे टेस्ट फॉर्म</button>
+    <button type="button" data-q="WhatsApp कैसे करें?">💬 WhatsApp कैसे करें?</button>
+    <button type="button" data-q="फ्री नोट्स और पेपर कैसे डाउनलोड करें?">📥 नोट्स कैसे डाउनलोड करें?</button>
+    <button type="button" data-q="CET का सिलेबस डाउनलोड लिंक दें">📄 CET सिलेबस</button>
+    <button type="button" data-q="RAS बैच की क्या जानकारी है?">🏛️ RAS बैच</button>
+    <button type="button" data-q="कौन-कौन से कोर्स हैं?">📚 कोर्स लिस्ट</button>
+    <button type="button" data-q="3 दिन की डेमो क्लास कैसे लें?">🎯 डेमो क्लास</button>
+    <button type="button" data-q="रिव्यू कैसे लिखें?">⭐ रिव्यू कैसे लिखें?</button>
+    <button type="button" data-q="कोचिंग का पता और समय क्या है?">📍 पता व समय</button>
+  </div>
+  <form class="ai-form" id="aiForm" autocomplete="off">
+    <input type="text" id="aiInput" placeholder="अपना सवाल यहाँ लिखें...">
+    <button type="submit">भेजें</button>
+  </form>
+</div>
+
+<script>
+/* ===== Laser Sahayak: Website & Coaching Smart Assistant ===== */
+(function () {
+  var fab = document.getElementById("aiFab");
+  var box = document.getElementById("aiBox");
+  var hint = document.getElementById("aiHint");
+  var closeBtn = document.getElementById("aiClose");
+  var msgs = document.getElementById("aiMsgs");
+  var form = document.getElementById("aiForm");
+  var input = document.getElementById("aiInput");
+  var chips = document.getElementById("aiChips");
+  if (!fab || !box || !msgs || !form || !input) return;
+
+  var SUNDAY_TEST_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScMvmnZyRDrfdLeQP11vuADLgIXU5W1l3kXiFU5fVjV0DxQOA/viewform?usp=dialog";
+
+  var MINI_AV_SVG = '<svg viewBox="0 0 40 40" fill="none" aria-hidden="true">' +
+    '<line x1="20" y1="4" x2="20" y2="9.5" stroke="#0a1450" stroke-width="2.5" stroke-linecap="round"/>' +
+    '<circle cx="20" cy="4" r="2.6" fill="#e8590c"/>' +
+    '<rect x="4" y="15.5" width="3.5" height="7" rx="1.75" fill="#0a1450"/>' +
+    '<rect x="32.5" y="15.5" width="3.5" height="7" rx="1.75" fill="#0a1450"/>' +
+    '<rect x="8.5" y="9.5" width="23" height="19" rx="7" fill="#0a1450"/>' +
+    '<rect x="12" y="13.5" width="16" height="9.5" rx="4.5" fill="#1f3bb3"/>' +
+    '<circle cx="16.5" cy="18.2" r="2.1" fill="#ffd45e"/>' +
+    '<circle cx="23.5" cy="18.2" r="2.1" fill="#ffd45e"/>' +
+    '<path d="M16.8 25.2c1 1.1 2.1 1.5 3.2 1.5s2.2-.4 3.2-1.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M11 35.5c0-3.2 4-5.2 9-5.2s9 2 9 5.2" fill="#0a1450"/>' +
+    '</svg>';
+
+  var hintShowTimer = setTimeout(function () {
+    if (hint && box.hidden) hint.classList.add("show");
+  }, 2500);
+  var hintHideTimer = setTimeout(function () {
+    if (hint) hint.classList.remove("show");
+  }, 9000);
+  function hideHint() {
+    clearTimeout(hintShowTimer);
+    clearTimeout(hintHideTimer);
+    if (hint) hint.classList.remove("show");
+  }
+
+  var WA = { label: "💬 WhatsApp पर सर से बात करें", fn: "openWa" };
+  var CALL = { label: "📞 कॉल करें", href: "tel:+918875472511" };
+  var EXAMS_L = { label: "📄 सिलेबस व टेस्ट पेपर", href: "notes.html#exams" };
+  var BOOKS_L = { label: "📚 फ्री बुक्स व नोट्स", href: "notes.html#books" };
+  var SUNDAY_FORM_L = { label: "📝 संडे टेस्ट फॉर्म भरें", href: SUNDAY_TEST_FORM_URL, ext: true };
+
+  var EX = [[/REET/, 0], [/BSTC/, 1], [/CET/, 2], [/VDO/, 3], [/पुलिस/, 4], [/LDC/, 5], [/PTET/, 6], [/4th/, 7], [/पटवारी/, 8]];
+  var BK = [[/करंट/, 0], [/हिन्दी|हिंदी/, 1], [/भूगोल/, 2], [/इतिहास/, 3], [/संस्कृति/, 4], [/कंप्यूटर|कम्प्यूटर/, 5], [/पॉलिटी|राजनीति/, 6], [/शिक्षण/, 7]];
+
+  function pick(list, label) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i][0].test(label)) return list[i][1];
+    }
+    return -1;
+  }
+
+  function dest(a) {
+    var f = a.fn, l = a.label, i;
+    if (/^open(Reet|Bstc|Cet|Vdo|Police|Ldc|Ptet|4th|Patwari)Notes$/.test(f)) {
+      i = pick(EX, l);
+      return i < 0 ? "notes.html#exams" : "notes.html#exams-" + i;
+    }
+    if (/^openBookFolder\d+$/.test(f)) {
+      i = pick(BK, l);
+      return i < 0 ? "notes.html#books" : "notes.html#books-" + i;
+    }
+    if (f === "openBooks") return "notes.html#books";
+    if (/सिलेबस|टेस्ट|पेपर/.test(l)) return "notes.html#exams";
+    return "notes.html";
+  }
+
+var KB = [
+    {
+      id: "sunday_test_form",
+      keys: ["संडे टेस्ट फॉर्म", "sunday test form", "टेस्ट रजिस्ट्रेशन", "test registration", "रजिस्ट्रेशन फॉर्म", "google form", "गूगल फॉर्म", "फॉर्म भरें", "form bharo", "test form", "संडे टेस्ट", "sunday test", "रविवार टेस्ट फॉर्म", "test ka form"],
+      ans: "📝 हर रविवार होने वाले OMR टेस्ट के लिए रजिस्ट्रेशन फॉर्म नीचे दिए गए लिंक से अभी भरें — सिर्फ 1 मिनट लगेगा:",
+      acts: [SUNDAY_FORM_L, WA]
+    },
+    {
+      id: "hindi_pdf",
+      keys: ["हिंदी की पीडीएफ", "हिन्दी की पीडीएफ", "हिंदी पीडीएफ", "हिन्दी पीडीएफ", "hindi pdf", "hindi ki pdf", "हिंदी नोट्स", "हिन्दी नोट्स", "हिंदी बुक", "हिन्दी बुक"],
+      ans: "📕 हिन्दी फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके हिन्दी की PDF देखें:",
+      acts: [
+        { label: "📂 हिन्दी फ़ोल्डर खोलें", fn: "openBookFolder0" },
+        { label: "⬇ हिन्दी PDF 2 डाउनलोड करें", href: "pdf/books/hindi/pdf2.pdf", pdf: true }
+      ]
+    },
+    {
+      id: "geography_pdf",
+      keys: ["ज्योग्राफी की पीडीएफ", "ज्योग्राफी पीडीएफ", "भूगोल की पीडीएफ", "भूगोल पीडीएफ", "राजस्थान भूगोल की पीडीएफ", "geography pdf", "bhugol pdf", "भूगोल नोट्स", "ज्योग्राफी नोट्स", "भूगोल बुक", "ज्योग्राफी बुक"],
+      ans: "🗺️ राजस्थान भूगोल (ज्योग्राफी) फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके भूगोल की PDF देखें:",
+      acts: [
+        { label: "📂 राजस्थान भूगोल फ़ोल्डर खोलें", fn: "openBookFolder1" },
+        { label: "⬇ भूगोल PDF 2 डाउनलोड करें", href: "pdf/books/rj-geography/pdf2.pdf", pdf: true }
+      ]
+    },
+    {
+      id: "history_pdf",
+      keys: ["इतिहास की पीडीएफ", "इतिहास पीडीएफ", "हिस्ट्री की पीडीएफ", "हिस्ट्री पीडीएफ", "राजस्थान इतिहास की पीडीएफ", "history pdf", "itihas pdf", "इतिहास नोट्स", "हिस्ट्री नोट्स", "इतिहास बुक", "हिस्ट्री बुक"],
+      ans: "🏰 राजस्थान इतिहास (हिस्ट्री) फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके इतिहास की PDF देखें:",
+      acts: [
+        { label: "📂 राजस्थान इतिहास फ़ोल्डर खोलें", fn: "openBookFolder2" },
+        { label: "⬇ इतिहास नोट्स PDF डाउनलोड करें", href: "pdf/books/rj-history/pdf1.pdf", pdf: true }
+      ]
+    },
+    {
+      id: "culture_pdf",
+      keys: ["कला संस्कृति की पीडीएफ", "कला और संस्कृति की पीडीएफ", "संस्कृति की पीडीएफ", "कल्चर की पीडीएफ", "कल्चर पीडीएफ", "culture pdf", "sanskriti pdf", "संस्कृति नोट्स", "कल्चर नोट्स"],
+      ans: "🎭 राजस्थान कला व संस्कृति (कल्चर) फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके कला व संस्कृति की PDF देखें:",
+      acts: [
+        { label: "📂 कला व संस्कृति फ़ोल्डर खोलें", fn: "openBookFolder3" },
+        { label: "⬇ संस्कृति नोट्स PDF डाउनलोड करें", href: "pdf/books/rj-culture/pdf1.pdf", pdf: true }
+      ]
+    },
+    {
+      id: "computer_pdf",
+      keys: ["कंप्यूटर की पीडीएफ", "कंप्यूटर पीडीएफ", "कम्प्यूटर की पीडीएफ", "computer pdf", "कंप्यूटर नोट्स", "कंप्यूटर बुक"],
+      ans: "💻 कंप्यूटर फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके कंप्यूटर की PDF देखें:",
+      acts: [
+        { label: "📂 कंप्यूटर फ़ोल्डर खोलें", fn: "openBookFolder4" },
+        { label: "⬇ कंप्यूटर PDF 2 डाउनलोड करें", href: "pdf/books/computer/pdf2.pdf", pdf: true }
+      ]
+    },
+    {
+      id: "current_affairs_pdf",
+      keys: [
+        "current affairs", "current affair", "करंट अफेयर", "करंट अफेयर्स",
+        "501", "1000", "500 से 1000", "501 se 1000", "1000 question", "1000 क्वेश्चन",
+        "करंट जीके", "current gk", "500 mcq", "500mcq", "current mcq", "curunt mcq",
+        "2nd part", "second part", "भाग 2", "भाग-2", "भाग 1", "भाग-1", "1st part", "first part"
+      ],
+      ans: "🔥 राजस्थान करंट अफेयर महा-सीरीज़ (भाग-1: 1–500 व भाग-2 VIP: 501–1000 MCQ) स्टडी लाइब्रेरी में उपलब्ध है:",
+      acts: [
+        { label: "📂 करंट अफेयर फ़ोल्डर खोलें", fn: "openBookFolder0" },
+        { label: "⚡ भाग-2: प्रश्न 501–1000 PDF", href: "pdf/books/current-affairs/rajasthan-ca-501-1000.pdf", pdf: true }
+      ]
+    },
+    {
+      id: "polity_pdf",
+      keys: ["पॉलिटी की पीडीएफ", "पॉलिटी पीडीएफ", "राजनीति की पीडीएफ", "राजनीति पीडीएफ", "संविधान की पीडीएफ", "polity pdf", "पॉलिटी नोट्स", "राजनीति नोट्स"],
+      ans: "⚖️ राजनीति / पॉलिटी फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके राजनीति / पॉलिटी की PDF देखें:",
+      acts: [
+        { label: "📂 राजनीति / पॉलिटी फ़ोल्डर खोलें", fn: "openBookFolder5" },
+        { label: "⬇ पॉलिटी PDF 2 डाउनलोड करें", href: "pdf/books/polity/pdf2.pdf", pdf: true }
+      ]
+    },
+    {
+      id: "who_are_you",
+      keys: ["tum kon", "tum kaun", "kon ho", "kaun ho", "naam kya", "tera naam", "apna naam", "who are you", "what is your name", "kya ho tum", "bot ho", "ai ho", "insan ho"],
+      ans: "मैं 'Laser Sahayak' हूँ — Laser Classes Jhalawar का स्मार्ट सहायक! 🤖\nमैं न तो इंसान हूँ और न ही कोई भारी-भरकम रोबोट, बस यहाँ आपकी मदद के लिए हाज़िर हूँ। कोर्स, नोट्स, सिलेबस, डेमो क्लास या पढ़ाई से जुड़ी कोई भी बात पूछिए!",
+      acts: [{ label: "📚 कोर्स देखें", href: "#courses" }, { label: "📂 फ्री नोट्स", fn: "openNotes" }]
+    },
+    {
+      id: "greeting_how_are_you",
+      keys: ["kaise ho", "kese ho", "kesa h", "kaisa h", "kya haal", "haal chaal", "how are you", "thik ho", "theek ho", "badiya ho", "mast ho"],
+      ans: "मैं बिल्कुल बढ़िया हूँ! 😊 उम्मीद है आप भी अच्छे होंगे और अपनी तैयारी कर रहे होंगे या आपकी तैयारी अच्छी चल रही होगी।\nबताइए, आज क्या पढ़ रहे हैं या कोचिंग से जुड़ी क्या जानकारी चाहिए?",
+      acts: [{ label: "📂 फ्री नोट्स", fn: "openNotes" }, { label: "💬 WhatsApp करें", fn: "openWa" }]
+    },
+    {
+      id: "hello",
+      keys: ["hi", "hello", "hey", "hii", "helo", "नमस्ते", "namaste", "namaskar", "प्रणाम", "ram ram", "राम राम", "jai hind", "जय हिन्द", "good morning", "good afternoon", "good evening", "good night"],
+      ans: "नमस्ते! 🙏 मैं Laser Sahayak हूँ।\nआप कोचिंग से जुड़ा कोई भी सवाल पूछ सकते हैं।",
+      acts: [{ label: "📂 फ्री नोट्स", fn: "openNotes" }, { label: "💬 WhatsApp करें", fn: "openWa" }]
+    },
+    {
+      id: "fun_masti",
+      keys: ["maja", "masti", "maje", "mazak", "mzak", "bore", "bor", "boring", "joke", "jokes", "hasao", "हंसाओ", "thak", "thak gaya", "thak gai", "neend", "नींद", "pagal", "bhoot", "chudail", "gf", "bf", "pyar", "love", "shaadi", "shadi"],
+      ans: "😄 हाहा! पढ़ाई के बीच हल्की-फुल्की मस्ती भी ज़रूरी है, वरना दिमाग गर्म हो जाता है!\nलेकिन ध्यान रहे—मस्ती अपनी जगह और सिलेबस अपनी जगह। मन करे तो अभी एक मॉडल पेपर या नोट्स देख लो, दिमाग तरोताज़ा हो जाएगा!",
+      acts: [{ label: "📝 मॉडल टेस्ट पेपर खोलें", fn: "openNotes" }, { label: "🎯 मोटिवेशन लें", href: "#results" }]
+    },
+    {
+      id: "khana_paani_age",
+      keys: ["khana", "खाना", "pani", "पानी", "chai", "चाय", "umra", "umar", "age", "kitne saal", "kaha rehte", "कहाँ रहते", "ghar", "घर"],
+      ans: "☕ मैं तो बिजली और कोड से चलता हूँ, मुझे चाय-खाने की ज़रूरत नहीं पड़ती—हाँ, आपका चाय का कप ज़रूर तैयार रखिए ताकि पढ़ने में नींद न आए! 😄\nमैं Laser Classes Jhalawar की वेबसाइट पर रहता हूँ।",
+      acts: [{ label: "📍 कोचिंग का पता", href: "#footer-contact-heading" }]
+    },
+    {
+      id: "exam_dar_syllabus_tension",
+      keys: ["dar", "डर", "tension", "टेंशन", "yaad nahi", "याद नहीं", "bhool jata", "भूल जाता", "bhool jati", "कैसे याद", "kaise yaad", "syllabus bahut", "टाइम नहीं", "time kam"],
+      ans: "💪 परीक्षा से पहले हल्की घबराहट सबको होती है, यह इस बात का सबूत है कि आप सीरियस हैं!\nरोज़ थोड़ा-थोड़ा पढ़ें, रिवीज़न करते रहें और हर रविवार OMR टेस्ट ज़रूर दें—डर अपने आप गायब हो जाएगा।",
+      acts: [{ label: "📝 रविवार टेस्ट व पेपर", fn: "openNotes" }, { label: "💬 सर से बात करें", fn: "openWa" }]
+    },
+    {
+      id: "motivation_job",
+      keys: ["selection", "pass", "topper", "rank", "नौकरी", "job", "sarkari", "सरकारी", "motivation", "मोटिवेशन", "padhai", "पढ़ाई", "mehnat", "मेहनत", "safalta", "सफलता"],
+      ans: "🔥 सरकारी नौकरी का सपना मेहनत, अनुशासन और सही मार्गदर्शन से पूरा होता है!\nLaser Classes Jhalawar में रोज़ाना क्लास, अपडेटेड नोट्स और हर रविवार OMR टेस्ट के साथ आपकी तैयारी को मजबूत बनाया जाता है।",
+      acts: [{ label: "🎯 डेमो क्लास लें", fn: "openWa" }, { label: "🏆 चयनित विद्यार्थी", href: "#results" }]
+    },
+    {
+      id: "thanks",
+      keys: ["thanks", "thank you", "tnx", "thnx", "dhanyawad", "धन्यवाद", "shukriya", "शुक्रिया", "ok", "okay", "k", "thik hai", "theek hai", "acha", "अच्छा", "badhiya", "बढ़िया", "mast", "मस्त", "super", "nice"],
+      ans: "आपका स्वागत है! 😊 कोई और सवाल हो या नोट्स/सिलेबस चाहिए तो बेझिझक पूछें। ऑल द बेस्ट!",
+      acts: [{ label: "📂 फ्री नोट्स", fn: "openNotes" }]
+    },
+    {
+      id: "ras",
+      keys: ["ras", "आरएएस", "आर.ए.एस", "ras foundation", "ras फाउंडेशन", "rpsc ras"],
+      ans: "🏛️ Laser Classes Jhalawar में RAS (फाउंडेशन बैच) के लिए Prelims + Mains का संपूर्ण मार्गदर्शन उपलब्ध है।\nनए बैच, समय और 3 दिन की फ्री डेमो क्लास की जानकारी के लिए आप सीधे WhatsApp या कॉल कर सकते हैं।",
+      acts: [{ label: "💬 RAS बैच की जानकारी लें", fn: "openWa" }, { label: "📞 कॉल करें", href: "tel:+918875472511" }]
+    },
+    {
+      id: "cet",
+      keys: ["cet", "सीईटी", "सीइटी", "12th", "graduation"],
+      wantsSyllabus: true,
+      courseName: "CET",
+      ans: "📋 CET (12+ Level एवं Graduation Level) के सिलेबस और मॉडल टेस्ट पेपर के सीधे लिंक नीचे दिए गए हैं:",
+      acts: [
+        { label: "📄 CET 12+ Level सिलेबस PDF", href: "pdf/cet/12th/syllabus.pdf", pdf: true },
+        { label: "📄 CET Graduation सिलेबस PDF", href: "pdf/cet/graduation/syllabus.pdf", pdf: true },
+        { label: "📂 CET टेस्ट पेपर खोलें", fn: "openCetNotes" }
+      ]
+    },
+    {
+      id: "reet",
+      keys: ["reet", "रीट", "level 1", "level 2", "लेवल 1", "लेवल 2", "शिक्षक"],
+      wantsSyllabus: true,
+      courseName: "REET",
+      ans: "📚 REET (Level 1 एवं Level 2) के सिलेबस और मॉडल टेस्ट पेपर के सीधे लिंक नीचे दिए गए हैं:",
+      acts: [
+        { label: "📄 REET Level 1 Pre सिलेबस PDF", href: "pdf/reet/level1-pre-syllabus.pdf", pdf: true },
+        { label: "📄 REET Level 1 Mains सिलेबस PDF", href: "pdf/reet/level1-mains-syllabus.pdf", pdf: true },
+        { label: "📄 REET Level 2 Pre सिलेबस PDF", href: "pdf/reet/level2-pre-syllabus.pdf", pdf: true },
+        { label: "📄 REET Level 2 Mains सिलेबस PDF", href: "pdf/reet/level2-mains-syllabus.pdf", pdf: true }
+      ]
+    },
+    {
+      id: "bstc",
+      keys: ["bstc", "बीएसटीसी"],
+      wantsSyllabus: true,
+      courseName: "BSTC",
+      ans: "🎓 BSTC का सिलेबस PDF और मॉडल टेस्ट पेपर यहाँ से डाउनलोड करें:",
+      acts: [
+        { label: "📄 BSTC सिलेबस PDF डाउनलोड करें", href: "pdf/bstc/syllabus.pdf", pdf: true },
+        { label: "📂 BSTC 15 टेस्ट पेपर खोलें", fn: "openBstcNotes" }
+      ]
+    },
+    {
+      id: "vdo",
+      keys: ["vdo", "वीडीओ", "ग्राम विकास"],
+      wantsSyllabus: true,
+      courseName: "VDO",
+      ans: "🏛️ VDO का सिलेबस PDF यहाँ से डाउनलोड करें:",
+      acts: [
+        { label: "📄 VDO सिलेबस PDF डाउनलोड करें", href: "pdf/vdo/syllabus.pdf", pdf: true },
+        { label: "📂 VDO टेस्ट पेपर खोलें", fn: "openVdoNotes" }
+      ]
+    },
+    {
+      id: "police",
+      keys: ["police", "पुलिस", "raj police", "राजस्थान पुलिस"],
+      wantsSyllabus: true,
+      courseName: "Raj. Police",
+      ans: "🛡️ राजस्थान पुलिस का सिलेबस PDF यहाँ से डाउनलोड करें:",
+      acts: [
+        { label: "📄 राजस्थान पुलिस सिलेबस PDF", href: "pdf/rj-police/syllabus.pdf", pdf: true },
+        { label: "📂 पुलिस टेस्ट पेपर खोलें", fn: "openPoliceNotes" }
+      ]
+    },
+    {
+      id: "ldc",
+      keys: ["ldc", "एलडीसी"],
+      wantsSyllabus: true,
+      courseName: "LDC",
+      ans: "🗂️ राजस्थान LDC का सिलेबस PDF यहाँ से डाउनलोड करें:",
+      acts: [
+        { label: "📄 LDC सिलेबस PDF डाउनलोड करें", href: "pdf/ldc/syllabus.pdf", pdf: true },
+        { label: "📂 LDC टेस्ट पेपर खोलें", fn: "openLdcNotes" }
+      ]
+    },
+    {
+      id: "ptet",
+      keys: ["ptet", "पीटीईटी"],
+      wantsSyllabus: true,
+      courseName: "PTET",
+      ans: "🏫 राजस्थान PTET का सिलेबस PDF यहाँ से डाउनलोड करें:",
+      acts: [
+        { label: "📄 PTET सिलेबस PDF डाउनलोड करें", href: "pdf/ptet/syllabus.pdf", pdf: true },
+        { label: "📂 PTET टेस्ट पेपर खोलें", fn: "openPtetNotes" }
+      ]
+    },
+    {
+      id: "4th_grade",
+      keys: ["4th grade", "चतुर्थ श्रेणी", "fourth grade"],
+      wantsSyllabus: true,
+      courseName: "4th Grade",
+      ans: "📝 राजस्थान 4th Grade (चतुर्थ श्रेणी) का सिलेबस PDF यहाँ से डाउनलोड करें:",
+      acts: [
+        { label: "📄 4th Grade सिलेबस PDF", href: "pdf/4th-grade/syllabus.pdf", pdf: true },
+        { label: "📂 4th Grade टेस्ट पेपर खोलें", fn: "open4thNotes" }
+      ]
+    },
+    {
+      id: "patwari",
+      keys: ["patwari", "पटवारी"],
+      wantsSyllabus: true,
+      courseName: "पटवारी",
+      ans: "📜 राजस्थान पटवारी का सिलेबस PDF यहाँ से डाउनलोड करें:",
+      acts: [
+        { label: "📄 पटवारी सिलेबस PDF डाउनलोड करें", href: "pdf/patwari/syllabus.pdf", pdf: true },
+        { label: "📂 पटवारी टेस्ट पेपर खोलें", fn: "openPatwariNotes" }
+      ]
+    },
+    {
+      id: "whatsapp",
+      keys: ["whatsapp", "वाट्सएप", "व्हाट्सएप", "वॉट्सऐप", "message", "मैसेज", "बात", "chat", "sampark", "संपर्क", "contact"],
+      ans: "💬 WhatsApp करने का बहुत आसान तरीका:\n1️⃣ स्क्रीन पर नीचे दाईं तरफ हरे रंग का 'WhatsApp' बटन (जिस पर 'फ्री डेमो' लिखा है) दिख रहा होगा — उस पर क्लिक करें।\n2️⃣ एक छोटा पॉपअप खुलेगा — वहाँ बॉक्स में अपना नाम लिखें।\n3️⃣ नीचे दी गई लिस्ट में से अपनी परीक्षा/कोर्स (जैसे REET, BSTC, CET, पुलिस आदि) चुनें।\n4️⃣ अब 'WhatsApp पर भेजें' बटन दबाएँ — आपका मैसेज अपने आप बनकर सीधे सर के WhatsApp (88754 72511) पर खुल जाएगा!",
+      acts: [{ label: "💬 अभी WhatsApp पॉपअप खोलें", fn: "openWa" }]
+    },
+    {
+      id: "free_books",
+      keys: ["free book", "free books", "फ्री बुक", "फ्री बुक्स", "मुफ्त बुक", "मुफ्त किताब", "फ्री किताब", "book", "books", "बुक", "बुक्स", "किताब", "किताबें", "pustak", "पुस्तक"],
+      ans: "📚 Laser Classes Jhalawar की डिजिटल स्टडी लाइब्रेरी में सभी विषयों की फ्री बुक्स और नोट्स उपलब्ध हैं। नीचे क्लिक करके लाइब्रेरी खोलें:",
+      acts: [
+        { label: "📚 डिजिटल स्टडी लाइब्रेरी खोलें", fn: "openBooks" },
+        { label: "📂 पूरा स्टडी मटेरियल", fn: "openNotes" }
+      ]
+    },
+    {
+      id: "notes_syllabus",
+      keys: ["notes", "नोट्स", "नोट", "pdf", "पीडीएफ", "download", "डाउनलोड", "syllabus", "सिलेबस", "model", "मॉडल", "paper", "पेपर", "books", "बुक", "बुक्स", "material", "मटेरियल", "study"],
+      ans: "📥 फ्री नोट्स, सिलेबस और 150 मॉडल टेस्ट पेपर देखने/डाउनलोड करने के लिए नीचे क्लिक करके हमारी डिजिटल स्टडी लाइब्रेरी खोलें:",
+      acts: [
+        { label: "📂 डिजिटल स्टडी लाइब्रेरी खोलें", fn: "openNotes" },
+        { label: "📄 CET सिलेबस", href: "pdf/cet/12th/syllabus.pdf", pdf: true },
+        { label: "📄 REET सिलेबस", href: "pdf/reet/level1-pre-syllabus.pdf", pdf: true },
+        { label: "📄 BSTC सिलेबस", href: "pdf/bstc/syllabus.pdf", pdf: true }
+      ]
+    },
+    {
+      id: "courses",
+      keys: ["courses", "कोर्स", "बैच", "batch", "tayari", "तैयारी", "si"],
+      ans: "📚 Laser Classes Jhalawar में इन परीक्षाओं के बैच चलते हैं:\n• BSTC एवं PTET प्रवेश परीक्षा विशेष\n• REET एवं शिक्षक ग्रेड 1, 2, 3\n• CET (12+ व Graduation Level), पटवारी, SI, VDO\n• राजस्थान पुलिस एवं 4th Grade (चतुर्थ श्रेणी)\n• RAS फाउंडेशन बैच (Prelims + Mains)\n\nसुबह और शाम दोनों पारियों में नए बैच उपलब्ध हैं।",
+      acts: [{ label: "📚 कोर्स सेक्शन देखें", href: "#courses" }, { label: "💬 बैच की जानकारी लें", fn: "openWa" }]
+    },
+    {
+      id: "demo_admission",
+      keys: ["demo", "डेमो", "free class", "फ्री क्लास", "trial", "ट्रायल", "admission", "एडमिशन", "प्रवेश", "join", "जॉइन"],
+      ans: "🎯 एडमिशन और 3 दिन की फ्री डेमो क्लास की प्रक्रिया:\n1️⃣ पहले नीचे दिए WhatsApp या कॉल बटन (88754 72511) से संपर्क करें।\n2️⃣ सीधे संस्थान आकर 3 दिन की बिल्कुल फ्री डेमो क्लास लें और पढ़ाने का तरीका परखें।\n3️⃣ संतुष्ट होने पर ऑफ़िस में फीस जमा कर अपना एडमिशन पक्का करें और क्लास, रविवार OMR टेस्ट व मोबाइल ऐप शुरू करें।",
+      acts: [{ label: "📝 एडमिशन स्टेप्स देखें", href: "#admission" }, { label: "💬 डेमो क्लास बुक करें", fn: "openWa" }]
+    },
+    {
+      id: "test_omr",
+      keys: ["test", "टेस्ट", "omr", "sunday", "रविवार", "mock", "मॉक", "series", "सीरीज"],
+      ans: "📝 हर रविवार संस्थान में बिल्कुल परीक्षा जैसे माहौल में OMR शीट पर फुल-लेंथ टेस्ट होता है और क्लास में रिजल्ट का विश्लेषण (Analysis) भी किया जाता है। टेस्ट के लिए रजिस्ट्रेशन फॉर्म नीचे से भर सकते हैं, और इसके अलावा मोबाइल ऐप पर ऑनलाइन मॉक टेस्ट और वेबसाइट पर 150 फ्री मॉडल पेपर PDF भी उपलब्ध हैं।",
+      acts: [SUNDAY_FORM_L, { label: "📂 फ्री मॉडल पेपर देखें", fn: "openNotes" }]
+    },
+    {
+      id: "app_online",
+      keys: ["app", "ऐप", "mobile app", "मोबाइल ऐप", "play store", "प्ले स्टोर", "online", "ऑनलाइन", "telegram", "टेलीग्राम", "youtube", "यूट्यूब"],
+      ans: "📱 ऑनलाइन पढ़ाई और अपडेट्स के लिए:\n• हमारा आधिकारिक मोबाइल ऐप Google Play Store पर उपलब्ध है (जहाँ ऑनलाइन मॉक टेस्ट और स्टडी मटेरियल मिलता है)।\n• डेली क्विज़ और PDF अपडेट के लिए हमारा Telegram चैनल (@Laserclasses01) ज्वाइन करें।",
+      acts: [
+        { label: "▶️ Play Store से ऐप लें", href: "https://play.google.com/store/apps/details?id=com.hkfywo.mrblyu", ext: true },
+        { label: "✈️ Telegram ज्वाइन करें", href: "https://t.me/Laserclasses01", ext: true }
+      ]
+    },
+    {
+      id: "reviews",
+      keys: ["review", "रिव्यू", "rating", "रेटिंग", "feedback", "राय", "comment"],
+      ans: "⭐ वेबसाइट पर अपना रिव्यू लिखने का तरीका:\n1️⃣ पेज पर 'विद्यार्थियों की राय' (#reviews) सेक्शन में जाएँ।\n2️⃣ वहाँ नारंगी रंग का '✍️ रिव्यू लिखें' बटन दबाएँ।\n3️⃣ अपना नाम, बैच, स्टार रेटिंग (1 से 5) और अनुभव लिखकर 'रिव्यू भेजें' पर क्लिक करें — आपका रिव्यू तुरंत वेबसाइट पर जुड़ जाएगा!",
+      acts: [{ label: "⭐ रिव्यू सेक्शन पर जाएँ", href: "#reviews" }]
+    },
+    {
+      id: "teachers",
+      keys: ["teachers", "शिक्षक", "सर", "sir", "faculty", "फैकल्टी", "manish", "मनीष", "hariom", "हरिओम", "bhupendra", "भूपेंद्र"],
+      ans: "👨‍🏫 Laser Classes की अनुभवी फैकल्टी टीम:\n• मनीष कुलारिया सर (Founder & सामान्य हिन्दी)\n• आर. एस. सिसोदिया सर (संविधान एवं राजव्यवस्था)\n• लोकेश गुर्जर सर (रीज़निंग एवं गणित)\n• नवीन सुमन सर (राजस्थान इतिहास)\n• मनोज मेरोठा सर (राजस्थान भूगोल)\n• हरिओम सुमन सर (राजस्थान कला और संस्कृति)\n• दुर्गालाल राठोर सर (संस्कृत), सुष्मिता मैम (भारत का भूगोल), भानूप्रताप सिंह सर (कंप्यूटर) और लखन राठोर सर (विज्ञान)।",
+      acts: [{ label: "👨‍🏫 सभी शिक्षक देखें", href: "#teachers" }]
+    },
+    {
+      id: "address_time",
+      keys: ["address", "पता", "location", "लोकेशन", "kahan", "कहाँ", "कहां", "timing", "समय", "कब", "phone", "number", "नंबर", "call", "कॉल", "office", "ऑफ़िस"],
+      ans: "📍 संस्थान का पता और संपर्क जानकारी:\n• पता: यूनियन बैंक के सामने, तांगा अड्डा, मंगलपुरा, झालावाड़ (राजस्थान)\n• फ़ोन नंबर: 88754 72511, 92521 20834\n• ऑफ़िस समय: सुबह 7:00 बजे से शाम 7:00 बजे तक (रविवार: केवल टेस्ट एवं डाउट सत्र)",
+      acts: [{ label: "📞 अभी कॉल करें", href: "tel:+918875472511" }, { label: "📍 संपर्क व मैप देखें", href: "#footer-contact-heading" }]
+    },
+    {
+      id: "fees",
+      keys: ["fees", "फीस", "किस्त", "installment", "पैसा", "charge", "खर्च"],
+      ans: "💰 सभी कोर्सेज़ के लिए बहुत ही उचित और किफ़ायती फीस रखी गई है। आपके चुने हुए कोर्स और बैच की सटीक फीस व डिस्काउंट की जानकारी के लिए कृपया WhatsApp या कॉल पर बात करें।",
+      acts: [{ label: "💬 WhatsApp पर फीस पूछें", fn: "openWa" }, { label: "📞 कॉल करें", href: "tel:+918875472511" }]
+    }
+  ];
+
+  var KEEP = ["cet", "ras", "vdo", "ldc", "omr", "pdf", "app", "sir", "ptet"];
+  KB.forEach(function (it) {
+    it.keys = it.keys.filter(function (k) {
+      return !(/^[a-z]{1,3}$/.test(k) && KEEP.indexOf(k) < 0);
+    });
+  });
+
+  KB.push(
+    {
+      id: "study_tips",
+      keys: ["कैसे पढ़ें", "kaise padhe", "kaise padhna", "study tips", "padhai kaise", "टाइम टेबल", "time table", "timetable", "रणनीति", "strategy", "revision plan", "रिवीज़न कैसे"],
+      ans: "📘 तैयारी के लिए काम की बातें:\n1️⃣ रोज़ का टाइम-टेबल बनाएँ और सबसे कठिन विषय सुबह पढ़ें।\n2️⃣ पहले सिलेबस PDF देखें और उसी के हिसाब से पढ़ाई करें।\n3️⃣ हर टॉपिक के बाद प्रश्न हल करें और हफ़्ते में एक फुल-लेंथ मॉडल पेपर OMR पर करें।\n4️⃣ गलत हुए प्रश्नों की अलग कॉपी बनाएँ और हर रविवार रिवीज़न करें।\n5️⃣ रोज़ थोड़ा करंट अफेयर ज़रूर पढ़ें।",
+      acts: [EXAMS_L, BOOKS_L, { label: "▶ फ्री सेशन वीडियो देखें", href: "#videos" }]
+    },
+    {
+      id: "official_updates",
+      keys: ["admit card", "एडमिट कार्ड", "exam date", "परीक्षा तिथि", "परीक्षा की तारीख", "notification", "नोटिफिकेशन", "vacancy", "वैकेंसी", "भर्ती", "last date", "फॉर्म कब", "form kab", "रिजल्ट कब", "result kab", "official website"],
+      ans: "📢 भर्ती की तारीख, फॉर्म, एडमिट कार्ड और रिज़ल्ट की पक्की जानकारी हमेशा संबंधित बोर्ड/विभाग (जैसे RSSB, BSER, RPSC) की आधिकारिक वेबसाइट पर ही देखें। तैयारी के लिए सिलेबस और मॉडल पेपर हमारी लाइब्रेरी में हैं, और Telegram चैनल से भी जुड़े रहें।",
+      acts: [EXAMS_L, { label: "✈️ Telegram ज्वाइन करें", href: "https://t.me/Laserclasses01", ext: true }]
+    }
+  );
+
+  function addMsg(text, who, acts) {
+    var row = document.createElement("div");
+    row.className = "ai-row " + who;
+
+    if (who === "bot") {
+      var av = document.createElement("div");
+      av.className = "ai-m-av";
+      av.setAttribute("aria-hidden", "true");
+      av.innerHTML = MINI_AV_SVG;
+      row.appendChild(av);
+    }
+
+    var d = document.createElement("div");
+    d.className = "ai-m";
+    d.textContent = text;
+
+    if (acts && acts.length) {
+      var bar = document.createElement("div");
+      bar.className = "ai-act";
+      acts.forEach(function (rawAct) {
+        var a = (rawAct && rawAct.fn && rawAct.fn !== "openWa")
+          ? { label: rawAct.label, href: dest(rawAct) }
+          : rawAct;
+
+        if (a.fn === "openWa") {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.textContent = a.label;
+          b.addEventListener("click", function () {
+            box.hidden = true;
+            var wb = document.querySelector(".openWaBtn");
+            if (wb) wb.click();
+          });
+          bar.appendChild(b);
+        } else if (a.href) {
+          var lk = document.createElement("a");
+          lk.href = a.href;
+          lk.textContent = a.label;
+          if (a.pdf) {
+            lk.target = "_blank";
+            lk.rel = "noopener";
+            lk.setAttribute("download", a.href.split("/").pop());
+          } else if (a.ext) {
+            lk.target = "_blank";
+            lk.rel = "noopener";
+          } else if (a.href.indexOf("notes.html") === 0) {
+            lk.addEventListener("click", function (e) {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              box.hidden = true;
+              if (typeof window.LC_GO_NOTES === "function") {
+                window.LC_GO_NOTES();
+              } else {
+                window.location.assign(a.href);
+              }
+            });
+          } else {
+            lk.addEventListener("click", function () {
+              box.hidden = true;
+            });
+          }
+          bar.appendChild(lk);
+        }
+      });
+      d.appendChild(bar);
+    }
+
+    row.appendChild(d);
+    msgs.appendChild(row);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+var WORD_MAP = {
+    "not": "notes", "note": "notes", "nots": "notes", "notts": "notes", "notse": "notes", "notsa": "notes", "noot": "notes", "noots": "notes",
+    "bok": "books", "boks": "books", "book": "books", "buk": "books", "buks": "books", "kitab": "books", "kitabe": "books",
+    "pepar": "paper", "pepr": "paper", "papr": "paper", "papers": "paper", "modal": "model",
+    "silbus": "syllabus", "silebus": "syllabus", "sylbus": "syllabus", "sylebus": "syllabus", "sellaybus": "syllabus", "selabus": "syllabus", "syllas": "syllabus", "syllbus": "syllabus",
+    "keha": "where_loc", "kaha": "where_loc", "kahan": "where_loc", "kahaan": "where_loc", "kha": "where_loc", "kidhar": "where_loc", "kdr": "where_loc", "milenge": "where_loc", "milega": "where_loc", "milegi": "where_loc",
+    "watsp": "whatsapp", "watsap": "whatsapp", "whtsapp": "whatsapp", "whatsup": "whatsapp", "wtsap": "whatsapp", "whatsap": "whatsapp", "whasapp": "whatsapp", "msg": "message", "massege": "message", "msj": "message",
+    "kors": "courses", "kourse": "courses", "cors": "courses", "corse": "courses", "course": "courses", "bech": "batch", "bach": "batch",
+    "ret": "reet", "rit": "reet", "riet": "reet",
+    "bstsi": "bstc", "bistc": "bstc", "bst": "bstc",
+    "set": "cet", "sit": "cet", "ceet": "cet",
+    "patwri": "patwari", "patwar": "patwari", "ptwari": "patwari", "patvari": "patwari",
+    "pulis": "police", "polic": "police", "polise": "police", "pulish": "police",
+    "pitet": "ptet", "ptit": "ptet",
+    "dmo": "demo", "demmo": "demo", "klash": "class", "klas": "class", "clas": "class", "classes": "class",
+    "admison": "admission", "admision": "admission", "admisn": "admission", "addmission": "admission",
+    "fee": "fees", "fess": "fees", "fis": "fees", "feess": "fees", "fise": "fees", "paisa": "fees", "paise": "fees", "rupye": "fees", "rupaya": "fees",
+    "techar": "teachers", "techer": "teachers", "teacher": "teachers", "tichar": "teachers", "mastar": "teachers", "master": "teachers",
+    "adrs": "address", "addres": "address", "adres": "address", "pata": "address", "lokeshan": "location", "locaton": "location",
+    "time": "timing", "taim": "timing", "tam": "timing", "tyming": "timing", "samay": "timing",
+    "kon": "kaun", "koun": "kaun", "kese": "kaise", "kaisa": "kaise", "kesa": "kaise", "theek": "thik", "mujh": "mujhe", "mje": "mujhe", "muje": "mujhe",
+    "masti": "maja", "mzak": "mazak", "hasna": "hasao", "hansao": "hasao", "thka": "thak", "thki": "thak", "tnx": "thanks", "thnx": "thanks",
+    "chahiye": "want", "chahie": "want", "chaiye": "want", "chye": "want", "dedo": "want", "do": "want", "dijiye": "want"
+  };
+
+  function normalizeHindi(str) {
+    var clean = String(str || "").toLowerCase()
+      .replace(/[?!.,।|"'`~@#$%^&*()_+=\[\]{};:<>\/-]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    clean = clean
+      .replace(/la\s*kar\s*do|la\s*do|de\s*do|bata\s*do|dikha\s*do/g, " want ")
+      .replace(/4th\s*grad[e]?|fourth\s*grad[e]?|chaturth\s*shreni/g, " 4th_grade ");
+    var tokens = clean.split(" ");
+    var mapped = tokens.map(function (t) {
+      return Object.prototype.hasOwnProperty.call(WORD_MAP, t) ? WORD_MAP[t] : t;
+    });
+    return mapped.join(" ");
+  }
+
+  function editDistance(a, b) {
+    if (a === b) return 0;
+    var al = a.length, bl = b.length;
+    if (Math.abs(al - bl) > 2) return 99;
+    var dp = [];
+    for (var i = 0; i <= al; i++) dp[i] = [i];
+    for (var j = 1; j <= bl; j++) dp[0][j] = j;
+    for (var i = 1; i <= al; i++) {
+      for (var j = 1; j <= bl; j++) {
+        var cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+      }
+    }
+    return dp[al][bl];
+  }
+
+  var NM = "([\u0900-\u097Fa-zA-Z]+(?:\s+[\u0900-\u097Fa-zA-Z]+)?)";
+  var P1 = new RegExp("(?:मेरा\s*नाम|mera\s*(?:naam|nam|name)|my\s*name\s*is|naam\s*hai)\s+" + NM, "i");
+  var P2 = new RegExp("(?:मैं|main|mai)\s+" + NM + "\s+(?:हूँ|हूं|hu|hoon|hun)(?:\s|$)", "i");
+  var STOP = /^(reet|bstc|cet|vdo|ras|ptet|ldc|police|patwari|notes|pdf|syllabus|student|bot|ok|okay|fine|good|theek|thik|achha|accha|acha|badhiya|mast|bore|bored|khush|ready|kya|kaise|kaha|kahan|ठीक|अच्छा|अच्छी|बढ़िया|मस्त|बोर|क्या|कैसे|कहाँ|कहां|नया|नई|विद्यार्थी|स्टूडेंट|यहाँ|यहां)$/i;
+
+  function extractUserName(t) {
+    var m = P1.exec(t) || P2.exec(t);
+    if (!m || !m[1]) return "";
+    var c = m[1].replace(/\s+(है|हैं|हूँ|हूं|hai|hain|h|hu|hoon|hun|aur|और|bhi|भी|se|से|ka|का|ki|की|ke|के)(\s.*)?$/i, "").trim();
+    if (!c || c.length > 30 || STOP.test(c.split(/\s+/)[0])) return "";
+    return c;
+  }
+
+  var JOKES = [
+    "😄 टीचर: बताओ, परीक्षा से पहले क्या करना चाहिए?\nछात्र: सर, परीक्षा के बाद पता चलता है कि पहले पढ़ लेना चाहिए था!",
+    "😅 पापा: बेटा, रिज़ल्ट कैसा आया?\nबेटा: पापा, पहले आप बताओ, गुस्से में हो या अच्छे मूड में?",
+    "😆 छात्र: सर, इस पेपर में मुझे ज़ीरो नहीं मिलना चाहिए था।\nटीचर: सही है, पर इससे कम नंबर देने का ऑप्शन ही नहीं था!"
+  ];
+
+  var RULES = [
+    {
+      re: /^ (hi+|hii+|hello+|helo+|hlo|hey+|namaste|namaskar|नमस्ते|नमस्कार|प्रणाम|pranam|ram ram|राम राम|radhe radhe|राधे राधे|jai hind|जय हिन्द|good morning|good afternoon|good evening|gm|sat sri akal)( sir| sar| ji| bhai| जी| सर| भैया)? $/,
+      say: "नमस्ते! 🙏 मैं Laser Sahayak हूँ। बताइए, आज मैं आपकी क्या मदद कर सकता हूँ?",
+      acts: [EXAMS_L, BOOKS_L, WA]
+    },
+    {
+      re: /^ (ok )?(thanks|thank you|thankyou|thanku|thx|tnx|thnx|dhanyawad|dhanyavad|shukriya|धन्यवाद|शुक्रिया)( sir| sar| ji| bhai| जी| सर| a lot| so much| bahut)? $/,
+      say: "आपका स्वागत है! 😊 कोई और सवाल हो या नोट्स/सिलेबस चाहिए तो बेझिझक पूछिए। ऑल द बेस्ट! 🙏",
+      acts: [EXAMS_L]
+    },
+    {
+      re: /^ (ok+|okay|okk+|k|kk|hmm+|hm+|acha|accha|achha|oh|ohh|अच्छा|ठीक है|thik hai|theek hai|thik h|samajh gaya|समझ गया|got it)( ji| sir| जी| सर)? $/,
+      say: "ठीक है 😊 कोई और जानकारी चाहिए तो बेझिझक पूछिए।"
+    },
+    {
+      re: [
+        /^ (main|mai|मैं|me|hum|हम)( bhi| भी)? (theek|thik|ठीक|accha|achha|acha|अच्छा|badhiya|बढ़िया|mast|मस्त|fine|good|great|badiya)( hu| hoon| hun| hai| हूँ| हूं| है)?( aap| tum| आप| तुम)?( sunao| batao| bataiye| बताओ| सुनाओ)? $/,
+        /^ (theek|thik|ठीक|badhiya|बढ़िया|mast|मस्त|fine|good|badiya) (hu|hoon|hun|hain|हूँ|हूं|हैं)( aap| tum| आप| तुम)?( sunao| batao| bataiye| बताओ| सुनाओ)? $/
+      ],
+      say: "बहुत बढ़िया! 😊 अब बताइए, आज क्या पढ़ रहे हैं या कोचिंग की कौन-सी जानकारी चाहिए?",
+      acts: [EXAMS_L, BOOKS_L]
+    },
+    {
+      max: 5,
+      re: / (kaise|kese|kaisi|kesi) (ho|hain|hai|h)( aap| tum| sir| sar)? |^ (aap|tum) (kaise|kese) | how are you| how r u| hru | (kya|क्या) (haal|हाल)| haal chaal|हाल चाल|कैसे (हो|हैं)|कैसी हो| whats up| what s up| wassup |सब (ठीक|बढ़िया)| sab (thik|theek|badhiya) |kya chal raha|क्या चल रहा/,
+      say: "मैं बिल्कुल बढ़िया हूँ, धन्यवाद! 😊 आप बताइए, आप कैसे हैं? पढ़ाई कैसी चल रही है?"
+    },
+    {
+      re: /khana|khaana|khaya|khaye|khayi|nashta|nasta|lunch|dinner|breakfast|खाना|खाया|खाई|नाश्ता|chai pi|चाय पी|bhookh|भूख/,
+      say: "😄 यार, मैं एक बॉट (रोबोट) हूँ — मैं खाना नहीं खाता! आप समय पर खाना खाइए और पढ़ाई भी जारी रखिए 📚"
+    },
+    {
+      re: /(kahan|kaha|kahaan|kidhar|कहाँ|कहां)( pe| par| me| mein| पे| पर| में)? (se|ke|के|से) (ho|hai|hain|aaye|aaya|हो|है)|where are you from|kis (shehar|city|jagah) (se|ke)/,
+      say: "मैं Laser Classes Jhalawar की वेबसाइट का सहायक हूँ 😊 हमारी कोचिंग झालावाड़ (राजस्थान) में है।\nसर से सीधे बात करनी हो तो WhatsApp/कॉल करें: 88754 72511",
+      acts: [WA, CALL]
+    },
+    {
+      re: /(kahan|kaha|kahaan|kidhar|कहाँ|कहां)( pe| par| me| mein| पे| पर| में)? (rehte|rahte|rehta|rahta|rehti|rahti|रहते|रहता|रहती)|where do you live|tumhara ghar|tera ghar|तुम्हारा घर/,
+      say: "मैं आपकी सहायता के लिए इसी वेबसाइट पर उपलब्ध हूँ 😊 बताइए, क्या मदद करूँ?"
+    },
+    {
+      re: /(number|nambar|नंबर|नम्बर|contact|संपर्क|mobile|मोबाइल|phone|फोन|whatsapp|वाट्सएप|व्हाट्सएप) ?(do|dedo|de do|dijiye|bhejo|batao|bata do|chahiye|kya hai|दो|दे दो|दीजिए|बताओ|बता दो|चाहिए|क्या है)|(tumhara|tera|aapka|sir ka|sar ka|सर का|आपका|तुम्हारा|तेरा) (number|नंबर|contact)/,
+      say: "📞 सर का WhatsApp / कॉल नंबर: 88754 72511\n(दूसरा नंबर: 92521 20834)\nनीचे बटन दबाकर सीधे बात कर सकते हैं:",
+      acts: [WA, CALL]
+    },
+    {
+      re: / umar | umra |उम्र|kitne saal|कितने साल|how old/,
+      say: "😄 मैं एक बॉट हूँ, मेरी कोई उम्र नहीं — पर आपकी तैयारी में मदद के लिए हमेशा तैयार रहता हूँ!"
+    },
+    {
+      re: /kisne (banaya|bnaya)|किसने बनाया|who (made|created|built) you/,
+      say: "मुझे Laser Classes Jhalawar की टीम ने विद्यार्थियों की मदद के लिए बनाया है 😊"
+    },
+    {
+      re: /kya (kar rahe|kar rhe|kr rhe|karte)|क्या (कर रहे|करते)|what are you doing| wyd /,
+      say: "मैं यहीं बैठकर आपके सवालों का इंतज़ार कर रहा था 😄 बताइए, क्या मदद करूँ?"
+    },
+    {
+      re: /joke|chutkula|चुटकुला|hasao|हंसाओ|हँसाओ/,
+      say: function () { return JOKES[Math.floor(Math.random() * JOKES.length)] + "\n\nचलिए, अब एक मॉडल पेपर हल करके दिमाग तरोताज़ा करें! 📝"; },
+      acts: [EXAMS_L]
+    },
+    {
+      re: /^ (tum|aap|you) (bahut |bohot |kaafi )?(accha|achha|acche|achhe|badhiya|best|smart|mast|great|good) (ho|hai|hain)? ?$|well done|shabash|शाबाश|good bot|nice bot/,
+      say: "शुक्रिया! 😊 आपकी तारीफ़ से मेरा दिन बन गया। बताइए, और क्या मदद करूँ?"
+    },
+    {
+      re: /^ (bye|byee+|tata|good night|goodnight|gn|alvida|अलविदा|चलता हूँ|chalta hu|chalta hoon|शुभ रात्रि|see you|phir milte|फिर मिलते)( sir| ji| जी| सर)? $/,
+      say: "ठीक है, फिर मिलते हैं! पढ़ाई जारी रखिए 📚 ऑल द बेस्ट! 🙏"
+    }
+  ];
+
+  function normRule(t) {
+    return " " + String(t || "").toLowerCase()
+      .replace(/[?!.,।|"'`~@#$%^&*()_+=\[\]{};:<>\/\-]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim() + " ";
+  }
+
+  function matchRule(r, n) {
+    var list = r.re instanceof Array ? r.re : [r.re];
+    if (r.max && n.trim().split(" ").length > r.max) return false;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].test(n)) return true;
+    }
+    return false;
+  }
+
+  var EXAM_RE = [
+    ["cet", / (cet|सीईटी|सीइटी) /],
+    ["reet", / (reet|रीट) /],
+    ["bstc", / (bstc|बीएसटीसी) /],
+    ["vdo", / (vdo|वीडीओ) /],
+    ["police", / (police|पुलिस) /],
+    ["ldc", / (ldc|एलडीसी) /],
+    ["ptet", / (ptet|पीटीईटी) /],
+    ["4th_grade", / (4th grade|चतुर्थ श्रेणी|fourth grade) /],
+    ["patwari", / (patwari|पटवारी) /]
+  ];
+  var INTENT = / (syllabus|silabus|सिलेबस|paper|papers|पेपर|test|टेस्ट|pdf|पीडीएफ|download|डाउनलोड|notes|नोट्स|link|लिंक) /;
+
+  function examEntry(n) {
+    if (/ (ras|आरएएस|आर ए एस) /.test(n)) {
+      for (var r = 0; r < KB.length; r++) if (KB[r].id === "ras") return KB[r];
+    }
+    if (!INTENT.test(n)) return null;
+    for (var i = 0; i < EXAM_RE.length; i++) {
+      if (EXAM_RE[i][1].test(n)) {
+        for (var k = 0; k < KB.length; k++) if (KB[k].id === EXAM_RE[i][0]) return KB[k];
+      }
+    }
+    return null;
+  }
+
+  var unknownStreak = 0;
+  var replyTimer = null;
+
+  function showTyping() {
+    removeTyping();
+    var wrap = document.createElement("div");
+    wrap.className = "ai-row bot";
+    wrap.id = "aiTyping";
+
+    var av = document.createElement("div");
+    av.className = "ai-m-av";
+    av.setAttribute("aria-hidden", "true");
+    av.innerHTML = MINI_AV_SVG;
+
+    var dots = document.createElement("div");
+    dots.className = "ai-typing";
+    dots.setAttribute("aria-label", "Laser Sahayak लिख रहा है...");
+    dots.innerHTML = "<i></i><i></i><i></i>";
+
+    wrap.appendChild(av);
+    wrap.appendChild(dots);
+    msgs.appendChild(wrap);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function removeTyping() {
+    var old = document.getElementById("aiTyping");
+    if (old) old.remove();
+  }
+
+  function respondDelayed(text, acts) {
+    if (replyTimer) clearTimeout(replyTimer);
+    showTyping();
+    replyTimer = setTimeout(function () {
+      removeTyping();
+      unknownStreak = 0;
+      addMsg(text, "bot", acts);
+    }, 850 + Math.floor(Math.random() * 250));
+  }
+
+  function reply(q) {
+    if (replyTimer) clearTimeout(replyTimer);
+    showTyping();
+
+    var detectedName = extractUserName(q);
+    if (detectedName) {
+      var wDelay = 900 + Math.floor(Math.random() * 250);
+      replyTimer = setTimeout(function () {
+        removeTyping();
+        unknownStreak = 0;
+        addMsg(
+          "नमस्कार, आपका स्वागत है " + detectedName + "! 🙏 मैं आपकी क्या मदद कर सकता हूँ?",
+          "bot",
+          [
+            { label: "📚 फ्री बुक और नोट्स", fn: "openBooks" },
+            { label: "📄 सिलेबस व टेस्ट पेपर", fn: "openNotes" },
+            { label: "💬 WhatsApp करें", fn: "openWa" }
+          ]
+        );
+      }, wDelay);
+      return;
+    }
+
+    var nRule = normRule(q);
+    for (var ri = 0; ri < RULES.length; ri++) {
+      if (matchRule(RULES[ri], nRule)) {
+        var rObj = RULES[ri];
+        respondDelayed(typeof rObj.say === "function" ? rObj.say() : rObj.say, rObj.acts);
+        return;
+      }
+    }
+
+    var exObj = examEntry(nRule);
+    if (exObj) {
+      respondDelayed(exObj.ans, exObj.acts);
+      return;
+    }
+
+    var raw = String(q || "").toLowerCase().trim();
+    var norm = normalizeHindi(raw);
+    var normWords = norm.split(" ").filter(Boolean);
+    var hasWhereLoc = normWords.indexOf("where_loc") !== -1;
+
+    var best = null, bestScore = 0;
+    KB.forEach(function (item) {
+      var score = 0;
+      item.keys.forEach(function (k) {
+        var kl = k.toLowerCase();
+        if (kl.indexOf(" ") !== -1) {
+          if (raw.indexOf(kl) !== -1 || norm.indexOf(kl) !== -1) {
+            score += kl.length + 5;
+          }
+        } else {
+          if (normWords.indexOf(kl) !== -1 || raw.indexOf(kl) !== -1) {
+            score += kl.length + 4;
+          } else if (kl.length >= 4 && /^[a-z]+$/.test(kl)) {
+            for (var w = 0; w < normWords.length; w++) {
+              var nw = normWords[w];
+              if (nw.length >= 4 && /^[a-z]+$/.test(nw)) {
+                var maxDist = kl.length >= 6 ? 2 : 1;
+                if (editDistance(nw, kl) <= maxDist) {
+                  score += kl.length + 2;
+                  break;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      if (hasWhereLoc && item.id === "notes_syllabus" && score > 0) score += 6;
+      if (hasWhereLoc && item.id === "address_time" && score === 0 && normWords.length <= 3) score += 3;
+
+      if (score > bestScore) { bestScore = score; best = item; }
+    });
+
+    var delay = 1000 + Math.floor(Math.random() * 250);
+    replyTimer = setTimeout(function () {
+      removeTyping();
+      if (best && bestScore > 0) {
+        unknownStreak = 0;
+        addMsg(best.ans, "bot", best.acts);
+      } else {
+        unknownStreak += 1;
+        if (unknownStreak >= 2) {
+          addMsg(
+            "लगता है आपका सवाल थोड़ा अलग है। आप सीधे सर से WhatsApp पर बात करके अपनी सही जानकारी ले सकते हैं ताकि आपका समय बचे:",
+            "bot",
+            [
+              { label: "💬 WhatsApp पर सीधे बात करें", fn: "openWa" },
+              { label: "📂 फ्री नोट्स खोलें", fn: "openNotes" }
+            ]
+          );
+        } else {
+          addMsg(
+            "कृपया अपना मैसेज सही से या शुद्ध रूप में लिखें ताकि मैं समझ सकूँ 😊 आप कोर्स (REET, BSTC, CET, RAS, पटवारी, पुलिस), नोट्स/सिलेबस डाउनलोड, WhatsApp या डेमो क्लास के बारे में पूछ सकते हैं।",
+            "bot",
+            [
+              { label: "📂 फ्री नोट्स खोलें", fn: "openNotes" },
+              { label: "💬 WhatsApp करें", fn: "openWa" }
+            ]
+          );
+        }
+      }
+    }, delay);
+  }
+
+  var greeted = false;
+  function openChat() {
+    hideHint();
+    box.hidden = false;
+    if (!greeted) {
+      greeted = true;
+      addMsg("नमस्ते! 🙏 मैं Laser Sahayak हूँ।\nआप कोचिंग से जुड़ा कोई भी सवाल पूछ सकते हैं।", "bot");
+    }
+  }
+
+  fab.addEventListener("click", function (e) {
+    e.preventDefault();
+    if (box.hidden) {
+      openChat();
+    } else {
+      box.hidden = true;
+    }
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      box.hidden = true;
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !box.hidden) box.hidden = true;
+  });
+
+  if (chips) {
+    chips.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      var q = b.getAttribute("data-q") || b.textContent;
+      addMsg(q, "usr");
+      reply(q);
+    });
+  }
+
+  function submitTextMessage() {
+    var q = input.value.trim();
+    if (!q) return;
+    input.value = "";
+    addMsg(q, "usr");
+    reply(q);
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    submitTextMessage();
+  });
+
+  var sendBtn = form.querySelector('button[type="submit"], button');
+  if (sendBtn) {
+    sendBtn.addEventListener("click", function (e) {
+      if (form.tagName !== "FORM") {
+        e.preventDefault();
+        submitTextMessage();
+      }
+    });
+  }
+
+  // Mobile keyboard helper
+  var st = document.createElement("style");
+  st.textContent = ".ai-form input{font-size:16px!important}";
+  document.head.appendChild(st);
+  input.setAttribute("enterkeyhint", "send");
+  var vv = window.visualViewport;
+  function fit() {
+    if (!vv) return;
+    var kb = window.innerHeight - vv.height - vv.offsetTop;
+    if (!box.hidden && kb > 80) {
+      box.style.bottom = (kb + 8) + "px";
+      box.style.height = Math.min(Math.max(vv.height - 16, 200), 480) + "px";
+    } else {
+      box.style.bottom = "";
+      box.style.height = "";
+    }
+  }
+  if (vv) {
+    vv.addEventListener("resize", fit);
+    vv.addEventListener("scroll", fit);
+  }
+  input.addEventListener("focus", function () { setTimeout(fit, 300); });
+  input.addEventListener("blur", function () { setTimeout(fit, 300); });
+})();
+</script>
+
+<script>
+/* Smooth light transition when navigating to notes.html */
+(function () {
+  var overlay = document.getElementById("pageGoAnim");
+  var navigating = false;
+
+  function goToNotesPage() {
+    if (navigating) return;
+    navigating = true;
+    var dest = "notes.html";
+
+    if (!overlay || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      window.location.assign(dest);
+      return;
+    }
+
+    overlay.classList.add("show");
+    overlay.setAttribute("aria-hidden", "false");
+
+    setTimeout(function () {
+      window.location.assign(dest);
+    }, 280);
+
+    setTimeout(function () {
+      if (window.location.pathname.indexOf("notes.html") === -1) {
+        window.location.href = dest;
+      }
+    }, 750);
+  }
+
+  window.addEventListener("pageshow", function () {
+    navigating = false;
+    if (overlay) {
+      overlay.classList.remove("show");
+      overlay.setAttribute("aria-hidden", "true");
+    }
+  });
+
+  document.querySelectorAll('a[href="notes.html"]').forEach(function (linkEl) {
+    linkEl.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      goToNotesPage();
+    });
+  });
+
+  window.LC_GO_NOTES = goToNotesPage;
+})();
+</script>
+
+<script>
+/* ===== V3 Features: Theme Toggle, Sunday Test Countdown, Exam Finder ===== */
+(function () {
+  /* 1. Dark / Light Mode Toggle */
+  var themeBtn = document.getElementById("themeToggle");
+  var themeIc = document.getElementById("themeIc");
+  var themeTx = document.getElementById("themeTx");
+  function syncThemeUI() {
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (themeIc) themeIc.textContent = isDark ? "☀️" : "🌙";
+    if (themeTx) themeTx.textContent = isDark ? "लाइट" : "डार्क";
+    if (themeBtn) themeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+  }
+  syncThemeUI();
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        try { localStorage.setItem("lc_theme_v1", "light"); } catch (e) {}
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        try { localStorage.setItem("lc_theme_v1", "dark"); } catch (e) {}
+      }
+      syncThemeUI();
+    });
+  }
+
+  /* 2. Sunday Test Live Countdown Timer (Every Sunday 9:00 AM) */
+  var tBox = document.getElementById("stTimer");
+  var tLbl = document.getElementById("stTimerLbl");
+  var dEl = document.getElementById("stDays"), hEl = document.getElementById("stHours");
+  var mEl = document.getElementById("stMins"), sEl = document.getElementById("stSecs");
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+  function updateCountdown() {
+    if (!tBox || !dEl) return;
+    var now = new Date();
+    var day = now.getDay(); // 0 = Sunday
+    var hrs = now.getHours();
+    if (day === 0 && hrs >= 9 && hrs < 12) {
+      if (tLbl) tLbl.textContent = "";
+      tBox.style.display = "block";
+      tBox.innerHTML = '<span class="st-live-msg">🔥 आज का रविवार OMR टेस्ट चल रहा है — अगले रविवार के लिए अभी रजिस्टर करें!</span>';
+      return;
+    }
+    var target = new Date(now);
+    var daysAhead = (7 - day) % 7;
+    if (daysAhead === 0 && hrs >= 12) daysAhead = 7;
+    target.setDate(now.getDate() + daysAhead);
+    target.setHours(9, 0, 0, 0);
+    var diff = Math.max(0, target.getTime() - now.getTime());
+    var totalSec = Math.floor(diff / 1000);
+    var d = Math.floor(totalSec / 86400);
+    var h = Math.floor((totalSec % 86400) / 3600);
+    var m = Math.floor((totalSec % 3600) / 60);
+    var s = totalSec % 60;
+    dEl.textContent = pad(d);
+    hEl.textContent = pad(h);
+    mEl.textContent = pad(m);
+    sEl.textContent = pad(s);
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* 3. Batch & Exam Finder (12th / Graduation Selector) */
+  var fGrid = document.getElementById("finderGrid");
+  var fTabs = document.querySelectorAll(".finder-tabs button");
+  var FINDER_DATA = {
+    "12th": [
+      { name: "🎓 BSTC", desc: "शिक्षक बनने का पहला कदम (12वीं के बाद)", href: "notes.html#exams-1", c: "#15803d" },
+      { name: "📋 CET 12+", desc: "LDC, कांस्टेबल व अन्य 12वीं स्तर की भर्तियाँ", href: "notes.html#exams-2", c: "#d9480f" },
+      { name: "🛡️ पुलिस", desc: "कांस्टेबल भर्ती की संपूर्ण लिखित तैयारी", href: "notes.html#exams-4", c: "#c51d38" },
+      { name: "🗂️ LDC", desc: "लिपिक ग्रेड-II व कनिष्ठ सहायक परीक्षा", href: "notes.html#exams-5", c: "#0e7490" },
+      { name: "🏫 PTET", desc: "4 वर्षीय व 2 वर्षीय B.Ed प्रवेश परीक्षा", href: "notes.html#exams-6", c: "#b45309" },
+      { name: "📝 4th Grade", desc: "चतुर्थ श्रेणी कर्मचारी परीक्षा विशेष बैच", href: "notes.html#exams-7", c: "#be185d" }
+    ],
+    "grad": [
+      { name: "📚 REET", desc: "ग्रेड-3 शिक्षक पात्रता व मुख्य परीक्षा", href: "notes.html#exams-0", c: "#1d4ed8" },
+      { name: "📋 CET Grad", desc: "पटवारी, VDO व स्नातक स्तरीय भर्तियाँ", href: "notes.html#exams-2", c: "#d9480f" },
+      { name: "📜 पटवारी", desc: "राजस्व मंडल पटवारी संपूर्ण सिलेबस व टेस्ट", href: "notes.html#exams-8", c: "#4d7c0f" },
+      { name: "🏛️ VDO", desc: "ग्राम विकास अधिकारी प्री व मेन्स तैयारी", href: "notes.html#exams-3", c: "#7e22ce" },
+      { name: "🏛️ RAS", desc: "Prelims + Mains संपूर्ण गाइडेंस व टेस्ट", href: "#wa", c: "#0a1450" },
+      { name: "⭐ पुलिस SI", desc: "सब-इंस्पेक्टर हिन्दी व GK विशेष बैच", href: "#wa", c: "#c51d38" }
+    ]
+  };
+
+  function renderFinder(qual) {
+    if (!fGrid) return;
+    var list = FINDER_DATA[qual] || FINDER_DATA["12th"];
+    fGrid.innerHTML = "";
+    list.forEach(function (item) {
+      var card = document.createElement("div");
+      card.className = "f-item";
+      card.style.setProperty("--fc", item.c);
+      var top = document.createElement("div");
+      var st = document.createElement("strong"); st.textContent = item.name;
+      var sm = document.createElement("small"); sm.textContent = item.desc;
+      top.appendChild(st); top.appendChild(sm);
+      card.appendChild(top);
+
+      var a = document.createElement("a");
+      a.className = "f-link";
+      if (item.href === "#wa") {
+        a.href = "#footer-contact-heading";
+        a.textContent = "💬 बैच जानकारी लें →";
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          var wb = document.querySelector(".openWaBtn");
+          if (wb) wb.click();
+        });
+      } else {
+        a.href = item.href;
+        a.textContent = window.innerWidth <= 767 ? "खोलें →" : "📄 सिलेबस व टेस्ट →";
+      }
+      card.appendChild(a);
+      fGrid.appendChild(card);
+    });
+  }
+
+  fTabs.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var q = b.getAttribute("data-qual");
+      fTabs.forEach(function (t) { t.setAttribute("aria-pressed", t === b ? "true" : "false"); });
+      renderFinder(q);
+    });
+  });
+  renderFinder("12th");
+})();
+</script>
+<script>
+(function () {
+  document.querySelectorAll("#courses .course-card").forEach(function (card) {
+    function openCourseWa() {
+      var wb = document.querySelector(".openWaBtn");
+      if (wb) wb.click();
+    }
+    card.addEventListener("click", openCourseWa);
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openCourseWa();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
