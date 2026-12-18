@@ -1264,6 +1264,21 @@ html[data-theme="dark"] #faq details[open] summary::after { color: #0a1450; }
   .why li { padding: .72rem .42rem .8rem; font-size: .68rem; line-height: 1.28; min-height: 8.8rem; justify-content: flex-start; align-items: center; text-align: center; border-top-width: 2.5px; border-radius: 12px; overflow-wrap: anywhere; }
   .why .why-ic { position: static; transform: none; width: 1.85rem; height: 1.85rem; font-size: .95rem; margin-bottom: .35rem; border-radius: 9px; }
 }
+
+/* ===== MOBILE CHATBOX & KEYBOARD FIX ===== */
+.ai-form input { font-size: 16px !important; }
+@media (max-width: 47.99rem) {
+  .ai-box {
+    left: .5rem !important;
+    right: .5rem !important;
+    bottom: calc(4.2rem + env(safe-area-inset-bottom)) !important;
+    width: auto !important;
+    height: min(72dvh, 32rem);
+    max-height: calc(100dvh - 5rem);
+    z-index: 120 !important;
+  }
+}
+
 </style>
 <script type="application/ld+json">
 {
@@ -2253,9 +2268,9 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
   var SUNDAY_TEST_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScMvmnZyRDrfdLeQP11vuADLgIXU5W1l3kXiFU5fVjV0DxQOA/viewform?usp=dialog";
   var WORKER_URL = "https://laser-sahayak.laserclassesjhalawar.workers.dev";
 
-  function askGeminiFallback(q, onDone, onFail) {
+  function askGemini(q, onDone, onFail) {
     var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 9000) : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
 
     fetch(WORKER_URL, {
       method: "POST",
@@ -2296,9 +2311,6 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
   function hideHint() { clearTimeout(hintShowTimer); clearTimeout(hintHideTimer); if (hint) hint.classList.remove("show"); }
 
   var WA = { label: "💬 WhatsApp पर सर से बात करें", fn: "openWa" };
-  var CALL = { label: "📞 कॉल करें", href: "tel:+918875472511" };
-  var EXAMS_L = { label: "📄 सिलेबस व टेस्ट पेपर", href: "notes.html#exams" };
-  var BOOKS_L = { label: "📚 फ्री बुक्स व नोट्स", href: "notes.html#books" };
   var SUNDAY_FORM_L = { label: "📝 संडे टेस्ट फॉर्म भरें", href: SUNDAY_TEST_FORM_URL, ext: true };
 
   var EX = [[/REET/, 0], [/BSTC/, 1], [/CET/, 2], [/VDO/, 3], [/पुलिस/, 4], [/LDC/, 5], [/PTET/, 6], [/4th/, 7], [/पटवारी/, 8]];
@@ -2324,51 +2336,36 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     return "notes.html";
   }
 
+  /* Sirf direct download/form/WhatsApp action buttons wale local rules (baaki sab Gemini handle karega) */
   var KB = [
     { id: "sunday_test_form", keys: ["संडे टेस्ट फॉर्म", "sunday test form", "टेस्ट रजिस्ट्रेशन", "test registration", "रजिस्ट्रेशन फॉर्म", "google form", "गूगल फॉर्म", "फॉर्म भरें", "form bharo", "test form", "संडे टेस्ट", "sunday test", "रविवार टेस्ट फॉर्म", "test ka form"], ans: "📝 हर रविवार होने वाले OMR टेस्ट के लिए रजिस्ट्रेशन फॉर्म नीचे दिए गए लिंक से अभी भरें — सिर्फ 1 मिनट लगेगा:", acts: [SUNDAY_FORM_L, WA] },
-    { id: "hindi_pdf", keys: ["हिंदी की पीडीएफ", "हिन्दी की पीडीएफ", "हिंदी पीडीएफ", "हिन्दी पीडीएफ", "hindi pdf", "hindi ki pdf", "हिंदी नोट्स", "हिन्दी नोट्स", "हिंदी बुक", "हिन्दी बुक"], ans: "📕 हिन्दी फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके हिन्दी की PDF देखें:", acts: [{ label: "📂 हिन्दी फ़ोल्डर खोलें", fn: "openBookFolder0" }, { label: "⬇ हिन्दी PDF 2 डाउनलोड करें", href: "pdf/books/hindi/pdf2.pdf", pdf: true }] },
-    { id: "geography_pdf", keys: ["ज्योग्राफी की पीडीएफ", "ज्योग्राफी पीडीएफ", "भूगोल की पीडीएफ", "भूगोल पीडीएफ", "राजस्थान भूगोल की पीडीएफ", "geography pdf", "bhugol pdf", "भूगोल नोट्स", "ज्योग्राफी नोट्स", "भूगोल बुक", "ज्योग्राफी बुक"], ans: "🗺️ राजस्थान भूगोल (ज्योग्राफी) फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके भूगोल की PDF देखें:", acts: [{ label: "📂 राजस्थान भूगोल फ़ोल्डर खोलें", fn: "openBookFolder1" }, { label: "⬇ भूगोल PDF 2 डाउनलोड करें", href: "pdf/books/rj-geography/pdf2.pdf", pdf: true }] },
-    { id: "history_pdf", keys: ["इतिहास की पीडीएफ", "इतिहास पीडीएफ", "हिस्ट्री की पीडीएफ", "हिस्ट्री पीडीएफ", "राजस्थान इतिहास की पीडीएफ", "history pdf", "itihas pdf", "इतिहास नोट्स", "हिस्ट्री नोट्स", "इतिहास बुक", "हिस्ट्री बुक"], ans: "🏰 राजस्थान इतिहास (हिस्ट्री) फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके इतिहास की PDF देखें:", acts: [{ label: "📂 राजस्थान इतिहास फ़ोल्डर खोलें", fn: "openBookFolder2" }, { label: "⬇ इतिहास नोट्स PDF डाउनलोड करें", href: "pdf/books/rj-history/pdf1.pdf", pdf: true }] },
-    { id: "culture_pdf", keys: ["कला संस्कृति की पीडीएफ", "कला और संस्कृति की पीडीएफ", "संस्कृति की पीडीएफ", "कल्चर की पीडीएफ", "कल्चर पीडीएफ", "culture pdf", "sanskriti pdf", "संस्कृति नोट्स", "कल्चर नोट्स"], ans: "🎭 राजस्थान कला व संस्कृति (कल्चर) फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके कला व संस्कृति की PDF देखें:", acts: [{ label: "📂 कला व संस्कृति फ़ोल्डर खोलें", fn: "openBookFolder3" }, { label: "⬇ संस्कृति नोट्स PDF डाउनलोड करें", href: "pdf/books/rj-culture/pdf1.pdf", pdf: true }] },
-    { id: "computer_pdf", keys: ["कंप्यूटर की पीडीएफ", "कंप्यूटर पीडीएफ", "कम्प्यूटर की पीडीएफ", "computer pdf", "कंप्यूटर नोट्स", "कंप्यूटर बुक"], ans: "💻 कंप्यूटर फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके कंप्यूटर की PDF देखें:", acts: [{ label: "📂 कंप्यूटर फ़ोल्डर खोलें", fn: "openBookFolder4" }, { label: "⬇ कंप्यूटर PDF 2 डाउनलोड करें", href: "pdf/books/computer/pdf2.pdf", pdf: true }] },
-    { id: "current_affairs_pdf", keys: ["current affairs", "current affair", "करंट अफेयर", "करंट अफेयर्स", "501", "1000", "500 से 1000", "501 se 1000", "1000 question", "1000 क्वेश्चन", "करंट जीके", "current gk", "500 mcq", "500mcq", "current mcq", "curunt mcq", "2nd part", "second part", "भाग 2", "भाग-2", "भाग 1", "भाग-1", "1st part", "first part"], ans: "🔥 राजस्थान करंट अफेयर महा-सीरीज़ (भाग-1: 1–500 व भाग-2 VIP: 501–1000 MCQ) स्टडी लाइब्रेरी में उपलब्ध है:", acts: [{ label: "📂 करंट अफेयर फ़ोल्डर खोलें", fn: "openBookFolder0" }, { label: "⚡ भाग-2: प्रश्न 501–1000 PDF", href: "pdf/books/current-affairs/rajasthan-ca-501-1000.pdf", pdf: true }] },
-    { id: "polity_pdf", keys: ["पॉलिटी की पीडीएफ", "पॉलिटी पीडीएफ", "राजनीति की पीडीएफ", "राजनीति पीडीएफ", "संविधान की पीडीएफ", "polity pdf", "पॉलिटी नोट्स", "राजनीति नोट्स"], ans: "⚖️ राजनीति / पॉलिटी फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं। यहाँ क्लिक करके राजनीति / पॉलिटी की PDF देखें:", acts: [{ label: "📂 राजनीति / पॉलिटी फ़ोल्डर खोलें", fn: "openBookFolder5" }, { label: "⬇ पॉलिटी PDF 2 डाउनलोड करें", href: "pdf/books/polity/pdf2.pdf", pdf: true }] },
-    { id: "who_are_you", keys: ["tum kon", "tum kaun", "kon ho", "kaun ho", "naam kya", "tera naam", "apna naam", "who are you", "what is your name", "kya ho tum", "bot ho", "ai ho", "insan ho"], ans: "मैं 'Laser Sahayak' हूँ — Laser Classes Jhalawar का स्मार्ट सहायक! 🤖\nकोर्स, नोट्स, सिलेबस, डेमो क्लास या पढ़ाई से जुड़ी कोई भी बात पूछिए!", acts: [{ label: "📚 कोर्स देखें", href: "#courses" }, { label: "📂 फ्री नोट्स", fn: "openNotes" }] },
-    { id: "greeting_how_are_you", keys: ["kaise ho", "kese ho", "kesa h", "kaisa h", "kya haal", "haal chaal", "how are you", "thik ho", "theek ho", "badiya ho", "mast ho"], ans: "मैं बिल्कुल बढ़िया हूँ! 😊 बताइए, आज क्या पढ़ रहे हैं या कोचिंग से जुड़ी क्या जानकारी चाहिए?", acts: [{ label: "📂 फ्री नोट्स", fn: "openNotes" }, { label: "💬 WhatsApp करें", fn: "openWa" }] },
-    { id: "hello", keys: ["hi", "hello", "hey", "hii", "helo", "नमस्ते", "namaste", "namaskar", "प्रणाम", "ram ram", "राम राम", "jai hind", "जय हिन्द", "good morning", "good afternoon", "good evening", "good night"], ans: "नमस्ते! 🙏 मैं Laser Sahayak हूँ।\nआप कोचिंग से जुड़ा कोई भी सवाल पूछ सकते हैं।", acts: [{ label: "📂 फ्री नोट्स", fn: "openNotes" }, { label: "💬 WhatsApp करें", fn: "openWa" }] },
-    { id: "ras", keys: ["ras", "आरएएस", "आर.ए.एस", "ras foundation", "ras फाउंडेशन", "rpsc ras"], ans: "🏛️ Laser Classes Jhalawar में RAS (फाउंडेशन बैच) के लिए Prelims + Mains का संपूर्ण मार्गदर्शन उपलब्ध है।", acts: [{ label: "💬 RAS बैच की जानकारी लें", fn: "openWa" }, { label: "📞 कॉल करें", href: "tel:+918875472511" }] },
-    { id: "cet", keys: ["cet", "सीईटी", "सीइटी", "12th", "graduation"], wantsSyllabus: true, courseName: "CET", ans: "📋 CET (12+ Level एवं Graduation Level) के सिलेबस और मॉडल टेस्ट पेपर के सीधे लिंक नीचे दिए गए हैं:", acts: [{ label: "📄 CET 12+ Level सिलेबस PDF", href: "pdf/cet/12th/syllabus.pdf", pdf: true }, { label: "📄 CET Graduation सिलेबस PDF", href: "pdf/cet/graduation/syllabus.pdf", pdf: true }, { label: "📂 CET टेस्ट पेपर खोलें", fn: "openCetNotes" }] },
-    { id: "reet", keys: ["reet", "रीट", "level 1", "level 2", "लेवल 1", "लेवल 2", "शिक्षक"], wantsSyllabus: true, courseName: "REET", ans: "📚 REET (Level 1 एवं Level 2) के सिलेबस और मॉडल टेस्ट पेपर के सीधे लिंक नीचे दिए गए हैं:", acts: [{ label: "📄 REET Level 1 Pre सिलेबस PDF", href: "pdf/reet/level1-pre-syllabus.pdf", pdf: true }, { label: "📄 REET Level 1 Mains सिलेबस PDF", href: "pdf/reet/level1-mains-syllabus.pdf", pdf: true }, { label: "📄 REET Level 2 Pre सिलेबस PDF", href: "pdf/reet/level2-pre-syllabus.pdf", pdf: true }, { label: "📄 REET Level 2 Mains सिलेबस PDF", href: "pdf/reet/level2-mains-syllabus.pdf", pdf: true }] },
-    { id: "bstc", keys: ["bstc", "बीएसटीसी"], wantsSyllabus: true, courseName: "BSTC", ans: "🎓 BSTC का सिलेबस PDF और मॉडल टेस्ट पेपर यहाँ से डाउनलोड करें:", acts: [{ label: "📄 BSTC सिलेबस PDF डाउनलोड करें", href: "pdf/bstc/syllabus.pdf", pdf: true }, { label: "📂 BSTC 15 टेस्ट पेपर खोलें", fn: "openBstcNotes" }] },
-    { id: "vdo", keys: ["vdo", "वीडीओ", "ग्राम विकास"], wantsSyllabus: true, courseName: "VDO", ans: "🏛️ VDO का सिलेबस PDF यहाँ से डाउनलोड करें:", acts: [{ label: "📄 VDO सिलेबस PDF डाउनलोड करें", href: "pdf/vdo/syllabus.pdf", pdf: true }, { label: "📂 VDO टेस्ट पेपर खोलें", fn: "openVdoNotes" }] },
-    { id: "police", keys: ["police", "पुलिस", "raj police", "राजस्थान पुलिस"], wantsSyllabus: true, courseName: "Raj. Police", ans: "🛡️ राजस्थान पुलिस का सिलेबस PDF यहाँ से डाउनलोड करें:", acts: [{ label: "📄 राजस्थान पुलिस सिलेबस PDF", href: "pdf/rj-police/syllabus.pdf", pdf: true }, { label: "📂 पुलिस टेस्ट पेपर खोलें", fn: "openPoliceNotes" }] },
-    { id: "ldc", keys: ["ldc", "एलडीसी"], wantsSyllabus: true, courseName: "LDC", ans: "🗂️ राजस्थान LDC का सिलेबस PDF यहाँ से डाउनलोड करें:", acts: [{ label: "📄 LDC सिलेबस PDF डाउनलोड करें", href: "pdf/ldc/syllabus.pdf", pdf: true }, { label: "📂 LDC टेस्ट पेपर खोलें", fn: "openLdcNotes" }] },
-    { id: "ptet", keys: ["ptet", "पीटीईटी"], wantsSyllabus: true, courseName: "PTET", ans: "🏫 राजस्थान PTET का सिलेबस PDF यहाँ से डाउनलोड करें:", acts: [{ label: "📄 PTET सिलेबस PDF डाउनलोड करें", href: "pdf/ptet/syllabus.pdf", pdf: true }, { label: "📂 PTET टेस्ट पेपर खोलें", fn: "openPtetNotes" }] },
-    { id: "4th_grade", keys: ["4th grade", "चतुर्थ श्रेणी", "fourth grade"], wantsSyllabus: true, courseName: "4th Grade", ans: "📝 राजस्थान 4th Grade (चतुर्थ श्रेणी) का सिलेबस PDF यहाँ से डाउनलोड करें:", acts: [{ label: "📄 4th Grade सिलेबस PDF", href: "pdf/4th-grade/syllabus.pdf", pdf: true }, { label: "📂 4th Grade टेस्ट पेपर खोलें", fn: "open4thNotes" }] },
-    { id: "patwari", keys: ["patwari", "पटवारी"], wantsSyllabus: true, courseName: "पटवारी", ans: "📜 राजस्थान पटवारी का सिलेबस PDF यहाँ से डाउनलोड करें:", acts: [{ label: "📄 पटवारी सिलेबस PDF डाउनलोड करें", href: "pdf/patwari/syllabus.pdf", pdf: true }, { label: "📂 पटवारी टेस्ट पेपर खोलें", fn: "openPatwariNotes" }] },
-    { id: "whatsapp", keys: ["whatsapp", "वाट्सएप", "व्हाट्सएप", "वॉट्सऐप", "message", "मैसेज", "बात", "chat", "sampark", "संपर्क", "contact"], ans: "💬 नीचे बटन दबाकर अपना नाम और परीक्षा चुनें, मैसेज अपने आप सर के WhatsApp (88754 72511) पर बन जाएगा:", acts: [{ label: "💬 अभी WhatsApp पॉपअप खोलें", fn: "openWa" }] },
-    { id: "notes_syllabus", keys: ["notes", "नोट्स", "नोट", "pdf", "पीडीएफ", "download", "डाउनलोड", "syllabus", "सिलेबस", "model", "मॉडल", "paper", "पेपर", "books", "बुक", "बुक्स", "material", "मटेरियल", "study"], ans: "📥 फ्री नोट्स, सिलेबस और 150 मॉडल टेस्ट पेपर देखने/डाउनलोड करने के लिए डिजिटल स्टडी लाइब्रेरी खोलें:", acts: [{ label: "📂 डिजिटल स्टडी लाइब्रेरी खोलें", fn: "openNotes" }] },
-    { id: "courses", keys: ["courses", "कोर्स", "बैच", "batch", "tayari", "तैयारी", "si"], ans: "📚 Laser Classes Jhalawar में BSTC, PTET, REET, CET, पटवारी, VDO, राजस्थान पुलिस, 4th Grade और RAS फाउंडेशन बैच उपलब्ध हैं।", acts: [{ label: "📚 कोर्स सेक्शन देखें", href: "#courses" }, { label: "💬 बैच की जानकारी लें", fn: "openWa" }] },
-    { id: "demo_admission", keys: ["demo", "डेमो", "free class", "फ्री क्लास", "trial", "ट्रायल", "admission", "एडमिशन", "प्रवेश", "join", "जॉइन"], ans: "🎯 3 दिन की फ्री डेमो क्लास और एडमिशन के लिए ऑफ़िस पधारें या WhatsApp/कॉल करें (88754 72511)।", acts: [{ label: "📝 एडमिशन स्टेप्स देखें", href: "#admission" }, { label: "💬 डेमो क्लास बुक करें", fn: "openWa" }] },
-    { id: "test_omr", keys: ["test", "टेस्ट", "omr", "sunday", "रविवार", "mock", "मॉक", "series", "सीरीज"], ans: "📝 हर रविवार OMR शीट पर टेस्ट होता है। रजिस्ट्रेशन फॉर्म नीचे से भरें:", acts: [SUNDAY_FORM_L, { label: "📂 फ्री मॉडल पेपर देखें", fn: "openNotes" }] },
-    { id: "reviews", keys: ["review", "रिव्यू", "rating", "रेटिंग", "feedback", "राय", "comment"], ans: "⭐ रिव्यू सेक्शन में जाकर अपना अनुभव साझा करें:", acts: [{ label: "⭐ रिव्यू सेक्शन पर जाएँ", href: "#reviews" }] },
-    { id: "teachers", keys: ["teachers", "शिक्षक", "सर", "sir", "faculty", "फैकल्टी", "manish", "मनीष", "hariom", "हरिओम", "bhupendra", "भूपेंद्र"], ans: "👨‍🏫 मनीष कुलारिया सर सहित सभी अनुभवी शिक्षकों की सूची यहाँ देखें:", acts: [{ label: "👨‍🏫 सभी शिक्षक देखें", href: "#teachers" }] },
-    { id: "address_time", keys: ["address", "पता", "location", "लोकेशन", "kahan", "कहाँ", "कहां", "timing", "समय", "कब", "phone", "number", "नंबर", "call", "कॉल", "office", "ऑफ़िस"], ans: "📍 यूनियन बैंक के सामने, तांगा अड्डा, मंगलपुरा, झालावाड़। फ़ोन: 88754 72511, 92521 20834।", acts: [{ label: "📞 अभी कॉल करें", href: "tel:+918875472511" }, { label: "📍 संपर्क व मैप देखें", href: "#footer-contact-heading" }] },
-    { id: "fees", keys: ["fees", "फीस", "किस्त", "installment", "पैसा", "charge", "खर्च"], ans: "💰 कोर्स के अनुसार उचित फीस रखी गई है। सटीक जानकारी के लिए WhatsApp या कॉल करें।", acts: [{ label: "💬 WhatsApp पर फीस पूछें", fn: "openWa" }, { label: "📞 कॉल करें", href: "tel:+918875472511" }] }
+    { id: "hindi_pdf", keys: ["हिंदी की पीडीएफ", "हिन्दी की पीडीएफ", "हिंदी पीडीएफ", "हिन्दी पीडीएफ", "hindi pdf", "hindi ki pdf", "हिंदी नोट्स", "हिन्दी नोट्स", "हिंदी बुक", "हिन्दी बुक"], ans: "📕 हिन्दी फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं:", acts: [{ label: "📂 हिन्दी फ़ोल्डर खोलें", fn: "openBookFolder0" }, { label: "⬇ हिन्दी PDF 2 डाउनलोड करें", href: "pdf/books/hindi/pdf2.pdf", pdf: true }] },
+    { id: "geography_pdf", keys: ["ज्योग्राफी की पीडीएफ", "ज्योग्राफी पीडीएफ", "भूगोल की पीडीएफ", "भूगोल पीडीएफ", "राजस्थान भूगोल की पीडीएफ", "geography pdf", "bhugol pdf", "भूगोल नोट्स", "ज्योग्राफी नोट्स", "भूगोल बुक", "ज्योग्राफी बुक"], ans: "🗺️ राजस्थान भूगोल फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं:", acts: [{ label: "📂 राजस्थान भूगोल फ़ोल्डर खोलें", fn: "openBookFolder1" }, { label: "⬇ भूगोल PDF 2 डाउनलोड करें", href: "pdf/books/rj-geography/pdf2.pdf", pdf: true }] },
+    { id: "history_pdf", keys: ["इतिहास की पीडीएफ", "इतिहास पीडीएफ", "हिस्ट्री की पीडीएफ", "हिस्ट्री पीडीएफ", "राजस्थान इतिहास की पीडीएफ", "history pdf", "itihas pdf", "इतिहास नोट्स", "हिस्ट्री नोट्स", "इतिहास बुक", "हिस्ट्री बुक"], ans: "🏰 राजस्थान इतिहास फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं:", acts: [{ label: "📂 राजस्थान इतिहास फ़ोल्डर खोलें", fn: "openBookFolder2" }, { label: "⬇ इतिहास नोट्स PDF डाउनलोड करें", href: "pdf/books/rj-history/pdf1.pdf", pdf: true }] },
+    { id: "culture_pdf", keys: ["कला संस्कृति की पीडीएफ", "कला और संस्कृति की पीडीएफ", "संस्कृति की पीडीएफ", "कल्चर की पीडीएफ", "कल्चर पीडीएफ", "culture pdf", "sanskriti pdf", "संस्कृति नोट्स", "कल्चर नोट्स"], ans: "🎭 राजस्थान कला व संस्कृति फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं:", acts: [{ label: "📂 कला व संस्कृति फ़ोल्डर खोलें", fn: "openBookFolder3" }, { label: "⬇ संस्कृति नोट्स PDF डाउनलोड करें", href: "pdf/books/rj-culture/pdf1.pdf", pdf: true }] },
+    { id: "computer_pdf", keys: ["कंप्यूटर की पीडीएफ", "कंप्यूटर पीडीएफ", "कम्प्यूटर की पीडीएफ", "computer pdf", "कंप्यूटर नोट्स", "कंप्यूटर बुक"], ans: "💻 कंप्यूटर फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं:", acts: [{ label: "📂 कंप्यूटर फ़ोल्डर खोलें", fn: "openBookFolder4" }, { label: "⬇ कंप्यूटर PDF 2 डाउनलोड करें", href: "pdf/books/computer/pdf2.pdf", pdf: true }] },
+    { id: "current_affairs_pdf", keys: ["current affairs pdf", "current affair pdf", "करंट अफेयर पीडीएफ", "करंट अफेयर्स पीडीएफ", "501 se 1000", "500 से 1000", "500 mcq", "500mcq", "current mcq"], ans: "🔥 राजस्थान करंट अफेयर महा-सीरीज़ (भाग-1: 1–500 व भाग-2 VIP: 501–1000 MCQ) स्टडी लाइब्रेरी में उपलब्ध है:", acts: [{ label: "📂 करंट अफेयर फ़ोल्डर खोलें", fn: "openBookFolder0" }, { label: "⚡ भाग-2: प्रश्न 501–1000 PDF", href: "pdf/books/current-affairs/rajasthan-ca-501-1000.pdf", pdf: true }] },
+    { id: "polity_pdf", keys: ["पॉलिटी की पीडीएफ", "पॉलिटी पीडीएफ", "राजनीति की पीडीएफ", "राजनीति पीडीएफ", "संविधान की पीडीएफ", "polity pdf", "पॉलिटी नोट्स", "राजनीति नोट्स"], ans: "⚖️ राजनीति / पॉलिटी फ़ोल्डर और PDF डाउनलोड लिंक नीचे दिए गए हैं:", acts: [{ label: "📂 राजनीति / पॉलिटी फ़ोल्डर खोलें", fn: "openBookFolder5" }, { label: "⬇ पॉलिटी PDF 2 डाउनलोड करें", href: "pdf/books/polity/pdf2.pdf", pdf: true }] },
+    { id: "cet", needsDocIntent: true, keys: ["cet", "सीईटी", "सीइटी"], ans: "📋 CET (12+ Level एवं Graduation Level) के सिलेबस और मॉडल टेस्ट पेपर के सीधे लिंक:", acts: [{ label: "📄 CET 12+ Level सिलेबस PDF", href: "pdf/cet/12th/syllabus.pdf", pdf: true }, { label: "📄 CET Graduation सिलेबस PDF", href: "pdf/cet/graduation/syllabus.pdf", pdf: true }, { label: "📂 CET टेस्ट पेपर खोलें", fn: "openCetNotes" }] },
+    { id: "reet", needsDocIntent: true, keys: ["reet", "रीट"], ans: "📚 REET (Level 1 एवं Level 2) के सिलेबस और मॉडल टेस्ट पेपर के सीधे लिंक:", acts: [{ label: "📄 REET Level 1 Pre सिलेबस PDF", href: "pdf/reet/level1-pre-syllabus.pdf", pdf: true }, { label: "📄 REET Level 1 Mains सिलेबस PDF", href: "pdf/reet/level1-mains-syllabus.pdf", pdf: true }, { label: "📄 REET Level 2 Pre सिलेबस PDF", href: "pdf/reet/level2-pre-syllabus.pdf", pdf: true }, { label: "📄 REET Level 2 Mains सिलेबस PDF", href: "pdf/reet/level2-mains-syllabus.pdf", pdf: true }] },
+    { id: "bstc", needsDocIntent: true, keys: ["bstc", "बीएसटीसी"], ans: "🎓 BSTC का सिलेबस PDF और मॉडल टेस्ट पेपर यहाँ से डाउनलोड करें:", acts: [{ label: "📄 BSTC सिलेबस PDF डाउनलोड करें", href: "pdf/bstc/syllabus.pdf", pdf: true }, { label: "📂 BSTC 15 टेस्ट पेपर खोलें", fn: "openBstcNotes" }] },
+    { id: "vdo", needsDocIntent: true, keys: ["vdo", "वीडीओ"], ans: "🏛️ VDO का सिलेबस PDF और टेस्ट पेपर यहाँ से डाउनलोड करें:", acts: [{ label: "📄 VDO सिलेबस PDF डाउनलोड करें", href: "pdf/vdo/syllabus.pdf", pdf: true }, { label: "📂 VDO टेस्ट पेपर खोलें", fn: "openVdoNotes" }] },
+    { id: "police", needsDocIntent: true, keys: ["police", "पुलिस"], ans: "🛡️ राजस्थान पुलिस का सिलेबस PDF और टेस्ट पेपर यहाँ से डाउनलोड करें:", acts: [{ label: "📄 राजस्थान पुलिस सिलेबस PDF", href: "pdf/rj-police/syllabus.pdf", pdf: true }, { label: "📂 पुलिस टेस्ट पेपर खोलें", fn: "openPoliceNotes" }] },
+    { id: "ldc", needsDocIntent: true, keys: ["ldc", "एलडीसी"], ans: "🗂️ राजस्थान LDC का सिलेबस PDF और टेस्ट पेपर यहाँ से डाउनलोड करें:", acts: [{ label: "📄 LDC सिलेबस PDF डाउनलोड करें", href: "pdf/ldc/syllabus.pdf", pdf: true }, { label: "📂 LDC टेस्ट पेपर खोलें", fn: "openLdcNotes" }] },
+    { id: "ptet", needsDocIntent: true, keys: ["ptet", "पीटीईटी"], ans: "🏫 राजस्थान PTET का सिलेबस PDF और टेस्ट पेपर यहाँ से डाउनलोड करें:", acts: [{ label: "📄 PTET सिलेबस PDF डाउनलोड करें", href: "pdf/ptet/syllabus.pdf", pdf: true }, { label: "📂 PTET टेस्ट पेपर खोलें", fn: "openPtetNotes" }] },
+    { id: "4th_grade", needsDocIntent: true, keys: ["4th grade", "चतुर्थ श्रेणी", "fourth grade"], ans: "📝 राजस्थान 4th Grade (चतुर्थ श्रेणी) का सिलेबस PDF और टेस्ट पेपर यहाँ से डाउनलोड करें:", acts: [{ label: "📄 4th Grade सिलेबस PDF", href: "pdf/4th-grade/syllabus.pdf", pdf: true }, { label: "📂 4th Grade टेस्ट पेपर खोलें", fn: "open4thNotes" }] },
+    { id: "patwari", needsDocIntent: true, keys: ["patwari", "पटवारी"], ans: "📜 राजस्थान पटवारी का सिलेबस PDF और टेस्ट पेपर यहाँ से डाउनलोड करें:", acts: [{ label: "📄 पटवारी सिलेबस PDF डाउनलोड करें", href: "pdf/patwari/syllabus.pdf", pdf: true }, { label: "📂 पटवारी टेस्ट पेपर खोलें", fn: "openPatwariNotes" }] },
+    { id: "whatsapp", keys: ["whatsapp", "वाट्सएप", "व्हाट्सएप", "वॉट्सऐप"], ans: "💬 नीचे बटन दबाकर अपना नाम और परीक्षा चुनें — मैसेज अपने आप सर के WhatsApp (88754 72511) पर बन जाएगा:", acts: [{ label: "💬 अभी WhatsApp पॉपअप खोलें", fn: "openWa" }] },
+    { id: "notes_syllabus", keys: ["notes", "नोट्स", "pdf", "पीडीएफ", "download", "डाउनलोड", "syllabus", "सिलेबस", "model paper", "मॉडल पेपर", "free books", "फ्री बुक", "फ्री नोट्स", "स्टडी मटेरियल"], ans: "📥 फ्री नोट्स, सिलेबस और 150 मॉडल टेस्ट पेपर देखने/डाउनलोड करने के लिए डिजिटल स्टडी लाइब्रेरी खोलें:", acts: [{ label: "📂 डिजिटल स्टडी लाइब्रेरी खोलें", fn: "openNotes" }] }
   ];
 
-  var WORD_MAP = { "not": "notes", "silbus": "syllabus", "watsp": "whatsapp", "kors": "courses", "ret": "reet", "bstsi": "bstc", "set": "cet", "pulis": "police", "dmo": "demo", "admison": "admission", "fee": "fees", "adrs": "address", "pata": "address" };
+  var WORD_MAP = { "not": "notes", "nots": "notes", "silbus": "syllabus", "silebus": "syllabus", "watsp": "whatsapp", "watsap": "whatsapp", "ret": "reet", "bstsi": "bstc", "pulis": "police", "pepar": "paper" };
+  var DOC_INTENT_RE = /(syllabus|सिलेबस|pdf|पीडीएफ|notes|नोट्स|paper|पेपर|download|डाउनलोड|link|लिंक|मॉडल|model)/i;
+
   function normalizeHindi(str) {
     return String(str || "").toLowerCase().replace(/[?!.,।|"'`~@#$%^&*()_+=\[\]{};:<>\/-]+/g, " ").replace(/\s+/g, " ").trim().split(" ").map(function (t) {
       return Object.prototype.hasOwnProperty.call(WORD_MAP, t) ? WORD_MAP[t] : t;
     }).join(" ");
-  }
-
-  var NM = "([ऀ-ॿa-zA-Z]+(?:\s+[ऀ-ॿa-zA-Z]+)?)";
-  var P1 = new RegExp("(?:मेरा\s*नाम|mera\s*(?:naam|nam|name)|my\s*name\s*is|naam\s*hai)\s+" + NM, "i");
-  function extractUserName(t) {
-    var m = P1.exec(t);
-    return (m && m[1]) ? m[1].trim() : "";
   }
 
   var unknownStreak = 0, replyTimer = null;
@@ -2391,7 +2388,7 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
         var a = (rawAct && rawAct.fn && rawAct.fn !== "openWa") ? { label: rawAct.label, href: dest(rawAct) } : rawAct;
         if (a.fn === "openWa") {
           var b = document.createElement("button"); b.type = "button"; b.textContent = a.label;
-          b.addEventListener("click", function () { box.hidden = true; var wb = document.querySelector(".openWaBtn"); if (wb) wb.click(); });
+          b.addEventListener("click", function () { closeChat(); var wb = document.querySelector(".openWaBtn"); if (wb) wb.click(); });
           bar.appendChild(b);
         } else if (a.href) {
           var lk = document.createElement("a"); lk.href = a.href; lk.textContent = a.label;
@@ -2399,10 +2396,10 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
           else if (a.href.indexOf("notes.html") === 0) {
             lk.addEventListener("click", function (e) {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-              e.preventDefault(); box.hidden = true;
+              e.preventDefault(); closeChat();
               if (typeof window.LC_GO_NOTES === "function") window.LC_GO_NOTES(); else window.location.assign(a.href);
             });
-          } else { lk.addEventListener("click", function () { box.hidden = true; }); }
+          } else { lk.addEventListener("click", function () { closeChat(); }); }
           bar.appendChild(lk);
         }
       });
@@ -2411,12 +2408,12 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     row.appendChild(d); msgs.appendChild(row); msgs.scrollTop = msgs.scrollHeight;
   }
 
-  function showOldFallback() {
+  function showNetworkFallback() {
     unknownStreak += 1;
     addMsg(
       unknownStreak >= 2
-        ? "आप सीधे सर से WhatsApp पर बात करके अपनी सही जानकारी ले सकते हैं:"
-        : "कृपया अपना सवाल स्पष्ट लिखें — या नीचे दिए बटन से नोट्स/WhatsApp खोलें।",
+        ? "नेटवर्क की वजह से जवाब नहीं आ पाया। आप सीधे सर से WhatsApp पर बात कर सकते हैं:"
+        : "अभी जवाब लोड नहीं हो पाया, कृपया दोबारा कोशिश करें या नीचे से नोट्स/WhatsApp खोलें।",
       "bot",
       [WA, { label: "📂 फ्री नोट्स खोलें", fn: "openNotes" }]
     );
@@ -2426,21 +2423,14 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     if (replyTimer) clearTimeout(replyTimer);
     showTyping();
 
-    var detectedName = extractUserName(q);
-    if (detectedName) {
-      replyTimer = setTimeout(function () {
-        removeTyping(); unknownStreak = 0;
-        addMsg("नमस्कार, आपका स्वागत है " + detectedName + "! 🙏", "bot", [BOOKS_L, EXAMS_L, WA]);
-      }, 600);
-      return;
-    }
-
     var raw = String(q || "").toLowerCase().trim();
     var norm = normalizeHindi(raw);
     var normWords = norm.split(" ").filter(Boolean);
+    var hasDocIntent = DOC_INTENT_RE.test(raw) || DOC_INTENT_RE.test(norm);
+
     var best = null, bestScore = 0;
     KB.forEach(function (item) {
-      if (item.id === "hello" && normWords.length > 3) return;
+      if (item.needsDocIntent && !hasDocIntent) return;
       var score = 0;
       item.keys.forEach(function (k) {
         var kl = k.toLowerCase();
@@ -2450,38 +2440,82 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
           if (normWords.indexOf(kl) !== -1) score += kl.length + 4;
         }
       });
+      if (item.needsDocIntent && score > 0) score += 8;
       if (score > bestScore) { bestScore = score; best = item; }
     });
 
-    replyTimer = setTimeout(function () {
-      if (best && bestScore > 0) {
+    if (best && bestScore > 0) {
+      replyTimer = setTimeout(function () {
         removeTyping(); unknownStreak = 0;
         addMsg(best.ans, "bot", best.acts);
-      } else {
-        askGeminiFallback(
-          q,
-          function (aiReply) {
-            removeTyping(); unknownStreak = 0;
-            addMsg(aiReply, "bot", [{ label: "📂 फ्री नोट्स", fn: "openNotes" }, WA]);
-          },
-          function () {
-            removeTyping();
-            showOldFallback();
-          }
-        );
-      }
-    }, 650);
+      }, 450);
+    } else {
+      askGemini(
+        q,
+        function (aiReply) {
+          removeTyping(); unknownStreak = 0;
+          addMsg(aiReply, "bot");
+        },
+        function () {
+          removeTyping();
+          showNetworkFallback();
+        }
+      );
+    }
   }
+
+  /* Mobile keyboard & viewport handler */
+  input.setAttribute("enterkeyhint", "send");
+  var vv = window.visualViewport;
+  function resetChatPos() {
+    box.style.top = "";
+    box.style.bottom = "";
+    box.style.height = "";
+    box.style.maxHeight = "";
+  }
+  function fitMobileChat() {
+    if (box.hidden) return;
+    if (window.innerWidth > 767 || !vv) { resetChatPos(); return; }
+    var kbOpen = (window.innerHeight - vv.height) > 100;
+    if (kbOpen) {
+      var pad = 8;
+      box.style.setProperty("top", Math.max(pad, Math.round(vv.offsetTop + pad)) + "px", "important");
+      box.style.setProperty("bottom", "auto", "important");
+      box.style.setProperty("height", Math.max(200, Math.round(vv.height - pad * 2)) + "px", "important");
+      box.style.setProperty("max-height", "none", "important");
+      setTimeout(function () { msgs.scrollTop = msgs.scrollHeight; }, 60);
+    } else {
+      resetChatPos();
+    }
+  }
+  if (vv) {
+    vv.addEventListener("resize", fitMobileChat);
+    vv.addEventListener("scroll", fitMobileChat);
+  }
+  window.addEventListener("resize", fitMobileChat);
+  input.addEventListener("focus", function () {
+    setTimeout(fitMobileChat, 120);
+    setTimeout(fitMobileChat, 350);
+  });
+  input.addEventListener("blur", function () {
+    setTimeout(fitMobileChat, 200);
+  });
 
   var greeted = false;
   function openChat() {
-    hideHint(); box.hidden = false;
-    if (!greeted) { greeted = true; addMsg("नमस्ते! 🙏 मैं Laser Sahayak हूँ।\nआप कोचिंग से जुड़ा कोई भी सवाल पूछ सकते हैं।", "bot"); }
+    hideHint(); box.hidden = false; resetChatPos();
+    if (!greeted) { greeted = true; addMsg("नमस्ते! 🙏 मैं Laser Sahayak हूँ।\nपढ़ाई या कोचिंग से जुड़ा कोई भी सवाल पूछिए।", "bot"); }
+    setTimeout(fitMobileChat, 80);
+  }
+  function closeChat() {
+    box.hidden = true;
+    input.blur();
+    resetChatPos();
   }
 
-  fab.addEventListener("click", function (e) { e.preventDefault(); if (box.hidden) openChat(); else box.hidden = true; });
-  if (closeBtn) closeBtn.addEventListener("click", function (e) { e.preventDefault(); box.hidden = true; });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) box.hidden = true; });
+  fab.addEventListener("click", function (e) { e.preventDefault(); if (box.hidden) openChat(); else closeChat(); });
+  if (closeBtn) closeBtn.addEventListener("click", function (e) { e.preventDefault(); closeChat(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) closeChat(); });
   if (chips) chips.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; var q = b.getAttribute("data-q") || b.textContent; addMsg(q, "usr"); reply(q); });
 
   form.addEventListener("submit", function (e) {
