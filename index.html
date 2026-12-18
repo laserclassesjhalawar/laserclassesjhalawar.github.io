@@ -1285,6 +1285,636 @@ nav a.nav-test:hover { background: #fff3c4; color: #1b1400; box-shadow: 0 4px 14
   from { opacity: 0; transform: translateY(14px) scale(.96); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+/* =====================================================================
+   INDEX V2 VISUAL POLISH (Matching notes.html Royal Navy + Gold Theme)
+   ===================================================================== */
+
+/* 1. Top Gold Scroll Progress Bar under Sticky Header */
+.scroll-prog {
+  position: absolute; left: 0; bottom: 0; height: 2.5px; width: 0%;
+  background: linear-gradient(90deg, #ffc83d, #e8590c, #ffe48a);
+  box-shadow: 0 0 10px rgba(255,200,61,.7);
+  transition: width .08s linear;
+  pointer-events: none;
+}
+
+/* 2. Crisp Header Navigation Typography & Padding */
+nav { gap: .45rem; }
+nav a {
+  font-size: .8rem;
+  padding: .34rem .72rem;
+  line-height: 1.3;
+  letter-spacing: .01em;
+}
+@media (min-width: 64rem) {
+  nav { gap: .5rem; }
+  nav a {
+    font-size: .84rem;
+    padding: .38rem .78rem;
+  }
+}
+
+/* 3. Subtle Dot-Grid Texture on Hero (matching notes.html) */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.11) 1px, transparent 1px);
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 35%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 35%, #000 45%, transparent 100%);
+  opacity: .7;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 4. Sunday Test CTA: Royal Navy + Gold + Warm Orange Theme */
+.sunday-cta-box {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(360px 180px at 95% 0%, rgba(255,200,61,.28), transparent 65%),
+    radial-gradient(320px 180px at 0% 100%, rgba(232,89,12,.32), transparent 65%),
+    linear-gradient(135deg, #0a1450 0%, #16267c 58%, #2139a8 100%);
+  border: 2px solid #ffc83d;
+  border-radius: 20px;
+  padding: 1.15rem 1rem;
+  text-align: center;
+  box-shadow: 0 14px 32px rgba(10,20,80,.26), 0 0 0 3px rgba(255,200,61,.16);
+}
+.sunday-cta-box .tag {
+  margin-bottom: .45rem;
+  font-size: .78rem;
+  padding: .24rem .8rem;
+  background: linear-gradient(180deg, #ffe48a, #ffc83d);
+  color: #0a1450;
+  border: 0;
+  font-weight: 800;
+}
+.sunday-cta-box h3 {
+  color: #ffd45e;
+  font-size: 1.18rem;
+  font-weight: 800;
+  margin: .2rem 0 .35rem;
+  line-height: 1.35;
+}
+.sunday-cta-box p {
+  color: #dbe4ff;
+  font-size: .88rem;
+  margin: 0 auto .8rem;
+  max-width: 30rem;
+  line-height: 1.55;
+}
+.sunday-cta-box .btn {
+  font-size: .9rem;
+  padding: .56rem 1.3rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe07d, #ffb703);
+  color: #0a1450;
+  font-weight: 800;
+  border: 1.5px solid #fff3c4;
+  animation: goldPulse 2s infinite ease-in-out;
+}
+.sunday-cta-box .btn:hover { background: #fff3c4; }
+
+/* 5. Free Notes Promo Box: Royal Navy + Gold Theme (replacing purple/pink) */
+.promo-box {
+  background:
+    radial-gradient(460px 240px at 90% 0%, rgba(255,200,61,.26), transparent 65%),
+    radial-gradient(420px 240px at 5% 100%, rgba(232,89,12,.22), transparent 65%),
+    linear-gradient(135deg, #081142 0%, #14257a 55%, #1e3aa8 100%);
+  background-size: 100% 100%;
+  animation: none;
+  border: 2px solid #ffc83d;
+  box-shadow: 0 16px 36px rgba(10,20,80,.32), 0 0 0 3px rgba(255,200,61,.18);
+}
+.promo-box .tag { color: #0a1450; }
+.promo-box .btn.glow-red { color: #0a1450; }
+.promo-sub, .promo-steps { color: #dbe4ff; }
+
+/* 6. Selected Students & Teachers Cards: Subtle Hover Zoom + Gold Border Glow */
+#results .people figure,
+.people.two-row figure {
+  overflow: hidden;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+#results .people figure:hover,
+.people.two-row figure:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,200,61,.85);
+  box-shadow: 0 10px 24px rgba(10,20,80,.16), 0 0 0 2px rgba(255,200,61,.25);
+}
+#results .people img,
+.people.two-row img {
+  transition: transform .28s ease;
+}
+#results .people figure:hover img,
+.people.two-row figure:hover img {
+  transform: scale(1.04);
+}
+
+/* 7. Cleaner Floating Buttons Spacing (Desktop & Mobile) */
+.fab-notes {
+  right: 1rem;
+  bottom: 5.2rem;
+  width: 3.9rem;
+  height: 3.9rem;
+}
+.ai-fab {
+  right: 1rem;
+  bottom: 9.8rem;
+}
+.ai-hint {
+  right: 4.9rem;
+  bottom: 10.5rem;
+}
+.ai-box {
+  bottom: 14.5rem;
+}
+@media (max-width: 47.99rem) {
+  .fab-notes {
+    right: .75rem;
+    bottom: calc(4.15rem + env(safe-area-inset-bottom));
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+  .ai-fab {
+    right: .75rem;
+    bottom: calc(8.05rem + env(safe-area-inset-bottom));
+  }
+  .ai-fab-circle {
+    width: 3.1rem;
+    height: 3.1rem;
+  }
+  .ai-hint {
+    right: 4.2rem;
+    bottom: calc(8.75rem + env(safe-area-inset-bottom));
+  }
+  .ai-box {
+    bottom: calc(12.2rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunday-cta-box .btn { animation: none; }
+}
+
+/* =====================================================================
+   INDEX V3 UPGRADES: Countdown, Exam Finder, Map Preview, Dark Mode
+   ===================================================================== */
+
+/* Theme Toggle Button in Header */
+.theme-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .3rem;
+  height: 2.25rem; min-width: 2.25rem; padding: 0 .65rem;
+  border-radius: 999px; border: 1.5px solid var(--rule);
+  background: #fff; color: var(--ink);
+  font: 700 .8rem var(--body); cursor: pointer; flex: none;
+  box-shadow: 0 2px 8px rgba(10,20,80,.1);
+  transition: transform .15s ease, background .2s ease, border-color .2s ease;
+}
+.theme-btn:hover { transform: translateY(-1px); border-color: var(--mark); }
+.theme-btn:active { transform: scale(.94); }
+.theme-btn .tb-ic { font-size: 1rem; line-height: 1; }
+@media (max-width: 47.99rem) {
+  .theme-btn .tb-tx { display: none; }
+  .theme-btn { padding: 0; width: 2.3rem; height: 2.3rem; }
+}
+
+/* Sunday Test Live Countdown Timer */
+.st-timer-wrap {
+  margin: .55rem auto .85rem;
+  max-width: 23rem;
+}
+.st-timer-lbl {
+  font-size: .78rem; font-weight: 700; color: #ffe48a;
+  margin-bottom: .42rem; letter-spacing: .01em;
+}
+.st-timer {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: .45rem;
+}
+.st-unit {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,200,61,.45);
+  border-radius: 12px;
+  padding: .42rem .2rem;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.st-unit b {
+  display: block; font: 800 1.25rem/1.15 var(--head); color: #ffd45e;
+  font-variant-numeric: tabular-nums;
+}
+.st-unit span {
+  display: block; font-size: .68rem; color: #e8edff; font-weight: 600;
+}
+.st-live-msg {
+  display: inline-block; padding: .35rem .85rem; border-radius: 999px;
+  background: rgba(37,211,102,.2); border: 1px solid rgba(37,211,102,.65);
+  color: #b7ffcf; font: 700 .84rem var(--body);
+}
+
+/* Batch & Exam Finder (12th / Graduation Selector) */
+.finder-box {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  padding: 1.3rem 1.1rem;
+  margin: 1.6rem 0 .4rem;
+  box-shadow: var(--sh);
+}
+.finder-top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .7rem 1rem; margin-bottom: .95rem;
+}
+.finder-top h3 {
+  font-size: 1.18rem; font-weight: 800; color: var(--ink); margin: 0;
+}
+.finder-sub {
+  font-size: .86rem; color: var(--soft); margin-top: .15rem;
+}
+.finder-tabs {
+  display: inline-flex; gap: .35rem; padding: .26rem;
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 999px;
+}
+.finder-tabs button {
+  cursor: pointer; border: 0; border-radius: 999px;
+  padding: .42rem .95rem; background: transparent; color: var(--soft);
+  font: 700 .86rem var(--body);
+  transition: background .2s ease, color .2s ease, transform .12s ease;
+}
+.finder-tabs button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #ffd45e, #ffb703);
+  color: #0a1450;
+  box-shadow: 0 3px 10px rgba(242,169,0,.3);
+}
+.finder-tabs button:active { transform: scale(.96); }
+.finder-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem;
+}
+@media (min-width: 48rem) {
+  .finder-grid { grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+}
+.f-item {
+  display: flex; flex-direction: column; justify-content: space-between; gap: .45rem;
+  padding: .75rem .8rem; border-radius: 14px;
+  background: var(--paper); border: 1px solid var(--rule);
+  border-left: 4px solid var(--fc, #1d4ed8);
+  transition: transform .16s ease, box-shadow .18s ease;
+}
+.f-item:hover { transform: translateY(-2px); box-shadow: var(--sh); }
+.f-item strong { font: 700 .94rem/1.3 var(--head); color: var(--ink); display: block; }
+.f-item small { font-size: .78rem; color: var(--soft); line-height: 1.4; display: block; }
+.f-link {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: .25rem;
+  font: 700 .76rem var(--body); text-decoration: none;
+  padding: .24rem .68rem; border-radius: 999px;
+  background: #fff; color: var(--ink); border: 1px solid var(--rule);
+}
+.f-link:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.finder-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .65rem; margin-top: .95rem; padding-top: .85rem;
+  border-top: 1px solid var(--rule); font-size: .86rem; color: var(--soft);
+}
+.finder-foot .btn { padding: .48rem 1rem; font-size: .85rem; }
+
+/* Embedded Google Map inside Footer */
+.footer-map-wrap {
+  margin-top: 1rem;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255,200,61,.35);
+  box-shadow: 0 10px 26px rgba(0,0,0,.35);
+  background: #0d1645;
+}
+.footer-map-wrap .map {
+  margin-top: 0;
+  height: 14.5rem;
+  border-radius: 0;
+}
+@media (min-width: 48rem) {
+  .footer-map-wrap .map { height: 17rem; }
+}
+
+/* =====================================================================
+   DARK MODE THEME ([data-theme="dark"])
+   ===================================================================== */
+html[data-theme="dark"] {
+  --paper: #090f28;
+  --rule: #243066;
+  --ink: #eef2ff;
+  --soft: #b2bfe8;
+  --sh: 0 8px 24px rgba(0,0,0,.42);
+}
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(900px 420px at 100% -5%, rgba(255,200,61,.1), transparent 60%),
+    radial-gradient(800px 420px at -10% 8%, rgba(56,110,255,.16), transparent 60%),
+    var(--paper);
+  color: var(--ink);
+}
+html[data-theme="dark"] header#siteHeader {
+  background: rgba(9,15,40,.92);
+  border-bottom-color: rgba(255,200,61,.22);
+}
+html[data-theme="dark"] .logo span {
+  background: linear-gradient(90deg, #fff, #ffd45e);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+html[data-theme="dark"] nav a {
+  background: #131c46; border-color: #293878; color: #e8edff;
+}
+html[data-theme="dark"] nav a:hover {
+  background: var(--mark); color: #0a1450; border-color: var(--mark);
+}
+html[data-theme="dark"] nav a.nav-test {
+  background: linear-gradient(180deg, #ffe680, #ffc83d);
+  color: #1b1400; border-color: #f2a900;
+}
+html[data-theme="dark"] .theme-btn {
+  background: #131c46; border-color: rgba(255,200,61,.45); color: #ffd45e;
+}
+html[data-theme="dark"] .stats,
+html[data-theme="dark"] #why,
+html[data-theme="dark"] #admission,
+html[data-theme="dark"] #faq,
+html[data-theme="dark"] .finder-box,
+html[data-theme="dark"] .course-card,
+html[data-theme="dark"] .people figure,
+html[data-theme="dark"] .review-card,
+html[data-theme="dark"] .why li,
+html[data-theme="dark"] details[open] {
+  background: #11183c;
+  border-color: #243066;
+}
+html[data-theme="dark"] .batch-box {
+  background: linear-gradient(135deg, #161f4d, #101738);
+  border-color: rgba(255,200,61,.45);
+}
+html[data-theme="dark"] .step,
+html[data-theme="dark"] details,
+html[data-theme="dark"] .f-item,
+html[data-theme="dark"] .finder-tabs {
+  background: #0d1433;
+  border-color: #243066;
+}
+html[data-theme="dark"] .f-link {
+  background: #182356; border-color: #30418a; color: #eef2ff;
+}
+html[data-theme="dark"] .f-link:hover {
+  background: var(--mark); color: #0a1450; border-color: var(--mark);
+}
+html[data-theme="dark"] .course-icon {
+  background: rgba(255,255,255,.08);
+}
+html[data-theme="dark"] .why .why-ic {
+  background: rgba(255,200,61,.15);
+}
+html[data-theme="dark"] .tag {
+  background: rgba(255,200,61,.16);
+  border-color: rgba(255,200,61,.42);
+  color: #ffd45e;
+}
+html[data-theme="dark"] .hero .tag,
+html[data-theme="dark"] .sunday-cta-box .tag,
+html[data-theme="dark"] .promo-box .tag {
+  color: #0a1450;
+}
+html[data-theme="dark"] .hero .tag { color: #fff; }
+html[data-theme="dark"] .rating-chip {
+  background: linear-gradient(180deg, #ffe07d, #ffc83d);
+  color: #0a1450; border-color: #f2a900;
+}
+html[data-theme="dark"] .review-card::before { color: rgba(255,200,61,.22); }
+html[data-theme="dark"] .rc-reply {
+  background: #1a2456; border-left-color: var(--mark); color: #e8edff;
+}
+html[data-theme="dark"] .year-tabs button {
+  background: #131c46; border-color: #3b4da0; color: #e8edff;
+}
+html[data-theme="dark"] .year-tabs button[aria-pressed="true"] {
+  background: var(--mark); border-color: var(--mark); color: #0a1450;
+}
+html[data-theme="dark"] .gal-arrow {
+  background: rgba(17,24,60,.92); color: #ffd45e; border: 1px solid rgba(255,200,61,.4);
+}
+html[data-theme="dark"] .wa-panel,
+html[data-theme="dark"] .rv-box,
+html[data-theme="dark"] .ai-box {
+  background: #11183c; color: #eef2ff; border-color: #2c3a7a;
+}
+html[data-theme="dark"] .wa-panel input,
+html[data-theme="dark"] .rv-box input[type=text],
+html[data-theme="dark"] .rv-box select,
+html[data-theme="dark"] .rv-box textarea,
+html[data-theme="dark"] .ai-form input {
+  background: #0a102b; color: #fff; border-color: #2e3d82;
+}
+html[data-theme="dark"] .wa-chip {
+  background: #162052; border-color: #31428c; color: #eef2ff;
+}
+html[data-theme="dark"] .ai-row.bot .ai-m,
+html[data-theme="dark"] .ai-typing {
+  background: #182356; border-color: #2e3d82; color: #eef2ff;
+}
+html[data-theme="dark"] .ai-chips,
+html[data-theme="dark"] .ai-form {
+  background: #0d1433; border-top-color: #243066;
+}
+html[data-theme="dark"] .ai-chips button {
+  background: #162052; border-color: #31428c; color: #eef2ff;
+}
+html[data-theme="dark"] .ai-hint {
+  background: #131c46; color: #fff; border-color: var(--mark);
+}
+html[data-theme="dark"] .ai-hint::after {
+  border-color: transparent transparent transparent #131c46;
+}
+html[data-theme="dark"] .wa {
+  background: rgba(17,24,60,.9); color: #fff; border-color: rgba(37,211,102,.65);
+}
+html[data-theme="dark"] .callbar {
+  background: #0a102b; border-top-color: #243066;
+}
+html[data-theme="dark"] footer {
+  background: #040821;
+  border-top: 1px solid rgba(255,200,61,.2);
+}
+
+/* =====================================================================
+   INDEX V4 DESIGN POLISH: FAQ Accordion, Footer 2-Col, Timeline, Sheen, Hero
+   ===================================================================== */
+
+/* 1. Hero Title Gold-White Gradient & Frosted-Glass Stat Boxes */
+.hero h1 {
+  background: linear-gradient(105deg, #ffffff 0%, #fff6d6 35%, #ffd45e 68%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 3px 14px rgba(0,0,0,.22));
+}
+.hero-stats div {
+  background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.06));
+  border: 1px solid rgba(255,212,94,.38);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 6px 16px rgba(0,0,0,.18);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.hero-stats div:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255,212,94,.75);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 8px 20px rgba(255,200,61,.2);
+}
+
+/* 2. Course & Why-Us Cards: Diagonal Glass-Sheen Hover Effect */
+.course-card,
+.why li {
+  position: relative;
+  overflow: hidden;
+}
+.course-card::after,
+.why li::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -135%;
+  width: 58%;
+  height: 140%;
+  background: linear-gradient(105deg, transparent 15%, rgba(255,255,255,.42) 50%, transparent 85%);
+  transform: skewX(-18deg);
+  transition: left .55s cubic-bezier(.2,.8,.2,1);
+  pointer-events: none;
+}
+html[data-theme="dark"] .course-card::after,
+html[data-theme="dark"] .why li::after {
+  background: linear-gradient(105deg, transparent 15%, rgba(255,212,94,.16) 50%, transparent 85%);
+}
+.course-card:hover::after,
+.why li:hover::after {
+  left: 145%;
+}
+.course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(10,20,80,.14), 0 0 0 1px rgba(255,200,61,.35);
+}
+.why li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(10,20,80,.12), 0 0 0 1px rgba(255,200,61,.3);
+}
+
+/* 3. Admission Steps: Connected Gold Timeline on Desktop */
+.steps {
+  position: relative;
+}
+.step {
+  position: relative;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.step:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255,200,61,.75);
+  box-shadow: 0 10px 22px rgba(10,20,80,.1);
+}
+.step-no {
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 4px 12px rgba(242,169,0,.35);
+}
+@media (min-width: 48rem) {
+  .step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 2.05rem;
+    left: calc(50% + 1.45rem);
+    width: calc(100% + .75rem - 2.9rem);
+    height: 3px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #ffc83d, #e8590c);
+    opacity: .65;
+    z-index: 1;
+    pointer-events: none;
+  }
+}
+
+/* 4. FAQ: Modern + / - Circular Accordion */
+#faq details {
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+#faq details[open] {
+  border-color: rgba(255,200,61,.85);
+  box-shadow: 0 8px 22px rgba(10,20,80,.1), 0 0 0 2px rgba(255,200,61,.18);
+}
+#faq summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem;
+}
+#faq summary::-webkit-details-marker {
+  display: none;
+}
+#faq summary::after {
+  content: "+";
+  flex: none;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 700 1.2rem/1 var(--head);
+  color: var(--ink);
+  background: rgba(255,200,61,.22);
+  border: 1px solid rgba(255,200,61,.65);
+  transition: transform .22s ease, background .2s ease, color .2s ease;
+}
+#faq details[open] summary::after {
+  content: "−";
+  background: linear-gradient(180deg, #ffd45e, #ffb703);
+  color: #0a1450;
+  border-color: #f2a900;
+  transform: rotate(180deg);
+}
+html[data-theme="dark"] #faq summary::after {
+  color: #ffd45e;
+  background: rgba(255,200,61,.14);
+  border-color: rgba(255,200,61,.45);
+}
+html[data-theme="dark"] #faq details[open] summary::after {
+  color: #0a1450;
+}
+
+/* 5. Footer: 2-Column Compact Grid on Desktop */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.4rem;
+}
+.footer-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+.footer-grid .footer-section {
+  margin-bottom: 0;
+}
+@media (min-width: 52rem) {
+  .footer-grid {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-card::after, .why li::after, #faq summary::after {
+    transition: none !important;
+  }
+}
+
 </style>
 <script type="application/ld+json">
 {
@@ -1386,6 +2016,9 @@ nav a.nav-test:hover { background: #fff3c4; color: #1b1400; box-shadow: 0 4px 14
  ]
 }
 </script>
+<script>
+try{if(localStorage.getItem("lc_theme_v1")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}
+</script>
 </head>
 <body>
 
@@ -1405,6 +2038,10 @@ nav a.nav-test:hover { background: #fff3c4; color: #1b1400; box-shadow: 0 4px 14
     <img src="favicon.png" alt="Laser Classes Jhalawar Logo - Best Coaching in Jhalawar" width="36" height="36">
     <span>Laser Classes</span>
   </a>
+  <button type="button" class="theme-btn" id="themeToggle" aria-label="डार्क या लाइट मोड बदलें" title="डार्क / लाइट मोड">
+    <span class="tb-ic" id="themeIc" aria-hidden="true">🌙</span>
+    <span class="tb-tx" id="themeTx">डार्क</span>
+  </button>
   <nav aria-label="मेन्यू" id="siteNav">
     <a href="https://docs.google.com/forms/d/e/1FAIpQLScMvmnZyRDrfdLeQP11vuADLgIXU5W1l3kXiFU5fVjV0DxQOA/viewform?usp=dialog" target="_blank" rel="noopener" class="nav-test">📝 SUNDAY TEST</a>
     <a href="notes.html">FREE GIFT</a>
@@ -1418,6 +2055,7 @@ nav a.nav-test:hover { background: #fff3c4; color: #1b1400; box-shadow: 0 4px 14
     <a href="#faq">सवाल-जवाब</a>
     <a href="#footer-contact-heading">संपर्क</a>
   </nav>
+  <div class="scroll-prog" id="scrollProg" aria-hidden="true"></div>
 </header>
 
 <div class="page">
@@ -1455,13 +2093,22 @@ nav a.nav-test:hover { background: #fff3c4; color: #1b1400; box-shadow: 0 4px 14
       <div><dt>1 to 1</dt><dd>व्यक्तिगत डाउट समाधान</dd></div>
     </dl>
 
-    <!-- SUNDAY TEST REGISTRATION CTA (glowing, right after hero — compact, multi-color) -->
-    <section id="sunday-test-cta" style="margin: 1rem 0 .5rem;">
-      <div style="position: relative; overflow: hidden; background: linear-gradient(120deg, #ff3d6e, #ff7a18 28%, #ffc83d 52%, #22c1a2 76%, #4b6bff); background-size: 280% 280%; animation: promoShine 7s ease infinite; border: 2px solid #fff; border-radius: 16px; padding: .85rem .9rem; text-align: center; box-shadow: 0 10px 26px rgba(80,40,120,.3), 0 0 0 3px rgba(255,255,255,.3);">
-        <span class="tag" style="margin-bottom: .35rem; font-size: .72rem; padding: .22rem .65rem; background: #fff; color: #5a2d00; border: 0; box-shadow: 0 0 10px rgba(0,0,0,.15);">⏰ सीटें सीमित — आज ही रजिस्टर करें</span>
-        <h3 style="color: #fff; font-size: 1.02rem; font-weight: 800; margin: .2rem 0 .25rem; line-height: 1.35; text-shadow: 0 2px 6px rgba(0,0,0,.25);">🎯 रविवार OMR टेस्ट — फ्री रजिस्ट्रेशन खुला है!</h3>
-        <p style="color: #fff; font-size: .78rem; margin: 0 0 .65rem; max-width: 28rem; margin-left: auto; margin-right: auto; line-height: 1.5; text-shadow: 0 1px 4px rgba(0,0,0,.2);">असली परीक्षा जैसा माहौल, पूरा एनालिसिस और रैंक पता करें — फॉर्म भरने में बस 1 मिनट लगेगा।</p>
-        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScMvmnZyRDrfdLeQP11vuADLgIXU5W1l3kXiFU5fVjV0DxQOA/viewform?usp=dialog" target="_blank" rel="noopener" style="font-size: .82rem; padding: .45rem 1.05rem; border-radius: 40px; background: #fff; color: #5a2d00; font-weight: 800; border: 0; animation: goldPulse 1.8s infinite ease-in-out;">
+    <!-- SUNDAY TEST REGISTRATION CTA (Royal Navy + Gold theme) -->
+    <section id="sunday-test-cta" style="margin: 1rem 0 .5rem; padding-top: .5rem;">
+      <div class="sunday-cta-box">
+        <span class="tag">⏰ सीटें सीमित — आज ही रजिस्टर करें</span>
+        <h3>🎯 रविवार OMR टेस्ट — फ्री रजिस्ट्रेशन खुला है!</h3>
+        <p>असली परीक्षा जैसा माहौल, पूरा एनालिसिस और रैंक पता करें — फॉर्म भरने में बस 1 मिनट लगेगा।</p>
+        <div class="st-timer-wrap" aria-live="polite">
+          <div class="st-timer-lbl" id="stTimerLbl">⏳ अगला रविवार OMR टेस्ट शुरू होने में:</div>
+          <div class="st-timer" id="stTimer">
+            <div class="st-unit"><b id="stDays">00</b><span>दिन</span></div>
+            <div class="st-unit"><b id="stHours">00</b><span>घंटे</span></div>
+            <div class="st-unit"><b id="stMins">00</b><span>मिनट</span></div>
+            <div class="st-unit"><b id="stSecs">00</b><span>सेकंड</span></div>
+          </div>
+        </div>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScMvmnZyRDrfdLeQP11vuADLgIXU5W1l3kXiFU5fVjV0DxQOA/viewform?usp=dialog" target="_blank" rel="noopener">
           📝 अभी रजिस्टर करें
         </a>
       </div>
@@ -1472,9 +2119,30 @@ nav a.nav-test:hover { background: #fff3c4; color: #1b1400; box-shadow: 0 4px 14
       <span class="tag">📢 New Batch Alert</span>
       <h3>BSTC, REET एवं RAJ-POLICE के नए बैच प्रारंभ!</h3>
       <p>सुबह और शाम दोनों पारियों में नए बैच संचालित हैं। सीटें सीमित हैं, अपनी सुविधानुसार समय और डेमो क्लास की जानकारी के लिए सीधे ऑफ़िस पधारें या हमारे नंबर पर संपर्क करें।</p>
-      <a class="btn hl btn-glow-gold" href="https://docs.google.com/forms/d/e/1FAIpQLScMvmnZyRDrfdLeQP11vuADLgIXU5W1l3kXiFU5fVjV0DxQOA/viewform?usp=dialog" target="_blank" rel="noopener" style="font-size: .85rem; padding: .5rem 1rem;">
-        📝 संडे टेस्ट रजिस्ट्रेशन फॉर्म भरें
+      <a class="btn hl openWaBtn" href="https://wa.me/918875472511?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%B8%E0%A4%B0%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%203%20%E0%A4%A6%E0%A4%BF%E0%A4%A8%20%E0%A4%95%E0%A5%80%20%E0%A4%AB%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%A1%E0%A5%87%E0%A4%AE%E0%A5%8B%20%E0%A4%95%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%B8%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener" style="font-size: .88rem; padding: .52rem 1.1rem; margin-top: .85rem;">
+        <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>3 दिन की फ्री डेमो बुक करें
       </a>
+    </section>
+
+    <!-- BATCH & EXAM FINDER (12th / Graduation) -->
+    <section id="exam-finder" class="finder-box" aria-labelledby="finderHeading">
+      <div class="finder-top">
+        <div>
+          <h3 id="finderHeading">🎯 योग्यता के अनुसार परीक्षा चुनें</h3>
+          <p class="finder-sub">अपनी पढ़ाई चुनें और देखें आप किन-किन सरकारी परीक्षाओं के लिए योग्य हैं:</p>
+        </div>
+        <div class="finder-tabs" role="tablist" aria-label="योग्यता चुनें">
+          <button type="button" data-qual="12th" aria-pressed="true">📘 12वीं पास</button>
+          <button type="button" data-qual="grad" aria-pressed="false">🎓 ग्रेजुएशन</button>
+        </div>
+      </div>
+      <div class="finder-grid" id="finderGrid"></div>
+      <div class="finder-foot">
+        <span>सही बैच चुनने में मदद चाहिए?</span>
+        <a class="btn hl openWaBtn" href="https://wa.me/918875472511?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%B8%E0%A4%B0%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%85%E0%A4%AA%E0%A4%A8%E0%A5%80%20%E0%A4%AF%E0%A5%8B%E0%A4%97%E0%A5%8D%E0%A4%AF%E0%A4%A4%E0%A4%BE%20%E0%A4%95%E0%A5%87%20%E0%A4%B9%E0%A4%BF%E0%A4%B8%E0%A4%BE%E0%A4%AC%20%E0%A4%B8%E0%A5%87%20%E0%A4%B8%E0%A4%B9%E0%A5%80%20%E0%A4%AC%E0%A5%88%E0%A4%9A%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener">
+          <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>सर से गाइडेंस लें
+        </a>
+      </div>
     </section>
 
     <!-- COURSES -->
@@ -1575,7 +2243,7 @@ nav a.nav-test:hover { background: #fff3c4; color: #1b1400; box-shadow: 0 4px 14
       <div class="gal-wrap"><button type="button" class="gal-arrow prev" aria-label="पिछली फोटो">‹</button><button type="button" class="gal-arrow next" aria-label="अगली फोटो">›</button>
       <div class="gallery">
         <img class="zoomable" src="images/class7.jpeg" alt="क्लासरूम" width="800" height="600" loading="lazy" decoding="async">
-        <img class="zoomable" src="images/class4.jpeg" alt="रविवार OMR टेस्ट " width="800" height="600" loading="lazy" decoding="async">
+        <img class="zoomable" src="images/class4.png" alt="रविवार OMR टेस्ट " width="800" height="600" loading="lazy" decoding="async">
         <img class="zoomable" src="images/class9.jpeg" alt="क्लासरूम" width="800" height="600" loading="lazy" decoding="async">
         <img class="zoomable" src="images/class1.jpeg" alt="क्लासरूम " width="800" height="600" loading="lazy" decoding="async">
         <img class="zoomable" src="images/class2.jpeg" alt="क्लासरूम" width="800" height="600" loading="lazy" decoding="async">
@@ -1681,6 +2349,7 @@ nav a.nav-test:hover { background: #fff3c4; color: #1b1400; box-shadow: 0 4px 14
 
   <footer>
     <div class="footer-inner">
+      <div class="footer-grid">
       <section class="footer-section" aria-labelledby="footer-contact-heading">
         <h2 class="footer-heading" id="footer-contact-heading">पता एवं संपर्क</h2>
         <p class="footer-line">यूनियन बैंक के सामने, तांगा अड्डा, मंगलपुरा, झालावाड़, राजस्थान</p>
@@ -1700,8 +2369,12 @@ nav a.nav-test:hover { background: #fff3c4; color: #1b1400; box-shadow: 0 4px 14
             <svg class="ic" aria-hidden="true"><use href="#i-map"/></svg> Google Map
           </a>
         </div>
+        <div class="footer-map-wrap">
+          <iframe class="map" title="Laser Classes Jhalawar Location Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Laser%20Classes%20Tanga%20Adda%20Mangalpura%20Jhalawar%20Rajasthan&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+        </div>
       </section>
 
+      <div class="footer-col-right">
       <section class="footer-section" aria-labelledby="footer-institution-heading">
         <h2 class="footer-heading" id="footer-institution-heading">संस्थान विवरण</h2>
         <p class="footer-line"><strong>संस्थान का नाम:</strong> लेज़र क्लासेज झालावाड़ (Laser Classes Jhalawar)</p>
@@ -1713,6 +2386,9 @@ nav a.nav-test:hover { background: #fff3c4; color: #1b1400; box-shadow: 0 4px 14
         <h2 class="footer-heading" id="footer-about-heading">हमारे बारे में (About Us)</h2>
         <p class="footer-about">लेज़र क्लासेज झालावाड़, झालावाड़ (राजस्थान) में प्रतियोगी परीक्षाओं की तैयारी कराने वाला एक समर्पित शिक्षण संस्थान है। यहाँ विद्यार्थियों को अनुभवी विषय-विशेषज्ञों के मार्गदर्शन में REET, BSTC, CET एवं राजस्थान की अन्य प्रतियोगी परीक्षाओं की तैयारी कराई जाती है। संस्थान में 3 दिन की निःशुल्क डेमो क्लास, अपडेटेड प्रिंटेड नोट्स, नियमित OMR आधारित परीक्षा-स्तरीय टेस्ट तथा मोबाइल ऐप के माध्यम से ऑनलाइन टेस्ट सीरीज़ की सुविधा उपलब्ध है। हमारा उद्देश्य विद्यार्थियों को कक्षा शिक्षण, अभ्यास और नियमित मूल्यांकन के माध्यम से बेहतर तैयारी में सहयोग देना है।</p>
       </section>
+
+      </div>
+      </div>
 
       <hr class="footer-divider">
       <p class="footer-admin">
@@ -1804,9 +2480,18 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
 /* Sticky header shadow */
 (function () {
   var header = document.getElementById("siteHeader");
-  if (header) window.addEventListener("scroll", function () {
-    header.classList.toggle("scrolled", window.scrollY > 40);
-  }, { passive: true });
+  var bar = document.getElementById("scrollProg");
+  function onScroll() {
+    if (header) header.classList.toggle("scrolled", window.scrollY > 40);
+    if (bar) {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0) + "%";
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  onScroll();
 })();
 
 /* Floating Free Notes: hero ke baad show ho, footer ke contact section tak visible rahe */
@@ -3220,5 +3905,134 @@ var WORD_MAP = {
 })();
 </script>
 
+<script>
+/* ===== V3 Features: Theme Toggle, Sunday Test Countdown, Exam Finder ===== */
+(function () {
+  /* 1. Dark / Light Mode Toggle */
+  var themeBtn = document.getElementById("themeToggle");
+  var themeIc = document.getElementById("themeIc");
+  var themeTx = document.getElementById("themeTx");
+  function syncThemeUI() {
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (themeIc) themeIc.textContent = isDark ? "☀️" : "🌙";
+    if (themeTx) themeTx.textContent = isDark ? "लाइट" : "डार्क";
+    if (themeBtn) themeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+  }
+  syncThemeUI();
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        try { localStorage.setItem("lc_theme_v1", "light"); } catch (e) {}
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        try { localStorage.setItem("lc_theme_v1", "dark"); } catch (e) {}
+      }
+      syncThemeUI();
+    });
+  }
+
+  /* 2. Sunday Test Live Countdown Timer (Every Sunday 9:00 AM) */
+  var tBox = document.getElementById("stTimer");
+  var tLbl = document.getElementById("stTimerLbl");
+  var dEl = document.getElementById("stDays"), hEl = document.getElementById("stHours");
+  var mEl = document.getElementById("stMins"), sEl = document.getElementById("stSecs");
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+  function updateCountdown() {
+    if (!tBox || !dEl) return;
+    var now = new Date();
+    var day = now.getDay(); // 0 = Sunday
+    var hrs = now.getHours();
+    if (day === 0 && hrs >= 9 && hrs < 12) {
+      if (tLbl) tLbl.textContent = "";
+      tBox.style.display = "block";
+      tBox.innerHTML = '<span class="st-live-msg">🔥 आज का रविवार OMR टेस्ट चल रहा है — अगले रविवार के लिए अभी रजिस्टर करें!</span>';
+      return;
+    }
+    var target = new Date(now);
+    var daysAhead = (7 - day) % 7;
+    if (daysAhead === 0 && hrs >= 12) daysAhead = 7;
+    target.setDate(now.getDate() + daysAhead);
+    target.setHours(9, 0, 0, 0);
+    var diff = Math.max(0, target.getTime() - now.getTime());
+    var totalSec = Math.floor(diff / 1000);
+    var d = Math.floor(totalSec / 86400);
+    var h = Math.floor((totalSec % 86400) / 3600);
+    var m = Math.floor((totalSec % 3600) / 60);
+    var s = totalSec % 60;
+    dEl.textContent = pad(d);
+    hEl.textContent = pad(h);
+    mEl.textContent = pad(m);
+    sEl.textContent = pad(s);
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* 3. Batch & Exam Finder (12th / Graduation Selector) */
+  var fGrid = document.getElementById("finderGrid");
+  var fTabs = document.querySelectorAll(".finder-tabs button");
+  var FINDER_DATA = {
+    "12th": [
+      { name: "🎓 BSTC (Pre D.El.Ed)", desc: "शिक्षक बनने का पहला कदम (12वीं के बाद)", href: "notes.html#exams-1", c: "#15803d" },
+      { name: "📋 CET (12+ Level)", desc: "LDC, कांस्टेबल व अन्य 12वीं स्तर की भर्तियाँ", href: "notes.html#exams-2", c: "#d9480f" },
+      { name: "🛡️ राजस्थान पुलिस", desc: "कांस्टेबल भर्ती की संपूर्ण लिखित तैयारी", href: "notes.html#exams-4", c: "#c51d38" },
+      { name: "🗂️ राजस्थान LDC", desc: "लिपिक ग्रेड-II व कनिष्ठ सहायक परीक्षा", href: "notes.html#exams-5", c: "#0e7490" },
+      { name: "🏫 PTET (B.Ed प्रवेश)", desc: "4 वर्षीय व 2 वर्षीय B.Ed प्रवेश परीक्षा", href: "notes.html#exams-6", c: "#b45309" },
+      { name: "📝 4th Grade भर्ती", desc: "चतुर्थ श्रेणी कर्मचारी परीक्षा विशेष बैच", href: "notes.html#exams-7", c: "#be185d" }
+    ],
+    "grad": [
+      { name: "📚 REET (Level 1 & 2)", desc: "ग्रेड-3 शिक्षक पात्रता व मुख्य परीक्षा", href: "notes.html#exams-0", c: "#1d4ed8" },
+      { name: "📋 CET (Graduation)", desc: "पटवारी, VDO व स्नातक स्तरीय भर्तियाँ", href: "notes.html#exams-2", c: "#d9480f" },
+      { name: "📜 राजस्थान पटवारी", desc: "राजस्व मंडल पटवारी संपूर्ण सिलेबस व टेस्ट", href: "notes.html#exams-8", c: "#4d7c0f" },
+      { name: "🏛️ VDO (ग्राम विकास)", desc: "ग्राम विकास अधिकारी प्री व मेन्स तैयारी", href: "notes.html#exams-3", c: "#7e22ce" },
+      { name: "🏛️ RAS फाउंडेशन", desc: "Prelims + Mains संपूर्ण गाइडेंस व टेस्ट", href: "#wa", c: "#0a1450" },
+      { name: "⭐ राजस्थान पुलिस SI", desc: "सब-इंस्पेक्टर हिन्दी व GK विशेष बैच", href: "#wa", c: "#c51d38" }
+    ]
+  };
+
+  function renderFinder(qual) {
+    if (!fGrid) return;
+    var list = FINDER_DATA[qual] || FINDER_DATA["12th"];
+    fGrid.innerHTML = "";
+    list.forEach(function (item) {
+      var card = document.createElement("div");
+      card.className = "f-item";
+      card.style.setProperty("--fc", item.c);
+      var top = document.createElement("div");
+      var st = document.createElement("strong"); st.textContent = item.name;
+      var sm = document.createElement("small"); sm.textContent = item.desc;
+      top.appendChild(st); top.appendChild(sm);
+      card.appendChild(top);
+
+      var a = document.createElement("a");
+      a.className = "f-link";
+      if (item.href === "#wa") {
+        a.href = "#footer-contact-heading";
+        a.textContent = "💬 बैच जानकारी लें →";
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          var wb = document.querySelector(".openWaBtn");
+          if (wb) wb.click();
+        });
+      } else {
+        a.href = item.href;
+        a.textContent = "📄 सिलेबस व टेस्ट →";
+      }
+      card.appendChild(a);
+      fGrid.appendChild(card);
+    });
+  }
+
+  fTabs.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var q = b.getAttribute("data-qual");
+      fTabs.forEach(function (t) { t.setAttribute("aria-pressed", t === b ? "true" : "false"); });
+      renderFinder(q);
+    });
+  });
+  renderFinder("12th");
+})();
+</script>
 </body>
 </html>
