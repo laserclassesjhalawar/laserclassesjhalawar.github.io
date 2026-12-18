@@ -2440,10 +2440,15 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     var normWords = norm.split(" ").filter(Boolean);
     var best = null, bestScore = 0;
     KB.forEach(function (item) {
+      if (item.id === "hello" && normWords.length > 3) return;
       var score = 0;
       item.keys.forEach(function (k) {
         var kl = k.toLowerCase();
-        if (raw.indexOf(kl) !== -1 || norm.indexOf(kl) !== -1 || normWords.indexOf(kl) !== -1) score += kl.length + 4;
+        if (kl.indexOf(" ") !== -1) {
+          if (raw.indexOf(kl) !== -1 || norm.indexOf(kl) !== -1) score += kl.length + 5;
+        } else {
+          if (normWords.indexOf(kl) !== -1) score += kl.length + 4;
+        }
       });
       if (score > bestScore) { bestScore = score; best = item; }
     });
