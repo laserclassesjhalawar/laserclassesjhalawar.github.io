@@ -2636,9 +2636,42 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     row.appendChild(d); msgs.appendChild(row); msgs.scrollTop = msgs.scrollHeight;
   }
 
-  /* Text-to-Speech (Bolkar sunana) */
+  /* Text-to-Speech (Bolkar sunana - Natural Hindi Voice) */
   var activeSpeakBtn = null;
+  var speakSession = 0;
+  var cachedHindiVoice = null;
+
+  function pickBestHindiVoice() {
+    if (!("speechSynthesis" in window) || !window.speechSynthesis.getVoices) return null;
+    var voices = window.speechSynthesis.getVoices() || [];
+    if (!voices.length) return cachedHindiVoice;
+    var best = null, bestScore = -999;
+    for (var i = 0; i < voices.length; i++) {
+      var v = voices[i];
+      var lang = String(v.lang || "").toLowerCase();
+      var name = String(v.name || "").toLowerCase();
+      if (!/^hi\b/.test(lang) && name.indexOf("hindi") === -1 && name.indexOf("हिन्दी") === -1) continue;
+      var score = 0;
+      if (lang === "hi-in") score += 20;
+      if (/(natural|neural|online)/i.test(name)) score += 100;
+      if (/(swara|madhur|lekha|google)/i.test(name)) score += 60;
+      if (!v.localService) score += 25;
+      if (/(espeak|hemant|kalpana)/i.test(name)) score -= 30;
+      if (score > bestScore) { bestScore = score; best = v; }
+    }
+    if (best) cachedHindiVoice = best;
+    return best;
+  }
+
+  if ("speechSynthesis" in window) {
+    pickBestHindiVoice();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = pickBestHindiVoice;
+    }
+  }
+
   function stopSpeak() {
+    speakSession += 1;
     if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
     if (activeSpeakBtn) {
       activeSpeakBtn.classList.remove("speaking");
@@ -2646,30 +2679,76 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
       activeSpeakBtn = null;
     }
   }
+
   function cleanForSpeech(t) {
     return String(t || "")
+      .replace(/https?:\/\/\S+/g, " ")
       .replace(/\*\*/g, "")
-      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, " ")
-      .replace(/\s+/g, " ").trim();
+      .replace(/[*_`#]/g, "")
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, " ")
+      .replace(/\n+\s*[•\-]\s*/g, "। ")
+      .replace(/\n+/g, "। ")
+      .replace(/[•]/g, " ")
+      .replace(/\s*([।?!])\s*/g, "$1 ")
+      .replace(/([।.?!]\s*){2,}/g, "। ")
+      .replace(/\s+/g, " ")
+      .trim();
   }
+
+  function splitSpeechChunks(text) {
+    var parts = text.match(/[^।.?!]+[।.?!]*/g) || [text];
+    var chunks = [], cur = "";
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i].trim();
+      if (!p) continue;
+      if (cur && (cur.length + p.length + 1) > 165) {
+        chunks.push(cur);
+        cur = p;
+      } else {
+        cur = cur ? (cur + " " + p) : p;
+      }
+    }
+    if (cur) chunks.push(cur);
+    return chunks;
+  }
+
   function toggleSpeak(text, btn) {
     if (!("speechSynthesis" in window)) return;
     if (activeSpeakBtn === btn) { stopSpeak(); return; }
     stopSpeak();
     var clean = cleanForSpeech(text);
     if (!clean) return;
-    var u = new SpeechSynthesisUtterance(clean);
-    u.lang = "hi-IN";
-    u.rate = 1.0;
-    var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-    for (var i = 0; i < voices.length; i++) {
-      if (/^hi/i.test(voices[i].lang)) { u.voice = voices[i]; break; }
-    }
+
+    var mySession = speakSession;
+    var chunks = splitSpeechChunks(clean);
+    var bestVoice = pickBestHindiVoice();
+
     activeSpeakBtn = btn;
     btn.classList.add("speaking");
     btn.textContent = "⏹ रोकें";
-    u.onend = u.onerror = function () { if (activeSpeakBtn === btn) stopSpeak(); };
-    window.speechSynthesis.speak(u);
+
+    var idx = 0;
+    function speakNext() {
+      if (mySession !== speakSession) return;
+      if (idx >= chunks.length) {
+        if (activeSpeakBtn === btn) stopSpeak();
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(chunks[idx++]);
+      u.lang = "hi-IN";
+      u.rate = 0.96;
+      u.pitch = 1.03;
+      u.volume = 1.0;
+      if (bestVoice) u.voice = bestVoice;
+      u.onend = function () {
+        if (mySession === speakSession) speakNext();
+      };
+      u.onerror = function () {
+        if (mySession === speakSession && activeSpeakBtn === btn) stopSpeak();
+      };
+      window.speechSynthesis.speak(u);
+    }
+    speakNext();
   }
 
   function showNetworkFallback(err) {
