@@ -1002,7 +1002,7 @@ nav a.nav-test:hover { background: #fff3c4; color: #1b1400; box-shadow: 0 4px 14
 .ai-chips button:hover { background: var(--mark); border-color: var(--mark); }
 
 .ai-form {
-  flex: none; display: flex; gap: .45rem; padding: .6rem .7rem;
+  flex: none; display: flex; align-items: center; gap: .45rem; padding: .6rem .7rem;
   background: #fff; border-top: 1px solid var(--rule);
 }
 .ai-form input {
@@ -1011,7 +1011,7 @@ nav a.nav-test:hover { background: #fff3c4; color: #1b1400; box-shadow: 0 4px 14
   font: 500 .92rem var(--body);
 }
 .ai-form input:focus { outline: none; border-color: var(--ink); }
-.ai-form button {
+.ai-form button[type="submit"] {
   flex: none; padding: .58rem 1rem; border-radius: 999px; border: 0;
   background: var(--accent); color: #fff; font: 700 .88rem var(--body); cursor: pointer;
 }
@@ -1279,6 +1279,37 @@ html[data-theme="dark"] #faq details[open] summary::after { color: #0a1450; }
     z-index: 120 !important;
   }
 }
+
+
+/* ===== VOICE INPUT (MIC) & SPEAK BUTTON ===== */
+.ai-form .ai-mic {
+  flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  border: 1.5px solid #c7d2fe; background: #eef2ff; color: #0a1450;
+  cursor: pointer; display: grid; place-items: center; padding: 0;
+  box-shadow: 0 2px 6px rgba(10,20,80,.08);
+  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .15s ease;
+}
+.ai-form .ai-mic svg { width: 1.18rem; height: 1.18rem; display: block; }
+.ai-form .ai-mic:hover { background: #dce4ff; border-color: #0a1450; transform: scale(1.04); }
+.ai-form .ai-mic:active { transform: scale(.94); }
+.ai-form .ai-mic[hidden] { display: none; }
+.ai-form .ai-mic.listening {
+  background: #e11d48; border-color: #e11d48; color: #fff;
+  animation: aiMicPulse 1s infinite ease-in-out;
+}
+@keyframes aiMicPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(225,29,72,.55); } 50% { box-shadow: 0 0 0 9px rgba(225,29,72,0); } }
+.ai-speak {
+  display: inline-flex; align-items: center; gap: .25rem; margin-top: .45rem;
+  padding: .22rem .62rem; border-radius: 999px; border: 1px solid var(--rule);
+  background: var(--paper); color: var(--soft); font: 600 .72rem var(--body); cursor: pointer;
+}
+.ai-speak:hover { border-color: var(--ink); color: var(--ink); }
+.ai-speak.speaking { background: var(--ink); border-color: var(--ink); color: #fff; }
+html[data-theme="dark"] .ai-form .ai-mic { background: #162052; border-color: #364896; color: #ffd45e; }
+html[data-theme="dark"] .ai-form .ai-mic:hover { background: #1f2d6e; border-color: #ffd45e; }
+html[data-theme="dark"] .ai-form .ai-mic.listening { background: #e11d48; border-color: #e11d48; color: #fff; }
+html[data-theme="dark"] .ai-speak { background: #0d1433; border-color: #31428c; color: #cbd5ff; }
+html[data-theme="dark"] .ai-speak.speaking { background: var(--mark); border-color: var(--mark); color: #0a1450; }
 
 </style>
 <script type="application/ld+json">
@@ -2249,6 +2280,7 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     <button type="button" data-q="कोचिंग का पता और समय क्या है?">📍 पता व समय</button>
   </div>
   <form class="ai-form" id="aiForm" autocomplete="off">
+    <button type="button" class="ai-mic" id="aiMic" hidden aria-label="बोलकर सवाल पूछें" title="बोलकर पूछें"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0"/><line x1="12" y1="17" x2="12" y2="21.5"/><line x1="8.5" y1="21.5" x2="15.5" y2="21.5"/></svg></button>
     <input type="text" id="aiInput" placeholder="अपना सवाल यहाँ लिखें...">
     <button type="submit">भेजें</button>
   </form>
@@ -2593,7 +2625,51 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
       });
       d.appendChild(bar);
     }
+    if (who === "bot" && "speechSynthesis" in window) {
+      var spBtn = document.createElement("button");
+      spBtn.type = "button";
+      spBtn.className = "ai-speak";
+      spBtn.textContent = "🔊 सुनें";
+      spBtn.addEventListener("click", function () { toggleSpeak(text, spBtn); });
+      d.appendChild(spBtn);
+    }
     row.appendChild(d); msgs.appendChild(row); msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  /* Text-to-Speech (Bolkar sunana) */
+  var activeSpeakBtn = null;
+  function stopSpeak() {
+    if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    if (activeSpeakBtn) {
+      activeSpeakBtn.classList.remove("speaking");
+      activeSpeakBtn.textContent = "🔊 सुनें";
+      activeSpeakBtn = null;
+    }
+  }
+  function cleanForSpeech(t) {
+    return String(t || "")
+      .replace(/\*\*/g, "")
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, " ")
+      .replace(/\s+/g, " ").trim();
+  }
+  function toggleSpeak(text, btn) {
+    if (!("speechSynthesis" in window)) return;
+    if (activeSpeakBtn === btn) { stopSpeak(); return; }
+    stopSpeak();
+    var clean = cleanForSpeech(text);
+    if (!clean) return;
+    var u = new SpeechSynthesisUtterance(clean);
+    u.lang = "hi-IN";
+    u.rate = 1.0;
+    var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+    for (var i = 0; i < voices.length; i++) {
+      if (/^hi/i.test(voices[i].lang)) { u.voice = voices[i]; break; }
+    }
+    activeSpeakBtn = btn;
+    btn.classList.add("speaking");
+    btn.textContent = "⏹ रोकें";
+    u.onend = u.onerror = function () { if (activeSpeakBtn === btn) stopSpeak(); };
+    window.speechSynthesis.speak(u);
   }
 
   function showNetworkFallback(err) {
@@ -2681,9 +2757,54 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
     setTimeout(fitMobileChat, 80);
   }
   function closeChat() {
+    stopSpeak();
     box.hidden = true;
     input.blur();
     resetChatPos();
+  }
+
+  /* Voice-to-Text (Mic button) */
+  var micBtn = document.getElementById("aiMic");
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (micBtn && SR) {
+    micBtn.hidden = false;
+    var recog = new SR();
+    recog.lang = "hi-IN";
+    recog.interimResults = false;
+    recog.maxAlternatives = 1;
+    var isListening = false;
+
+    var MIC_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0"/><line x1="12" y1="17" x2="12" y2="21.5"/><line x1="8.5" y1="21.5" x2="15.5" y2="21.5"/></svg>';
+    var STOP_ICON_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>';
+
+    function stopMicUI() {
+      isListening = false;
+      micBtn.classList.remove("listening");
+      micBtn.innerHTML = MIC_ICON_SVG;
+      input.placeholder = "अपना सवाल यहाँ लिखें...";
+    }
+
+    micBtn.addEventListener("click", function () {
+      stopSpeak();
+      if (isListening) { try { recog.stop(); } catch (e) {} stopMicUI(); return; }
+      try {
+        isListening = true;
+        micBtn.classList.add("listening");
+        micBtn.innerHTML = STOP_ICON_SVG;
+        input.placeholder = "बोलिए, मैं सुन रहा हूँ...";
+        recog.start();
+      } catch (e) { stopMicUI(); }
+    });
+
+    recog.onresult = function (ev) {
+      var spoken = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript.trim() : "";
+      stopMicUI();
+      if (spoken) {
+        input.value = spoken;
+        input.focus();
+      }
+    };
+    recog.onerror = recog.onend = function () { stopMicUI(); };
   }
 
   fab.addEventListener("click", function (e) { e.preventDefault(); if (box.hidden) openChat(); else closeChat(); });
