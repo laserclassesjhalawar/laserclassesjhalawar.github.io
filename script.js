@@ -1024,10 +1024,37 @@ window.LC_WA = function (msg) { return "https://wa.me/918875472511?text=" + enco
 
   var tBox = document.getElementById("stTimer"), tLbl = document.getElementById("stTimerLbl");
   var dEl = document.getElementById("stDays"), hEl = document.getElementById("stHours"), mEl = document.getElementById("stMins"), sEl = document.getElementById("stSecs");
+  var regBtn = document.getElementById("stRegBtn");
+  var ST_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScMvmnZyRDrfdLeQP11vuADLgIXU5W1l3kXiFU5fVjV0DxQOA/viewform?usp=dialog";
+
   function pad(n) { return n < 10 ? "0" + n : String(n); }
   function updateCountdown() {
-    if (!tBox || !dEl) return;
     var now = new Date(), day = now.getDay(), hrs = now.getHours();
+
+    /* Registration Button: Saturday 6:00 PM (18:00) se Sunday 10:00 AM (10:00) tak active */
+    if (regBtn) {
+      var isRegOpen = (day === 6 && hrs >= 18) || (day === 0 && hrs < 10);
+      if (isRegOpen) {
+        regBtn.href = ST_FORM_URL;
+        regBtn.target = "_blank";
+        regBtn.rel = "noopener";
+        regBtn.textContent = "🟢 अभी रजिस्टर करें (खुला है!)";
+        regBtn.style.pointerEvents = "auto";
+        regBtn.style.opacity = "1";
+        regBtn.style.animation = "";
+        regBtn.removeAttribute("aria-disabled");
+      } else {
+        regBtn.removeAttribute("href");
+        regBtn.removeAttribute("target");
+        regBtn.textContent = "🔒 शनिवार 6:00 PM से रविवार 10:00 AM तक";
+        regBtn.style.pointerEvents = "none";
+        regBtn.style.opacity = "0.75";
+        regBtn.style.animation = "none";
+        regBtn.setAttribute("aria-disabled", "true");
+      }
+    }
+
+    if (!tBox || !dEl) return;
     if (day === 0 && hrs >= 9 && hrs < 12) {
       if (tLbl) tLbl.textContent = "";
       tBox.style.display = "block";
