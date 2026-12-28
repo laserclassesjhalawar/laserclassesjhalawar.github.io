@@ -3,702 +3,1257 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI प्रैक्टिस टेस्ट टूल | Laser Classes Jhalawar</title>
-<meta name="description" content="Laser Classes Jhalawar का फ्री AI प्रैक्टिस टेस्ट जनरेटर — REET, BSTC, CET, पटवारी, VDO, पुलिस व LDC के लिए कस्टम मॉक टेस्ट, टाइमर, व्याख्या और कमज़ोर टॉपिक रिपोर्ट।">
-<meta name="theme-color" content="#0a1450">
+<title>AI प्रैक्टिस टेस्ट (Emerald Glass) | Laser Classes Jhalawar</title>
+<meta name="description" content="Laser Classes Jhalawar का फ्री AI प्रैक्टिस टेस्ट ऐप — REET, BSTC, CET, पटवारी, VDO, पुलिस, LDC, PTET व 4th Grade के असली सिलेबस अनुसार कस्टम मॉक टेस्ट।">
+<meta name="theme-color" content="#047857">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+
 :root{
-  --navy:#0a1450;
-  --deep:#060d36;
-  --panel:#0e1b63;
-  --gold:#ffc83d;
-  --gold2:#ffd45e;
-  --cream:#fffaf0;
-  --ink:#0a1450;
-  --soft:#4a5278;
-  --green:#16a34a;
-  --green-soft:#dcfce7;
-  --red:#dc2626;
-  --red-soft:#fee2e2;
-  --purple:#7e22ce;
-  --purple-soft:#f3e8ff;
-  --amber:#d97706;
-  --head:"Poppins","Hind","Noto Sans Devanagari",sans-serif;
-  --sans:"Hind","Noto Sans Devanagari",system-ui,sans-serif;
+  --head:"Plus Jakarta Sans","Noto Sans Devanagari",sans-serif;
+  --sans:"Noto Sans Devanagari","Plus Jakarta Sans",system-ui,sans-serif;
+  --card-radius:22px;
+  --picker-radius:18px;
+  --logo-radius:12px;
+
+  --bg-solid:#edf6f3;
+  --bg-grad:linear-gradient(160deg,#e4f4ef 0%,#f2f8f7 52%,#e7f1fa 100%);
+  --orb-1:radial-gradient(circle,rgba(16,185,129,0.28),rgba(20,184,166,0.08) 50%,transparent 72%);
+  --orb-2:radial-gradient(circle,rgba(14,165,233,0.24),rgba(56,189,248,0.08) 50%,transparent 72%);
+  --orb-3:radial-gradient(circle,rgba(245,158,11,0.16),transparent 68%);
+  --dot-color:rgba(15,118,110,0.08);
+
+  --txt:#0f172a;
+  --txt-soft:#334155;
+  --txt-muted:#64748b;
+  --heading-txt:#065f46;
+
+  --accent:#059669;
+  --accent-txt:#047857;
+  --accent-grad:linear-gradient(135deg,#10b981,#047857);
+  --accent-soft:rgba(16,185,129,0.13);
+  --accent-border:rgba(16,185,129,0.38);
+  --accent-active-border:#6ee7b7;
+  --accent-glow:rgba(5,150,105,0.28);
+  --on-accent:#ffffff;
+  --on-accent-sub:#d1fae5;
+  --on-accent-ico-bg:rgba(255,255,255,0.22);
+  --on-accent-ico-border:rgba(255,255,255,0.34);
+
+  --cta-grad:linear-gradient(135deg,#059669 0%,#0d9488 55%,#0284c7 100%);
+  --on-cta:#ffffff;
+  --cta-glow:rgba(5,150,105,0.38);
+
+  --line:rgba(15,23,42,0.1);
+  --line-strong:rgba(15,23,42,0.18);
+  --muted-bg:rgba(15,23,42,0.06);
+
+  --topbar-bg:rgba(255,255,255,0.78);
+  --topbar-border:rgba(16,185,129,0.22);
+  --topbar-shadow:inset 0 -1px 0 rgba(255,255,255,0.9),0 6px 20px rgba(15,23,42,0.06);
+  --nav-bg:rgba(255,255,255,0.85);
+  --nav-border:rgba(16,185,129,0.28);
+  --nav-txt:#065f46;
+  --nav-hover:rgba(16,185,129,0.14);
+
+  --hero-bg:linear-gradient(135deg,#065f46 0%,#0f766e 55%,#0369a1 100%);
+  --hero-border:rgba(255,255,255,0.28);
+  --hero-top-border:1px solid rgba(255,255,255,0.45);
+  --hero-shadow:inset 0 1.5px 0 rgba(255,255,255,0.38),0 16px 34px -10px rgba(6,95,70,0.42);
+  --hero-txt:#ffffff;
+  --hero-h1:#ffffff;
+  --hero-sub:#d1fae5;
+  --hero-tag-bg:rgba(255,255,255,0.18);
+  --hero-tag-txt:#ffffff;
+  --hero-tag-border:rgba(255,255,255,0.3);
+  --sheen-tint:rgba(110,231,183,0.28);
+
+  --card-bg:linear-gradient(155deg,rgba(255,255,255,0.86) 0%,rgba(255,255,255,0.62) 100%);
+  --card-border:rgba(255,255,255,0.9);
+  --card-shadow:inset 0 1.5px 0 #ffffff,0 10px 28px -8px rgba(15,23,42,0.1);
+
+  --picker-bg:linear-gradient(150deg,rgba(255,255,255,0.94),rgba(236,253,245,0.74));
+  --picker-border:rgba(16,185,129,0.36);
+  --picker-hover:rgba(236,253,245,0.95);
+  --picker-shadow:inset 0 1.5px 0 #ffffff,0 8px 20px -6px rgba(5,150,105,0.16);
+  --ico-box-bg:linear-gradient(145deg,#d1fae5,#ecfdf5);
+  --ico-box-border:rgba(16,185,129,0.35);
+  --ico-box-shadow:inset 0 1px 0 #ffffff;
+
+  /* Light Frosted Liquid Glass Popup Sheet */
+  --backdrop-bg:radial-gradient(circle at 50% 35%,rgba(6,78,59,0.28),rgba(15,23,42,0.56));
+  --sheet-bg:radial-gradient(ellipse 85% 50% at 15% 0%,rgba(16,185,129,0.22),transparent 62%),radial-gradient(ellipse 75% 55% at 88% 100%,rgba(14,165,233,0.18),transparent 64%),linear-gradient(168deg,rgba(255,255,255,0.92) 0%,rgba(240,253,249,0.84) 100%);
+  --sheet-rim-top:#ffffff;
+  --sheet-rim-side:rgba(255,255,255,0.85);
+  --sheet-shadow:inset 0 2px 0 #ffffff,0 -18px 48px rgba(15,23,42,0.24);
+  --sheet-title:#065f46;
+  --sheet-txt:#0f172a;
+  --sheet-sub:#475569;
+  --sheet-divider:rgba(15,23,42,0.1);
+  --handle-bg:linear-gradient(90deg,rgba(15,23,42,0.1),rgba(5,150,105,0.45),rgba(15,23,42,0.1));
+  --close-bg:rgba(255,255,255,0.85);
+  --close-border:rgba(15,23,42,0.14);
+
+  --tile-bg:linear-gradient(150deg,rgba(255,255,255,0.95),rgba(241,248,246,0.82));
+  --tile-border:rgba(15,23,42,0.11);
+  --tile-hover:rgba(209,250,229,0.8);
+  --tile-shadow:inset 0 1px 0 #ffffff,0 4px 12px rgba(15,23,42,0.06);
+  --tile-ico-bg:#ecfdf5;
+  --tile-ico-border:rgba(16,185,129,0.24);
+
+  --input-bg:rgba(241,247,245,0.9);
+  --input-border:rgba(15,23,42,0.14);
+  --option-bg:#ffffff;
+  --option-txt:#0f172a;
+  --chip-bg:rgba(255,255,255,0.88);
+  --chip-border:rgba(15,23,42,0.13);
+  --chip-txt:#334155;
+
+  --info-bg:rgba(254,243,199,0.65);
+  --info-border:rgba(245,158,11,0.38);
+  --err-bg:#fff1f2;
+  --err-border:#fda4af;
+  --err-txt:#be123c;
+
+  --dock-bg:rgba(255,255,255,0.88);
+  --dock-border:rgba(16,185,129,0.24);
+  --dock-shadow:inset 0 1px 0 #ffffff,0 -10px 26px rgba(15,23,42,0.08);
+
+  --ring-track:rgba(255,255,255,0.22);
+  --stat-bg:rgba(255,255,255,0.15);
+  --stat-border:rgba(255,255,255,0.24);
+
+  --paper-bg:#ffffff;
+  --paper-ink:#0f172a;
+  --paper-soft:#475569;
+  --paper-border:rgba(16,185,129,0.22);
+  --paper-line:#e2e8f0;
+  --paper-shadow:0 12px 30px -10px rgba(15,23,42,0.12);
+  --paper-badge-bg:#065f46;
+  --paper-topic-bg:#ecfdf5;
+  --paper-topic-txt:#047857;
+  --paper-opt-bg:#f8fafc;
+  --paper-opt-border:#e2e8f0;
+  --paper-key-bg:#ffffff;
+  --paper-key-txt:#065f46;
+  --paper-key-border:#a7f3d0;
+  --paper-sel-bg:#ecfdf5;
+  --paper-sel-border:#059669;
+  --paper-sel-glow:rgba(5,150,105,0.16);
+  --footer-bg:rgba(255,255,255,0.88);
 }
+/* UI 2 Unique Bento Layout: Compact Side-by-Side Exam & Subject Cards */
+.bento-pickers{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:.72rem;width:100%;
+}
+@media(min-width:38rem){
+  .bento-pickers{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.bento-mini-card{
+  min-width:0;width:100%;background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:20px;padding:.82rem .8rem;
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  box-shadow:var(--card-shadow);
+}
+.bento-mini-head{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-bottom:.52rem}
+.bento-mini-lbl{font:800 .8rem var(--head);color:var(--heading-txt);display:flex;align-items:center;gap:.35rem}
+.hero-card.compact-hero{padding:.92rem 1rem;display:flex;flex-direction:column;gap:.18rem}
+
+
 *,*::before,*::after{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{
-  background:var(--deep);
-  color:#fff;
-  font:400 1rem/1.55 var(--sans);
-  min-height:100dvh;
-  overflow-x:hidden;
-  display:flex;
-  flex-direction:column;
+html{
+  scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+  width:100%;max-width:100%;overflow-x:clip;
 }
-button,input,select{font-family:inherit}
-:focus-visible{outline:2.5px solid var(--gold);outline-offset:2px}
-::selection{background:var(--gold);color:var(--navy)}
+body{
+  background:var(--bg-solid);
+  color:var(--txt);
+  font:400 1rem/1.55 var(--sans);
+  width:100%;max-width:100%;min-height:100dvh;
+  overflow-x:clip;
+  display:flex;flex-direction:column;
+}
+button,input,select{font-family:inherit;color:inherit}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+::selection{background:var(--accent);color:var(--on-accent)}
 
-/* Ambient Background */
+/* Ambient Background & Liquid Refraction Orbs */
 .bg{
   position:fixed;inset:0;z-index:-1;overflow:hidden;
-  background:linear-gradient(160deg,#0a1450 0%,#060d36 74%);
+  background:var(--bg-grad);
   pointer-events:none;
 }
 .bg i{
-  position:absolute;border-radius:50%;filter:blur(14px);
-  animation:drift 18s ease-in-out infinite alternate;
+  position:absolute;border-radius:50%;filter:blur(32px);
+  animation:orbFloatA 22s ease-in-out infinite alternate;
 }
-.bg i:nth-child(1){
-  width:34rem;height:34rem;right:-11rem;top:-10rem;
-  background:radial-gradient(circle,rgba(255,200,61,.26),transparent 66%);
-}
-.bg i:nth-child(2){
-  width:38rem;height:38rem;left:-14rem;bottom:-12rem;
-  background:radial-gradient(circle,rgba(75,105,255,.32),transparent 66%);
-  animation-delay:-6s;
-}
+.bg i:nth-child(1){width:28rem;height:28rem;right:-9rem;top:-8rem;background:var(--orb-1)}
+.bg i:nth-child(2){width:34rem;height:34rem;left:-12rem;bottom:-11rem;background:var(--orb-2);animation-delay:-7s}
+.bg i:nth-child(3){width:22rem;height:22rem;left:34%;top:30%;background:var(--orb-3);animation:orbFloatB 26s ease-in-out infinite alternate}
 .bg::after{
   content:"";position:absolute;inset:0;
-  background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);
+  background-image:radial-gradient(var(--dot-color) 1px,transparent 1px);
   background-size:22px 22px;
   -webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 25%,#000 45%,transparent 100%);
   mask-image:radial-gradient(ellipse 85% 75% at 50% 25%,#000 45%,transparent 100%);
 }
-@keyframes drift{to{transform:translate(-2rem,1.8rem) scale(1.08)}}
+@keyframes orbFloatA{to{transform:translate(-2rem,1.6rem) scale(1.08)}}
+@keyframes orbFloatB{to{transform:translate(2.4rem,-2rem) scale(1.12)}}
 
-/* Top Utility Bar */
-.utilbar{
-  position:sticky;top:0;z-index:40;
-  display:flex;align-items:center;justify-content:space-between;gap:.65rem;
-  padding:.55rem 1rem;padding-top:calc(.55rem + env(safe-area-inset-top));
-  background:rgba(6,13,54,.88);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  border-bottom:1px solid rgba(255,200,61,.3);
+/* Top App Bar */
+.topbar{
+  position:sticky;top:0;z-index:50;width:100%;max-width:100%;
+  display:flex;align-items:center;justify-content:space-between;gap:.45rem;
+  padding:.54rem .78rem;padding-top:calc(.54rem + env(safe-area-inset-top));
+  background:var(--topbar-bg);
+  -webkit-backdrop-filter:blur(24px) saturate(185%);
+  backdrop-filter:blur(24px) saturate(185%);
+  border-bottom:1px solid var(--topbar-border);
+  box-shadow:var(--topbar-shadow);
 }
-.utilbar a{color:#e8edff;text-decoration:none}
-.brand{display:flex;align-items:center;gap:.55rem;color:#fff!important}
-.brand img{width:2.1rem;height:2.1rem;border-radius:8px;flex:none;object-fit:cover;background:#16267c}
-.brand-fallback{
-  width:2.1rem;height:2.1rem;border-radius:8px;flex:none;
-  display:grid;place-items:center;font:800 .85rem var(--head);
-  background:linear-gradient(135deg,#ffe48a,var(--gold));color:var(--navy);
+.brand{
+  display:flex;align-items:center;gap:.5rem;text-decoration:none;color:var(--txt);
+  flex:1 1 auto;min-width:0;overflow:hidden;
 }
-.brand span{font:700 .95rem var(--head);white-space:nowrap}
-.util-right{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;justify-content:flex-end}
-.util-pill{
-  display:inline-flex;align-items:center;gap:.28rem;
-  padding:.32rem .68rem;border-radius:999px;
-  background:rgba(255,255,255,.08);
-  border:1px solid rgba(255,200,61,.35);
-  color:var(--gold2)!important;font-size:.78rem;font-weight:600;
-  transition:background .15s ease,transform .15s ease;
+.brand-logo{
+  width:2.08rem;height:2.08rem;border-radius:var(--logo-radius,10px);overflow:hidden;flex:none;
+  background:var(--accent-grad);display:grid;place-items:center;
+  box-shadow:0 4px 12px var(--accent-glow);
 }
-.util-pill:hover{background:rgba(255,200,61,.18);transform:translateY(-1px)}
+.brand-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-fallback{font:800 .84rem var(--head);color:var(--on-accent)}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0;overflow:hidden}
+.brand-name{font:700 .93rem var(--head);color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:.68rem;font-weight:700;color:var(--accent-txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.top-actions{display:flex;align-items:center;gap:.35rem;flex:none}
+.nav-pill{
+  display:inline-flex;align-items:center;gap:.24rem;
+  padding:.35rem .64rem;border-radius:var(--pill-radius,999px);text-decoration:none;
+  border:1px solid var(--nav-border);
+  background:var(--nav-bg);color:var(--nav-txt);
+  font:600 .76rem var(--sans);white-space:nowrap;
+  transition:background .2s ease,transform .18s ease,border-color .2s ease;
+}
+.nav-pill:hover{background:var(--nav-hover);transform:translateY(-1px)}
+.nav-pill svg{width:13px;height:13px;flex:none}
+@media(max-width:24rem){
+  .nav-pill span{display:none}
+  .nav-pill{padding:.42rem .5rem}
+}
 
 /* Main Wrapper */
-.wrap{width:100%;max-width:62rem;margin:0 auto;padding:1.25rem .95rem 2.2rem;flex:1}
+.wrap{
+  width:100%;max-width:60rem;margin:0 auto;min-width:0;
+  padding:.76rem .72rem 2rem;flex:1;
+}
+.wrap > section{width:100%;max-width:100%;min-width:0}
+@media(min-width:44rem){.wrap{padding:1.28rem 1.15rem 2.5rem}}
 
-/* Hero Header */
-.hero{text-align:center;margin-bottom:1.15rem}
-.badge{
-  display:inline-flex;align-items:center;gap:.35rem;
-  padding:.28rem .92rem;margin-bottom:.65rem;border-radius:999px;
-  font:700 .78rem/1.2 var(--sans);color:var(--navy);
-  background:linear-gradient(180deg,#ffe48a,var(--gold));
-  box-shadow:0 0 18px rgba(255,200,61,.45),0 4px 12px rgba(0,0,0,.22);
+/* Hero / Banner */
+.hero-card{
+  position:relative;overflow:hidden;width:100%;max-width:100%;
+  border-radius:var(--card-radius,22px);padding:1.05rem .98rem;margin-bottom:.86rem;
+  background:var(--hero-bg);
+  -webkit-backdrop-filter:blur(24px) saturate(185%);
+  backdrop-filter:blur(24px) saturate(185%);
+  border:1px solid var(--hero-border);
+  border-top:var(--hero-top-border);
+  box-shadow:var(--hero-shadow);
+  color:var(--hero-txt);
 }
-h1{
-  font:800 clamp(1.55rem,5.4vw,2.25rem)/1.25 var(--head);
-  color:var(--gold2);margin-bottom:.32rem;
+.hero-card::before{
+  content:"";position:absolute;inset:-40% -20%;pointer-events:none;
+  background:linear-gradient(115deg,transparent 34%,rgba(255,255,255,0.16) 49%,var(--sheen-tint) 54%,transparent 68%);
+  transform:translateX(-95%);
+  animation:glassSheen 9.5s ease-in-out infinite;
 }
-.sub{color:#d5dfff;font-size:.94rem;max-width:38rem;margin:0 auto}
-.disclaimer-note{
-  display:inline-block;margin-top:.65rem;padding:.35rem .85rem;border-radius:10px;
-  background:rgba(255,255,255,.07);border:1px solid rgba(255,200,61,.25);
-  color:#cbd5f5;font-size:.78rem;
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.28rem;
+  padding:.22rem .72rem;border-radius:999px;margin-bottom:.46rem;
+  font:700 .72rem/1.2 var(--sans);
+  color:var(--hero-tag-txt);background:var(--hero-tag-bg);
+  border:1px solid var(--hero-tag-border);
+}
+.hero-card h1{
+  font:800 clamp(1.24rem,4.8vw,1.8rem)/1.24 var(--head);
+  color:var(--hero-h1);margin-bottom:.22rem;
+}
+.hero-card p{
+  font-size:.85rem;line-height:1.45;color:var(--hero-sub);max-width:38rem;
 }
 
-/* Setup Panel */
-.panel{
-  background:linear-gradient(165deg,rgba(255,255,255,.11),rgba(255,255,255,.04));
-  border:1px solid rgba(255,255,255,.2);
-  border-top:4px solid var(--gold);
-  border-radius:22px;padding:1.25rem 1.1rem;
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  box-shadow:0 16px 40px rgba(0,0,0,.28);
+/* Setup Cards */
+.step-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:.78rem;width:100%}
+.step-card{
+  position:relative;min-width:0;width:100%;max-width:100%;overflow:hidden;
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:var(--card-radius,20px);padding:.92rem .85rem;
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  backdrop-filter:blur(22px) saturate(180%);
+  box-shadow:var(--card-shadow);
 }
-.form-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+@media(min-width:44rem){.step-card{padding:1.08rem 1.15rem}}
+
+.step-head{
+  display:flex;align-items:center;justify-content:space-between;gap:.45rem;
+  margin-bottom:.68rem;flex-wrap:wrap;
+}
+.step-title-wrap{display:flex;align-items:center;gap:.48rem;min-width:0}
+.step-num{
+  width:1.58rem;height:1.58rem;border-radius:8px;flex:none;
+  display:grid;place-items:center;font:800 .78rem var(--head);
+  background:var(--accent-grad);color:var(--on-accent);
+}
+.step-title{font:700 .91rem var(--head);color:var(--heading-txt)}
+.step-pill{
+  font:600 .71rem var(--sans);padding:.16rem .56rem;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent-txt);
+  border:1px solid var(--accent-border);white-space:nowrap;
+}
+.step-pill.muted{
+  background:var(--muted-bg);color:var(--txt-muted);border-color:var(--line);
+}
+
+/* Compact Liquid Glass Picker Trigger (Exam & Subject) */
+.exam-picker-btn{
+  position:relative;overflow:hidden;
+  width:100%;max-width:100%;min-width:0;cursor:pointer;text-align:left;
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.74rem .8rem;border-radius:var(--picker-radius,16px);
+  background:var(--picker-bg);
+  -webkit-backdrop-filter:blur(18px) saturate(175%);
+  backdrop-filter:blur(18px) saturate(175%);
+  border:1.5px solid var(--picker-border);
+  color:var(--txt);
+  box-shadow:var(--picker-shadow);
+  transition:border-color .22s ease,background .22s ease,transform .22s cubic-bezier(.22,1.16,.36,1),box-shadow .22s ease;
+}
+.exam-picker-btn::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 26%,rgba(255,255,255,0.24) 48%,var(--sheen-tint) 54%,transparent 74%);
+  transform:translateX(-125%);opacity:0;
+}
+.exam-picker-btn:hover{border-color:var(--accent);background:var(--picker-hover)}
+.exam-picker-btn:active{transform:scale(.98)}
+.exam-picker-btn.pop-flash{animation:triggerFlipPop .82s cubic-bezier(.16,1,.3,1)}
+.exam-picker-btn.pop-flash::after{opacity:1;animation:liquidSweep 1.05s ease-out forwards}
+
+.ep-left{display:flex;align-items:center;gap:.6rem;min-width:0;flex:1}
+.ep-ico{
+  width:2.35rem;height:2.35rem;border-radius:12px;flex:none;
+  display:grid;place-items:center;font-size:1.18rem;
+  background:var(--ico-box-bg);border:1px solid var(--ico-box-border);
+  box-shadow:var(--ico-box-shadow);
+}
+.ep-txt{min-width:0;flex:1;line-height:1.24}
+.ep-name{
+  display:block;font:700 .95rem var(--head);color:var(--txt);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.ep-sub{
+  display:block;font-size:.73rem;color:var(--txt-soft);margin-top:.06rem;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.ep-change{
+  flex:none;display:inline-flex;align-items:center;gap:.22rem;
+  padding:.35rem .68rem;border-radius:999px;
+  background:var(--accent-grad);color:var(--on-accent);
+  font:700 .74rem var(--sans);white-space:nowrap;
+  box-shadow:0 4px 12px var(--accent-glow);
+}
+
+/* =========================================================
+   SLOW, SILKY-SMOOTH LIQUID GLASS POPUPS & 3D SWIRL MOTION
+   ========================================================= */
+.picker-backdrop{
+  position:fixed;inset:0;z-index:90;
+  background:var(--backdrop-bg);
+  -webkit-backdrop-filter:blur(14px) saturate(145%);
+  backdrop-filter:blur(14px) saturate(145%);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .65s cubic-bezier(.22,1,.36,1),visibility .65s ease;
+}
+.picker-backdrop.show{opacity:1;visibility:visible;pointer-events:auto}
+
+.exam-sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:95;
+  width:100%;max-width:100%;max-height:83dvh;
+  overflow-y:auto;overflow-x:clip;
+  background:var(--sheet-bg);
+  -webkit-backdrop-filter:blur(32px) saturate(195%);
+  backdrop-filter:blur(32px) saturate(195%);
+  border-top:1.5px solid var(--sheet-rim-top);
+  border-left:1px solid var(--sheet-rim-side);
+  border-right:1px solid var(--sheet-rim-side);
+  border-radius:30px 30px 0 0;
+  padding:.74rem .94rem calc(1.25rem + env(safe-area-inset-bottom));
+  box-shadow:var(--sheet-shadow);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:perspective(1100px) translateY(96%) scale(0.90) rotateX(16deg);
+  transform-origin:50% 100%;
+  will-change:transform,opacity;
+  transition:
+    transform .88s cubic-bezier(.16,1,.3,1),
+    opacity .62s ease,
+    visibility .68s ease;
+}
+.exam-sheet::before{
+  content:"";position:absolute;top:0;left:-65%;width:58%;height:100%;
+  pointer-events:none;z-index:0;
+  background:linear-gradient(108deg,transparent 0%,rgba(255,255,255,0.2) 46%,var(--sheen-tint) 54%,transparent 100%);
+  transform:skewX(-18deg);opacity:0;
+}
+.exam-sheet.open{
+  opacity:1;visibility:visible;pointer-events:auto;
+  transform:perspective(1100px) translateY(0) scale(1) rotateX(0deg);
+}
+.exam-sheet.open.anim-run::before{
+  opacity:1;
+  animation:popupLiquidSheen 1.85s cubic-bezier(.22,1,.36,1) .18s forwards;
+}
+.exam-sheet > *{position:relative;z-index:1}
+
 @media(min-width:44rem){
-  .form-grid{grid-template-columns:1fr 1fr;gap:1.1rem 1.25rem}
-  .span-2{grid-column:1 / -1}
-}
-.field label{
-  display:flex;align-items:center;gap:.35rem;
-  font:700 .88rem var(--sans);color:var(--gold2);margin-bottom:.42rem;
-}
-.field select,.field input[type="text"]{
-  width:100%;padding:.68rem .85rem;border-radius:13px;
-  border:1.5px solid rgba(255,255,255,.22);
-  background:rgba(6,13,54,.72);color:#fff;
-  font-size:.95rem;font-weight:500;
-  transition:border-color .18s ease,box-shadow .18s ease;
-}
-.field select option{background:#0a1450;color:#fff}
-.field select:focus,.field input[type="text"]:focus{
-  outline:none;border-color:var(--gold);
-  box-shadow:0 0 0 3px rgba(255,200,61,.2);
-}
-.field input::placeholder{color:#9ca8d6}
-
-/* Topic suggestion chips */
-.suggest-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
-.s-chip{
-  cursor:pointer;border:1px solid rgba(255,255,255,.22);
-  background:rgba(255,255,255,.07);color:#dbe4ff;
-  padding:.24rem .62rem;border-radius:999px;font-size:.75rem;font-weight:500;
-  transition:background .15s ease,border-color .15s ease,color .15s ease;
-}
-.s-chip:hover,.s-chip.active{
-  background:rgba(255,200,61,.22);border-color:var(--gold);color:#fff;
+  .exam-sheet{
+    left:50%;right:auto;bottom:auto;top:50%;
+    width:min(92vw,39rem);max-height:84dvh;
+    border:1.5px solid var(--sheet-rim-side);
+    border-top:2px solid var(--sheet-rim-top);
+    border-radius:28px;padding:1.22rem 1.28rem 1.35rem;
+    transform-origin:50% 50%;
+    transform:translate(-50%,-42%) perspective(1150px) rotateX(22deg) rotateY(-8deg) scale(0.82);
+  }
+  .exam-sheet.open{
+    transform:translate(-50%,-50%) perspective(1150px) rotateX(0deg) rotateY(0deg) scale(1);
+  }
 }
 
-/* Segmented Pill Groups */
-.pills{display:flex;flex-wrap:wrap;gap:.45rem}
-.pill-btn{
-  flex:1 1 auto;min-width:4.2rem;cursor:pointer;
-  padding:.52rem .75rem;border-radius:12px;
-  border:1.5px solid rgba(255,255,255,.2);
-  background:rgba(6,13,54,.55);color:#cfd8ff;
-  font:600 .86rem var(--sans);text-align:center;
-  transition:all .16s ease;
+.sheet-handle{
+  width:3.1rem;height:4.5px;border-radius:999px;
+  background:var(--handle-bg);margin:0 auto .74rem;
 }
-.pill-btn:hover{border-color:rgba(255,200,61,.55);color:#fff}
-.pill-btn[aria-pressed="true"]{
-  background:linear-gradient(180deg,#ffe07d,var(--gold));
-  border-color:var(--gold);color:var(--navy);font-weight:700;
-  box-shadow:0 4px 12px rgba(255,200,61,.3);
-}
+@media(min-width:44rem){.exam-sheet .sheet-handle{display:none}}
 
-/* Main CTA Button */
-.cta-wrap{margin-top:1.25rem;display:flex;flex-direction:column;gap:.65rem;align-items:center}
-.btn-primary{
-  width:100%;max-width:26rem;cursor:pointer;border:0;
-  padding:.88rem 1.4rem;border-radius:15px;
-  font:800 1.04rem var(--head);color:var(--navy);
-  background:linear-gradient(180deg,#ffe48a,var(--gold));
-  box-shadow:0 8px 24px rgba(255,200,61,.35);
-  transition:transform .14s ease,filter .15s ease;
-}
-.btn-primary:hover{filter:brightness(1.04);transform:translateY(-2px)}
-.btn-primary:active{transform:scale(.98)}
-.btn-primary:disabled{opacity:.65;cursor:not-allowed;transform:none}
-
-.error-box{
-  width:100%;margin-top:.85rem;padding:.78rem .95rem;border-radius:13px;
-  background:rgba(220,38,38,.18);border:1.5px solid rgba(248,113,113,.65);
-  color:#fecaca;font-size:.88rem;line-height:1.5;
-}
-.error-box strong{color:#fff}
-
-/* History Strip */
-.history-card{
-  margin-top:1.25rem;padding:1rem;border-radius:18px;
-  background:rgba(255,255,255,.06);border:1px solid rgba(255,200,61,.25);
-}
-.history-head{
+.sheet-head{
   display:flex;align-items:center;justify-content:space-between;gap:.5rem;
-  margin-bottom:.65rem;
+  margin-bottom:.86rem;padding-bottom:.54rem;
+  border-bottom:1px solid var(--sheet-divider);
 }
-.history-head h2{font:700 .92rem var(--head);color:var(--gold2)}
-.link-btn{
-  border:0;background:none;color:#b7c4f0;font-size:.78rem;
-  cursor:pointer;text-decoration:underline;
+.sheet-head h3{font:700 1.03rem var(--head);color:var(--sheet-title)}
+.exam-sheet.open.anim-run .sheet-head h3{
+  animation:kineticTitleIn 1.08s cubic-bezier(.16,1,.3,1) .08s both;
 }
-.link-btn:hover{color:#fff}
-.history-list{display:grid;gap:.5rem}
+.sheet-close{
+  border:1px solid var(--close-border);background:var(--close-bg);color:var(--sheet-txt);
+  width:2.05rem;height:2.05rem;border-radius:50%;cursor:pointer;
+  font-size:1.12rem;display:grid;place-items:center;
+  transition:transform .38s cubic-bezier(.22,1.2,.36,1),background .2s ease;
+}
+.sheet-close:hover{background:var(--accent-soft);transform:rotate(90deg) scale(1.06)}
+.sheet-close:active{transform:scale(.92)}
+
+.exam-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.52rem;width:100%;
+  perspective:950px;
+}
+@media(min-width:34rem){.exam-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.exam-tile,.subj-btn{
+  min-width:0;width:100%;cursor:pointer;text-align:left;
+  display:flex;align-items:center;gap:.48rem;
+  padding:.62rem .64rem;border-radius:15px;
+  border:1px solid var(--tile-border);
+  background:var(--tile-bg);
+  box-shadow:var(--tile-shadow);
+  color:var(--sheet-txt);
+  transition:transform .26s cubic-bezier(.22,1.16,.36,1),border-color .2s ease,background .2s ease,box-shadow .22s ease;
+}
+.exam-tile:hover,.subj-btn:hover{
+  border-color:var(--accent);background:var(--tile-hover);
+  transform:translateY(-2px) scale(1.015);
+}
+.exam-tile:active,.subj-btn:active{transform:scale(.96)}
+
+/* Slow Graceful Wave Swirl Animation for Tiles & Icons */
+.exam-sheet.open.anim-run .exam-tile,
+.exam-sheet.open.anim-run .subj-btn{
+  animation:kineticTileIn .95s cubic-bezier(.16,1,.3,1) both;
+  animation-delay:calc(160ms + var(--i,0) * 75ms);
+}
+
+.ex-ico,.subj-ico{
+  width:1.9rem;height:1.9rem;border-radius:10px;flex:none;
+  display:grid;place-items:center;font-size:1.02rem;line-height:1;
+  background:var(--tile-ico-bg);border:1px solid var(--tile-ico-border);
+}
+.exam-sheet.open.anim-run .ex-ico,
+.exam-sheet.open.anim-run .subj-ico{
+  animation:iconSwirlIn 1.15s cubic-bezier(.16,1,.3,1) both;
+  animation-delay:calc(210ms + var(--i,0) * 75ms);
+}
+.ex-txt{min-width:0;flex:1;line-height:1.2}
+.ex-name{display:block;font:700 .81rem var(--sans);color:var(--sheet-txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-sub{display:block;font-size:.66rem;color:var(--sheet-sub);margin-top:.06rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.subj-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;width:100%;
+  perspective:950px;
+}
+@media(min-width:44rem){.subj-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.subj-btn{font:600 .82rem/1.28 var(--sans)}
+.subj-lbl{flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+.exam-tile[aria-pressed="true"],.subj-btn[aria-pressed="true"]{
+  background:var(--accent-grad);border-color:var(--accent-active-border);color:var(--on-accent);
+  font-weight:700;box-shadow:0 8px 22px var(--accent-glow);
+}
+.exam-tile[aria-pressed="true"] .ex-ico,.subj-btn[aria-pressed="true"] .subj-ico{
+  background:var(--on-accent-ico-bg);border-color:var(--on-accent-ico-border);
+}
+.exam-tile[aria-pressed="true"] .ex-name{color:var(--on-accent)}
+.exam-tile[aria-pressed="true"] .ex-sub{color:var(--on-accent-sub);font-weight:600}
+
+/* Topic Zone */
+.topic-zone{
+  margin-top:.82rem;padding-top:.76rem;
+  border-top:1px dashed var(--line-strong);width:100%;min-width:0;
+}
+.topic-label-row{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-bottom:.38rem;flex-wrap:wrap}
+.topic-label-row label{font:700 .8rem var(--sans);color:var(--heading-txt)}
+.topic-hint{font-size:.7rem;color:var(--txt-muted)}
+
+.input-box{position:relative;width:100%;max-width:100%;min-width:0}
+.input-box input{
+  display:block;width:100%;max-width:100%;min-width:0;
+  padding:.62rem 2.2rem .62rem .8rem;border-radius:12px;
+  border:1.5px solid var(--input-border);
+  background:var(--input-bg);color:var(--txt);
+  font-size:16px;font-weight:500;line-height:1.35;
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.input-box input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.input-box input::placeholder{color:var(--txt-muted);font-size:.88rem}
+.inp-clear{
+  position:absolute;right:.48rem;top:50%;transform:translateY(-50%);
+  width:1.6rem;height:1.6rem;border:0;border-radius:50%;
+  background:var(--muted-bg);color:var(--txt);cursor:pointer;
+  display:grid;place-items:center;font-size:.95rem;line-height:1;
+}
+.suggest-row{display:flex;flex-wrap:wrap;gap:.36rem;margin-top:.54rem;width:100%}
+.s-chip{
+  cursor:pointer;border:1px solid var(--chip-border);
+  background:var(--chip-bg);color:var(--chip-txt);
+  padding:.26rem .64rem;border-radius:999px;font:500 .76rem var(--sans);
+  max-width:100%;transition:all .18s ease;
+}
+.s-chip:hover{border-color:var(--accent);color:var(--txt)}
+.s-chip.active{background:var(--accent-grad);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.s-chip.chip-anim{
+  animation:chipPopIn .72s cubic-bezier(.16,1,.3,1) both;
+  animation-delay:calc(var(--i,0) * 55ms);
+}
+
+/* Settings Controls */
+.settings-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:.85rem;width:100%}
+@media(min-width:44rem){.settings-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}}
+.field{min-width:0;width:100%;max-width:100%}
+.field label{display:block;font:700 .8rem var(--sans);color:var(--heading-txt);margin-bottom:.34rem}
+
+.seg-track{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.24rem;
+  width:100%;padding:.24rem;border-radius:13px;
+  background:var(--input-bg);border:1px solid var(--line);
+}
+.seg-btn{
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  cursor:pointer;border:0;border-radius:10px;padding:.48rem .25rem;
+  background:transparent;color:var(--txt-soft);
+  font:600 .83rem var(--sans);text-align:center;transition:all .2s ease;
+}
+.seg-btn[aria-pressed="true"]{
+  background:var(--accent-grad);color:var(--on-accent);font-weight:700;
+  box-shadow:0 3px 10px var(--accent-glow);
+}
+
+.diff-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.32rem;width:100%}
+@media(max-width:22rem){.diff-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.diff-btn{
+  min-width:0;overflow:hidden;white-space:nowrap;
+  cursor:pointer;border:1.5px solid var(--input-border);border-radius:11px;
+  padding:.48rem .14rem;background:var(--input-bg);color:var(--txt-soft);
+  font:600 .76rem var(--sans);display:flex;align-items:center;justify-content:center;gap:.2rem;
+  transition:all .18s ease;
+}
+.diff-dot{width:7px;height:7px;border-radius:50%;flex:none}
+.diff-btn[data-val="easy"] .diff-dot{background:#22c55e}
+.diff-btn[data-val="medium"] .diff-dot{background:#f59e0b}
+.diff-btn[data-val="hard"] .diff-dot{background:#ef4444}
+.diff-btn[data-val="mixed"] .diff-dot{background:#38bdf8}
+.diff-btn[aria-pressed="true"]{
+  border-color:var(--accent);background:var(--accent-soft);color:var(--accent-txt);font-weight:700;
+}
+
+.count-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.44rem;width:100%}
+.cnt-btn{
+  min-width:0;cursor:pointer;border:1.5px solid var(--input-border);border-radius:13px;
+  padding:.52rem .3rem;background:var(--input-bg);color:var(--txt);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;
+  transition:all .18s ease;
+}
+.cnt-btn b{font:800 1.18rem var(--head)}
+.cnt-btn span{font-size:.67rem;color:var(--txt-muted);font-weight:600;margin-top:.1rem}
+.cnt-btn[aria-pressed="true"]{
+  background:var(--accent-grad);border-color:var(--accent);color:var(--on-accent);
+  box-shadow:0 5px 14px var(--accent-glow);
+}
+.cnt-btn[aria-pressed="true"] span{color:var(--on-accent-sub)}
+
+.two-col-tight{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;width:100%}
+.select-wrap{position:relative;width:100%;max-width:100%;min-width:0}
+.select-wrap::after{
+  content:"";position:absolute;right:.78rem;top:50%;width:.44rem;height:.44rem;
+  border-right:2px solid var(--accent-txt);border-bottom:2px solid var(--accent-txt);
+  transform:translateY(-65%) rotate(45deg);pointer-events:none;
+}
+.field select{
+  display:block;width:100%;max-width:100%;min-width:0;
+  appearance:none;-webkit-appearance:none;
+  padding:.6rem 1.85rem .6rem .75rem;border-radius:12px;
+  border:1.5px solid var(--input-border);
+  background:var(--input-bg);color:var(--txt);
+  font-size:16px;font-weight:500;line-height:1.3;cursor:pointer;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.field select option{background:var(--option-bg);color:var(--option-txt)}
+.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+
+/* Info & Error */
+.info-strip{
+  display:flex;align-items:flex-start;gap:.42rem;margin-top:.8rem;
+  padding:.58rem .76rem;border-radius:12px;
+  background:var(--info-bg);border:1px solid var(--info-border);
+  color:var(--txt-soft);font-size:.76rem;line-height:1.42;
+}
+.error-box{
+  margin-top:.8rem;padding:.76rem .88rem;border-radius:13px;
+  background:var(--err-bg);border:1.5px solid var(--err-border);
+  color:var(--err-txt);font-size:.86rem;line-height:1.48;font-weight:500;
+}
+
+/* Sticky Mobile Launch Dock */
+.start-dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:45;width:100%;max-width:100%;
+  padding:.56rem .75rem calc(.62rem + env(safe-area-inset-bottom));
+  background:var(--dock-bg);
+  -webkit-backdrop-filter:blur(24px) saturate(185%);
+  backdrop-filter:blur(24px) saturate(185%);
+  border-top:1px solid var(--dock-border);
+  box-shadow:var(--dock-shadow);
+}
+.dock-inner{width:100%;max-width:34rem;margin:0 auto;display:flex;flex-direction:column;gap:.36rem}
+.dock-summary{font:600 .74rem var(--sans);color:var(--txt-soft);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock-summary b{color:var(--accent-txt)}
+@media(min-width:44rem){
+  .start-dock{position:static;background:transparent;border:0;box-shadow:none;padding:1rem 0 0;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+.btn-start{
+  position:relative;overflow:hidden;width:100%;cursor:pointer;border:0;
+  padding:.86rem 1.15rem;border-radius:var(--cta-radius,16px);
+  background:var(--cta-grad);color:var(--on-cta);
+  font:800 1rem var(--head);
+  display:flex;align-items:center;justify-content:center;gap:.42rem;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.55),0 10px 28px var(--cta-glow);
+  transition:transform .2s cubic-bezier(.22,1.2,.36,1),filter .18s ease;
+}
+.btn-start::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,0.4) 50%,transparent 70%);
+  transform:translateX(-115%);animation:glassSheen 6.5s ease-in-out infinite;
+}
+.btn-start:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.btn-start:active{transform:scale(.98)}
+.btn-start:disabled{opacity:.65;cursor:not-allowed;transform:none}
+
+/* Recent History */
+.history-card{
+  width:100%;max-width:100%;min-width:0;margin-top:.95rem;padding:.9rem .84rem;
+  border-radius:18px;background:var(--card-bg);border:1px solid var(--card-border);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+}
+.history-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+.history-head h2{font:700 .88rem var(--head);color:var(--heading-txt)}
+.link-btn{border:0;background:none;color:var(--txt-muted);font:600 .76rem var(--sans);cursor:pointer;text-decoration:underline}
+.history-list{display:grid;grid-template-columns:minmax(0,1fr);gap:.46rem}
 .h-row{
-  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
-  padding:.58rem .78rem;border-radius:12px;
-  background:rgba(6,13,54,.55);border:1px solid rgba(255,255,255,.12);
-  font-size:.83rem;
+  min-width:0;max-width:100%;display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.58rem .74rem;border-radius:12px;background:var(--input-bg);border:1px solid var(--line);
 }
 .h-meta{min-width:0}
-.h-title{font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.h-sub{font-size:.74rem;color:#b7c4f0}
-.h-score{
-  flex:none;padding:.24rem .62rem;border-radius:999px;
-  font:700 .76rem var(--head);background:rgba(255,200,61,.16);color:var(--gold2);
-}
+.h-title{font:600 .84rem var(--sans);color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h-sub{font-size:.73rem;color:var(--txt-muted)}
+.h-score{flex:none;padding:.22rem .58rem;border-radius:999px;font:700 .75rem var(--head);background:var(--accent-soft);color:var(--accent-txt)}
 
 /* Loading View */
-.loader-box{
-  max-width:30rem;margin:2rem auto;text-align:center;
-  padding:2.2rem 1.4rem;border-radius:22px;
-  background:linear-gradient(165deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
-  border:1px solid rgba(255,200,61,.35);
+.loader-card{
+  max-width:25rem;margin:1.8rem auto;text-align:center;padding:2rem 1.25rem;border-radius:24px;
+  background:var(--card-bg);border:1px solid var(--card-border);
+  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  box-shadow:var(--card-shadow);
 }
-.spinner{
-  width:3.6rem;height:3.6rem;margin:0 auto 1.1rem;border-radius:50%;
-  border:4px solid rgba(255,200,61,.2);border-top-color:var(--gold);
-  animation:spin .85s linear infinite;
+.loader-orb{
+  width:4.3rem;height:4.3rem;margin:0 auto 1.1rem;display:grid;place-items:center;border-radius:22px;
+  background:var(--accent-grad);color:var(--on-accent);font-size:1.85rem;
+  box-shadow:0 10px 26px var(--accent-glow);
+  animation:floatOrb 2.2s ease-in-out infinite alternate;
 }
-@keyframes spin{to{transform:rotate(360deg)}}
-.loader-box h2{font:700 1.18rem var(--head);color:var(--gold2);margin-bottom:.35rem}
-.loader-box p{color:#d5dfff;font-size:.9rem}
-.loader-step{
-  margin-top:.9rem;font-size:.82rem;color:#ffd45e;font-weight:600;
-  min-height:1.4em;
+@keyframes floatOrb{to{transform:translateY(-6px) scale(1.04)}}
+.loader-card h2{font:700 1.16rem var(--head);color:var(--heading-txt);margin-bottom:.28rem}
+.loader-meta{
+  display:inline-block;padding:.24rem .72rem;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent-txt);border:1px solid var(--accent-border);
+  font:600 .78rem var(--sans);margin-bottom:1.05rem;max-width:100%;overflow-wrap:anywhere;
 }
+.shimmer-bar{width:100%;height:7px;border-radius:999px;overflow:hidden;background:var(--muted-bg);margin-bottom:.82rem}
+.shimmer-bar i{display:block;height:100%;width:45%;border-radius:999px;background:var(--accent-grad);animation:indet 1.8s ease-in-out infinite}
+@keyframes indet{0%{transform:translateX(-110%)}100%{transform:translateX(240%)}}
+.loader-step{font:600 .86rem var(--sans);color:var(--txt-soft);min-height:1.4em}
+.loader-sec{margin-top:.38rem;font:700 .76rem var(--head);color:var(--accent-txt)}
 
-/* Live Test View */
-.test-top{
-  position:sticky;top:3.35rem;z-index:25;
-  display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;
-  padding:.68rem .9rem;margin-bottom:.85rem;border-radius:16px;
-  background:rgba(10,20,80,.94);
-  border:1.5px solid rgba(255,200,61,.4);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  box-shadow:0 8px 24px rgba(0,0,0,.35);
+/* Live Test Screen */
+.test-bar{
+  position:sticky;top:3.2rem;z-index:35;width:100%;max-width:100%;
+  background:var(--topbar-bg);border:1.5px solid var(--accent-border);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-radius:16px;padding:.54rem .68rem;margin-bottom:.52rem;
+  box-shadow:var(--card-shadow);
 }
-.t-title-wrap{min-width:0;flex:1}
-.t-title{font:700 .92rem/1.25 var(--head);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.t-count{font-size:.76rem;color:#cbd5f5;font-weight:600}
-.t-right{display:flex;align-items:center;gap:.5rem;flex:none}
-.timer{
-  display:inline-flex;align-items:center;gap:.32rem;
-  padding:.34rem .72rem;border-radius:999px;
-  font:800 .92rem var(--head);color:var(--gold2);
-  background:rgba(255,200,61,.14);border:1px solid rgba(255,200,61,.45);
-  min-width:5.2rem;justify-content:center;
+.tb-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.tb-left{min-width:0;flex:1}
+.tb-title{font:700 .84rem/1.2 var(--head);color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-sub{font:600 .73rem var(--sans);color:var(--txt-soft)}
+.tb-right{display:flex;align-items:center;gap:.38rem;flex:none}
+.timer-pill{
+  display:inline-flex;align-items:center;gap:.22rem;padding:.3rem .62rem;border-radius:999px;
+  font:800 .83rem var(--head);min-width:4.5rem;justify-content:center;
+  background:var(--accent-soft);color:var(--accent-txt);border:1px solid var(--accent-border);
 }
-.timer.warn{color:#fde68a;border-color:#f59e0b;background:rgba(245,158,11,.2)}
-.timer.danger{color:#fecaca;border-color:#ef4444;background:rgba(220,38,38,.32);animation:pulse 1s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.04)}}
-.btn-submit-top{
-  cursor:pointer;border:0;padding:.42rem .82rem;border-radius:999px;
-  background:linear-gradient(180deg,#4ade80,#16a34a);color:#042a12;
-  font:700 .8rem var(--sans);
-}
+.timer-pill.warn{background:rgba(245,158,11,0.2);color:#d97706;border-color:#f59e0b}
+.timer-pill.danger{background:rgba(220,38,38,0.22);color:#ef4444;border-color:#ef4444;animation:pulseTimer 1.2s ease-in-out infinite}
+@keyframes pulseTimer{50%{transform:scale(1.04)}}
+.btn-finish-mini{cursor:pointer;border:0;padding:.35rem .72rem;border-radius:999px;background:#16a34a;color:#fff;font:700 .76rem var(--sans)}
+.prog-rail{height:5px;border-radius:999px;background:var(--muted-bg);overflow:hidden;margin-top:.48rem}
+.prog-bar{height:100%;width:0%;border-radius:999px;background:var(--accent-grad);transition:width .3s ease}
 
-.prog-track{
-  width:100%;height:6px;border-radius:999px;
-  background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:.9rem;
+.jump-strip{width:100%;max-width:100%;display:flex;gap:.34rem;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:.18rem .08rem .5rem;margin-bottom:.2rem}
+.jump-strip::-webkit-scrollbar{display:none}
+@media(min-width:56rem){.jump-strip{display:none}}
+.j-dot{
+  flex:none;width:2.02rem;height:2.02rem;border-radius:10px;cursor:pointer;
+  border:1.5px solid var(--input-border);background:var(--input-bg);color:var(--txt);
+  font:700 .79rem var(--head);display:grid;place-items:center;transition:transform .16s ease,background .18s ease;
 }
-.prog-fill{
-  height:100%;width:0%;border-radius:999px;
-  background:linear-gradient(90deg,var(--gold),#ff8c1a);
-  transition:width .25s ease;
-}
+.j-dot.ans{background:#16a34a;border-color:#22c55e;color:#fff}
+.j-dot.rev{background:#7c3aed;border-color:#a78bfa;color:#fff}
+.j-dot.ans.rev{box-shadow:inset 0 0 0 2.5px #4ade80}
+.j-dot.cur{border-color:var(--accent);box-shadow:0 0 0 2.5px var(--accent-soft);transform:scale(1.06);font-weight:800}
 
-.test-layout{display:grid;grid-template-columns:1fr;gap:1rem}
-@media(min-width:52rem){
-  .test-layout{grid-template-columns:1fr 16.5rem;align-items:start}
-}
+.test-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;width:100%}
+@media(min-width:56rem){.test-layout{grid-template-columns:minmax(0,1fr) 17rem;align-items:start}}
 
-/* Question Card */
+/* Question Paper Card */
 .q-card{
-  background:linear-gradient(180deg,#fffdf8,var(--cream));
-  color:var(--ink);border-radius:20px;padding:1.2rem 1.05rem;
-  border-top:5px solid var(--gold);
-  box-shadow:0 14px 36px rgba(0,0,0,.35);
+  min-width:0;width:100%;max-width:100%;
+  background:var(--paper-bg);color:var(--paper-ink);
+  border-radius:20px;padding:1.05rem .9rem 1rem;
+  border:1px solid var(--paper-border);
+  border-top:5px solid var(--accent);
+  box-shadow:var(--paper-shadow);
 }
-.q-head{
-  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
-  margin-bottom:.75rem;padding-bottom:.55rem;border-bottom:1px solid #eadfc4;
-  flex-wrap:wrap;
+@media(min-width:44rem){.q-card{padding:1.38rem 1.42rem}}
+.q-card.q-swap{animation:qSwapIn .5s cubic-bezier(.16,1,.3,1)}
+.q-head{display:flex;align-items:center;justify-content:space-between;gap:.45rem;margin-bottom:.8rem;padding-bottom:.6rem;border-bottom:1px solid var(--paper-line)}
+.q-head-left{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;min-width:0}
+.q-num-pill{font:800 .77rem var(--head);padding:.2rem .58rem;border-radius:8px;background:var(--paper-badge-bg);color:#fff}
+.q-topic-pill{font:700 .73rem var(--sans);padding:.2rem .58rem;border-radius:999px;background:var(--paper-topic-bg);color:var(--paper-topic-txt)}
+.q-mark-btn{
+  flex:none;cursor:pointer;border:1.5px solid var(--paper-line);border-radius:10px;
+  padding:.28rem .58rem;background:var(--paper-opt-bg);color:var(--paper-ink);
+  font:600 .76rem var(--sans);display:inline-flex;align-items:center;gap:.22rem;
 }
-.q-num{font:800 .92rem var(--head);color:var(--navy)}
-.q-topic{
-  padding:.18rem .6rem;border-radius:999px;
-  font:700 .72rem var(--sans);color:#1e3a8a;background:#dbeafe;
-}
-.q-text{
-  font:600 1.06rem/1.62 var(--sans);color:#0b1440;
-  margin-bottom:1rem;white-space:pre-line;
-}
-.opts{display:grid;gap:.6rem}
+.q-mark-btn.marked{background:#f3e8ff;border-color:#7c3aed;color:#7c3aed;font-weight:700}
+.q-text{font:600 clamp(1.01rem,3.6vw,1.12rem)/1.65 var(--sans);color:var(--paper-ink);margin-bottom:1rem;white-space:pre-line;overflow-wrap:anywhere;word-break:break-word}
+.opts{display:grid;grid-template-columns:minmax(0,1fr);gap:.58rem;width:100%}
 .opt{
-  width:100%;text-align:left;cursor:pointer;
-  display:flex;align-items:flex-start;gap:.7rem;
-  padding:.75rem .85rem;border-radius:14px;
-  background:#fff;border:2px solid #dfd3b5;color:#111b4d;
-  font:500 .96rem/1.45 var(--sans);
-  transition:border-color .14s ease,background .14s ease,transform .1s ease;
+  min-width:0;width:100%;max-width:100%;text-align:left;cursor:pointer;
+  display:flex;align-items:flex-start;gap:.65rem;min-height:3.18rem;
+  padding:.74rem .84rem;border-radius:14px;
+  background:var(--paper-opt-bg);border:2px solid var(--paper-opt-border);color:var(--paper-ink);
+  font:500 .96rem/1.48 var(--sans);transition:border-color .16s ease,background .16s ease,transform .14s ease;
 }
-.opt:hover{border-color:#2563eb;background:#f8fbff}
-.opt:active{transform:scale(.99)}
+.opt:hover{border-color:var(--paper-sel-border);background:var(--paper-sel-bg)}
+.opt:active{transform:scale(.988)}
 .opt-key{
-  flex:none;width:1.75rem;height:1.75rem;border-radius:50%;
-  display:grid;place-items:center;font:800 .82rem var(--head);
-  background:#eef2ff;color:var(--navy);border:1.5px solid #c7d2fe;
+  flex:none;width:1.8rem;height:1.8rem;border-radius:50%;margin-top:.03rem;
+  display:grid;place-items:center;font:800 .8rem var(--head);
+  background:var(--paper-key-bg);color:var(--paper-key-txt);border:1.5px solid var(--paper-key-border);
+  transition:all .16s ease;
 }
-.opt.selected{
-  background:#eff6ff;border-color:#1d4ed8;
-  box-shadow:0 4px 14px rgba(29,78,216,.16);
-}
-.opt.selected .opt-key{
-  background:#1d4ed8;border-color:#1d4ed8;color:#fff;
-}
+.opt-txt{flex:1;min-width:0;padding-top:.08rem;overflow-wrap:anywhere;word-break:break-word}
+.opt.selected{background:var(--paper-sel-bg);border-color:var(--paper-sel-border);box-shadow:0 4px 14px var(--paper-sel-glow)}
+.opt.selected .opt-key{background:var(--paper-sel-border);border-color:var(--paper-sel-border);color:#fff}
 
-.q-actions{
-  display:flex;flex-wrap:wrap;gap:.55rem;justify-content:space-between;
-  margin-top:1.1rem;padding-top:.85rem;border-top:1px solid #eadfc4;
-}
-.q-actions-left,.q-actions-right{display:flex;gap:.5rem;flex-wrap:wrap}
-.btn-soft{
-  cursor:pointer;border:1.5px solid #cfc2a3;background:#fff;color:var(--ink);
-  padding:.52rem .85rem;border-radius:11px;font:600 .84rem var(--sans);
-  transition:background .15s ease;
-}
-.btn-soft:hover{background:#f5efe0}
-.btn-soft.marked{background:var(--purple-soft);border-color:var(--purple);color:var(--purple)}
-.btn-next{
-  cursor:pointer;border:0;padding:.56rem 1.15rem;border-radius:11px;
-  background:var(--navy);color:#fff;font:700 .86rem var(--sans);
-}
-.btn-next:hover{background:#16267c}
-.btn-next:disabled{opacity:.45;cursor:not-allowed}
+.q-foot-row{display:flex;align-items:center;justify-content:space-between;margin-top:.85rem;padding-top:.72rem;border-top:1px solid var(--paper-line);gap:.5rem}
+.btn-clear-txt{cursor:pointer;border:0;background:none;padding:.24rem .28rem;font:600 .8rem var(--sans);color:var(--paper-soft);text-decoration:underline}
+.btn-clear-txt:disabled{opacity:.38;cursor:not-allowed;text-decoration:none}
 
-/* Palette Side Card */
-.palette-card{
-  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
-  border-radius:18px;padding:.95rem;
+.desk-nav{display:none;gap:.55rem}
+@media(min-width:56rem){.desk-nav{display:flex}}
+.btn-nav-soft{cursor:pointer;border:1.5px solid var(--paper-opt-border);background:var(--paper-opt-bg);color:var(--paper-ink);padding:.55rem 1rem;border-radius:11px;font:700 .85rem var(--sans)}
+.btn-nav-soft:disabled{opacity:.4;cursor:not-allowed}
+.btn-nav-primary{cursor:pointer;border:0;background:var(--paper-badge-bg);color:#fff;padding:.55rem 1.2rem;border-radius:11px;font:700 .85rem var(--sans)}
+.btn-nav-primary.finish{background:#16a34a}
+
+/* Mobile Exam Dock */
+.exam-dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:48;width:100%;max-width:100%;
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.18fr);gap:.42rem;align-items:center;
+  padding:.58rem .68rem calc(.58rem + env(safe-area-inset-bottom));
+  background:var(--dock-bg);-webkit-backdrop-filter:blur(22px) saturate(185%);backdrop-filter:blur(22px) saturate(185%);
+  border-top:1px solid var(--dock-border);box-shadow:var(--dock-shadow);
 }
-.pal-head{
-  display:flex;align-items:center;justify-content:space-between;
-  font:700 .85rem var(--head);color:var(--gold2);margin-bottom:.65rem;
+@media(min-width:56rem){.exam-dock{display:none}}
+.dock-btn{min-width:0;white-space:nowrap;cursor:pointer;border-radius:13px;padding:.65rem .46rem;font:700 .84rem var(--sans);display:flex;align-items:center;justify-content:center;gap:.22rem;transition:transform .16s ease}
+.dock-btn:active{transform:scale(.96)}
+.dock-prev{border:1.5px solid var(--input-border);background:var(--input-bg);color:var(--txt)}
+.dock-prev:disabled{opacity:.38;cursor:not-allowed}
+.dock-pal{border:1.5px solid var(--accent-border);background:var(--accent-soft);color:var(--accent-txt);padding:.65rem .72rem;font:700 .81rem var(--head)}
+.dock-next{border:0;background:var(--cta-grad);color:var(--on-cta);box-shadow:0 6px 16px var(--cta-glow)}
+.dock-next.finish{background:linear-gradient(180deg,#4ade80,#16a34a);color:#042a12}
+
+/* Palette Sheet (Slow Liquid Glass Drawer) */
+.sheet-backdrop{
+  position:fixed;inset:0;z-index:75;background:var(--backdrop-bg);
+  -webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .58s ease,visibility .58s ease;
 }
-.pal-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.42rem}
+.sheet-backdrop.show{opacity:1;visibility:visible;pointer-events:auto}
+.palette-sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:80;max-height:80dvh;overflow-y:auto;overflow-x:clip;
+  background:var(--sheet-bg);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);
+  border-top:1.5px solid var(--sheet-rim-top);border-radius:28px 28px 0 0;
+  padding:.7rem 1rem calc(1.18rem + env(safe-area-inset-bottom));box-shadow:var(--sheet-shadow);
+  transform:perspective(1000px) translateY(104%) scale(0.92) rotateX(14deg);transform-origin:50% 100%;
+  transition:transform .82s cubic-bezier(.16,1,.3,1);
+}
+.palette-sheet.open{transform:perspective(1000px) translateY(0) scale(1) rotateX(0deg)}
+.palette-sheet.open .pal-head h3{animation:kineticTitleIn 1s cubic-bezier(.16,1,.3,1) .08s both}
+@media(min-width:56rem){
+  .sheet-backdrop{display:none!important}
+  .palette-sheet{
+    position:sticky;top:5.1rem;z-index:10;transform:none!important;max-height:none;overflow:visible;
+    background:var(--card-bg);border:1px solid var(--card-border);border-radius:18px;padding:1rem;box-shadow:var(--card-shadow);
+  }
+  .palette-sheet .sheet-handle,.palette-sheet .sheet-close{display:none!important}
+}
+.pal-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.72rem}
+.pal-head h3{font:700 .9rem var(--head);color:var(--sheet-title)}
+.pal-head-right{display:flex;align-items:center;gap:.45rem}
+.pal-badge{font:700 .75rem var(--head);padding:.18rem .56rem;border-radius:999px;background:var(--accent-soft);color:var(--accent-txt)}
+.pal-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.44rem}
 .pal-btn{
-  aspect-ratio:1;cursor:pointer;border-radius:10px;
-  border:1.5px solid rgba(255,255,255,.26);
-  background:rgba(6,13,54,.6);color:#e5ebff;
-  font:700 .84rem var(--head);transition:transform .12s ease;
+  aspect-ratio:1;cursor:pointer;border-radius:10px;border:1.5px solid var(--tile-border);
+  background:var(--tile-bg);color:var(--sheet-txt);font:700 .85rem var(--head);transition:transform .14s ease;
 }
-.pal-btn:hover{transform:translateY(-1px)}
-.pal-btn.ans{background:var(--green);border-color:#4ade80;color:#fff}
-.pal-btn.rev{background:var(--purple);border-color:#c084fc;color:#fff}
+.pal-btn:active{transform:scale(.94)}
+.pal-btn.ans{background:#16a34a;border-color:#4ade80;color:#fff}
+.pal-btn.rev{background:#7c3aed;border-color:#c084fc;color:#fff}
 .pal-btn.ans.rev{box-shadow:inset 0 0 0 3px #4ade80}
-.pal-btn.cur{outline:2.5px solid var(--gold);outline-offset:1px}
-.pal-legend{
-  display:grid;grid-template-columns:1fr 1fr;gap:.38rem .5rem;
-  margin-top:.8rem;font-size:.73rem;color:#cbd5f5;
-}
-.leg{display:flex;align-items:center;gap:.35rem}
+.pal-btn.cur{outline:2.5px solid var(--accent);outline-offset:1.5px}
+.pal-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.42rem .58rem;margin-top:.85rem;padding-top:.72rem;border-top:1px solid var(--sheet-divider);font-size:.74rem;color:var(--sheet-sub)}
+.leg{display:flex;align-items:center;gap:.36rem}
 .dot{width:11px;height:11px;border-radius:3px;flex:none}
-.dot.d-ans{background:var(--green)}
-.dot.d-rev{background:var(--purple)}
-.dot.d-un{background:rgba(6,13,54,.7);border:1.5px solid rgba(255,255,255,.35)}
-.dot.d-cur{border:2px solid var(--gold);background:transparent}
-.pal-submit{
-  width:100%;margin-top:.85rem;cursor:pointer;border:0;
-  padding:.62rem .9rem;border-radius:12px;
-  background:linear-gradient(180deg,#ffe48a,var(--gold));
-  color:var(--navy);font:800 .88rem var(--head);
-}
+.dot.d-ans{background:#16a34a}
+.dot.d-rev{background:#7c3aed}
+.dot.d-un{background:var(--tile-bg);border:1.5px solid var(--tile-border)}
+.dot.d-cur{border:2px solid var(--accent);background:transparent}
+.pal-submit{width:100%;margin-top:.9rem;cursor:pointer;border:0;padding:.72rem 1rem;border-radius:12px;background:var(--cta-grad);color:var(--on-cta);font:800 .9rem var(--head)}
 
-/* Result View */
+/* Result Dashboard */
 .score-hero{
-  display:grid;grid-template-columns:1fr;gap:1.1rem;align-items:center;
-  padding:1.3rem 1.15rem;border-radius:22px;margin-bottom:1.1rem;
-  background:linear-gradient(165deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
-  border:1px solid rgba(255,200,61,.4);
+  width:100%;max-width:100%;min-width:0;overflow:hidden;border-radius:22px;padding:1.2rem 1rem;margin-bottom:.92rem;
+  background:var(--hero-bg);border:1px solid var(--hero-border);color:var(--hero-txt);
+  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:var(--hero-shadow);
+  display:grid;grid-template-columns:minmax(0,1fr);gap:.95rem;align-items:center;
 }
-@media(min-width:44rem){
-  .score-hero{grid-template-columns:auto 1fr;gap:1.5rem;padding:1.5rem}
-}
-.ring-wrap{display:flex;flex-direction:column;align-items:center;gap:.3rem}
-.ring{position:relative;width:8.5rem;height:8.5rem}
+@media(min-width:44rem){.score-hero{grid-template-columns:auto minmax(0,1fr);gap:1.5rem;padding:1.5rem}}
+.ring-wrap{display:flex;justify-content:center}
+.ring{position:relative;width:7.8rem;height:7.8rem}
 .ring svg{transform:rotate(-90deg);width:100%;height:100%}
-.ring-center{
-  position:absolute;inset:0;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;text-align:center;
-}
-.ring-pct{font:800 1.65rem/1.1 var(--head);color:var(--gold2)}
-.ring-lab{font-size:.72rem;color:#cbd5f5;font-weight:600}
-.score-info h2{font:800 1.32rem/1.25 var(--head);color:var(--gold2);margin-bottom:.22rem}
-.score-info p{color:#d5dfff;font-size:.88rem;margin-bottom:.75rem}
-.stat-row{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;
-}
-@media(max-width:34rem){.stat-row{grid-template-columns:repeat(2,1fr)}}
-.s-box{
-  padding:.58rem .45rem;border-radius:13px;text-align:center;
-  background:rgba(6,13,54,.6);border:1px solid rgba(255,255,255,.14);
-}
-.s-box b{display:block;font:800 1.15rem/1.2 var(--head)}
-.s-box span{font-size:.73rem;color:#cbd5f5}
-.s-box.ok b{color:#4ade80}
-.s-box.bad b{color:#f87171}
-.s-box.sk b{color:#cbd5e1}
-.s-box.tm b{color:var(--gold2)}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring-pct{font:800 1.58rem/1.1 var(--head);color:var(--hero-h1)}
+.ring-lab{font-size:.71rem;color:var(--hero-sub);font-weight:600}
+.score-info{text-align:center;min-width:0;max-width:100%}
+@media(min-width:44rem){.score-info{text-align:left}}
+.score-info h2{font:800 clamp(1.16rem,4vw,1.38rem)/1.25 var(--head);color:var(--hero-h1);margin-bottom:.24rem}
+.score-info p{font-size:.86rem;color:var(--hero-sub);margin-bottom:.82rem}
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.42rem;width:100%}
+@media(max-width:30rem){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.s-tile{padding:.55rem .38rem;border-radius:13px;text-align:center;background:var(--stat-bg);border:1px solid var(--stat-border)}
+.s-tile b{display:block;font:800 1.14rem/1.2 var(--head)}
+.s-tile span{font-size:.72rem;color:var(--hero-sub)}
+.s-tile.ok b{color:#4ade80}
+.s-tile.bad b{color:#fb7185}
+.s-tile.sk b{color:var(--hero-sub)}
+.s-tile.tm b{color:#fde047}
 
-/* Action row */
-.res-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.1rem}
-.btn-action{
-  flex:1 1 10.5rem;cursor:pointer;border:1.5px solid rgba(255,255,255,.24);
-  background:rgba(255,255,255,.09);color:#fff;
-  padding:.68rem .9rem;border-radius:13px;font:700 .86rem var(--sans);
-  text-align:center;transition:background .15s ease,transform .12s ease;
-}
-.btn-action:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
-.btn-action.gold{
-  background:linear-gradient(180deg,#ffe48a,var(--gold));
-  border-color:var(--gold);color:var(--navy);
-}
-.btn-action.wa{
-  background:#25d366;border-color:#25d366;color:#04361a;
-}
+.res-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-bottom:1rem;width:100%}
+@media(min-width:44rem){.res-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr)}}
+.btn-act{cursor:pointer;border:1.5px solid var(--card-border);border-radius:13px;padding:.72rem .72rem;background:var(--card-bg);color:var(--txt);font:700 .84rem var(--sans);text-align:center;transition:transform .14s ease}
+.btn-act:active{transform:scale(.97)}
+.btn-act.primary{border-color:transparent;background:var(--cta-grad);color:var(--on-cta)}
+.btn-act.wa{grid-column:1 / -1;border-color:#22c55e;background:#16a34a;color:#fff}
+@media(min-width:44rem){.btn-act.wa{grid-column:auto}}
 
-/* Topic Report Card */
-.report-card{
-  padding:1.1rem;border-radius:18px;margin-bottom:1.15rem;
-  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
-}
-.report-card h3{font:700 1.02rem var(--head);color:var(--gold2);margin-bottom:.75rem}
-.topic-item{
-  margin-bottom:.68rem;padding:.65rem .78rem;border-radius:12px;
-  background:rgba(6,13,54,.55);border:1px solid rgba(255,255,255,.12);
-}
+.report-card{width:100%;max-width:100%;min-width:0;background:var(--card-bg);border:1px solid var(--card-border);border-radius:18px;padding:.98rem .88rem;margin-bottom:1rem}
+.report-card h3{font:700 .98rem var(--head);color:var(--heading-txt);margin-bottom:.72rem}
+.topic-item{margin-bottom:.6rem;padding:.65rem .76rem;border-radius:13px;background:var(--input-bg);border:1px solid var(--line)}
 .topic-item:last-child{margin-bottom:0}
-.topic-top{
-  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
-  margin-bottom:.38rem;flex-wrap:wrap;
-}
-.topic-name{font-weight:700;font-size:.9rem}
-.topic-tag{
-  padding:.14rem .55rem;border-radius:999px;font:700 .7rem var(--sans);
-}
-.t-weak{background:rgba(220,38,38,.28);color:#fecaca}
-.t-avg{background:rgba(245,158,11,.28);color:#fde68a}
-.t-good{background:rgba(22,163,74,.28);color:#bbf7d0}
-.t-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
-.t-fill{height:100%;border-radius:999px}
-.weak-cta-row{
-  display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.85rem;
-}
-.btn-weak{
-  cursor:pointer;border:1.5px solid #f87171;
-  background:rgba(220,38,38,.2);color:#fff;
-  padding:.48rem .85rem;border-radius:11px;font:700 .8rem var(--sans);
-}
-.btn-weak:hover{background:rgba(220,38,38,.36)}
+.topic-top{display:flex;align-items:center;justify-content:space-between;gap:.45rem;margin-bottom:.4rem;flex-wrap:wrap}
+.topic-name{font:700 .86rem var(--sans);color:var(--txt)}
+.topic-tag{padding:.14rem .54rem;border-radius:999px;font:700 .7rem var(--sans)}
+.t-weak{background:rgba(220,38,38,0.2);color:#ef4444}
+.t-avg{background:rgba(245,158,11,0.2);color:#d97706}
+.t-good{background:rgba(22,163,74,0.2);color:#16a34a}
+.t-bar{height:7px;border-radius:999px;background:var(--muted-bg);overflow:hidden}
+.t-fill{height:100%;border-radius:999px;transition:width .55s ease}
+.weak-cta-row{display:flex;flex-wrap:wrap;gap:.46rem;margin-top:.82rem}
+.btn-weak{cursor:pointer;border:1.5px solid var(--err-border);background:var(--err-bg);color:var(--err-txt);padding:.5rem .8rem;border-radius:11px;font:700 .79rem var(--sans)}
 
-/* Review Section */
-.rev-head{
-  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
-  flex-wrap:wrap;margin-bottom:.75rem;
-}
-.rev-head h3{font:700 1.05rem var(--head);color:var(--gold2)}
-.rev-tabs{display:flex;gap:.38rem;flex-wrap:wrap}
-.rev-tab{
-  cursor:pointer;border:1px solid rgba(255,255,255,.22);
-  background:rgba(255,255,255,.07);color:#dbe4ff;
-  padding:.3rem .72rem;border-radius:999px;font:600 .78rem var(--sans);
-}
-.rev-tab[aria-pressed="true"]{
-  background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700;
-}
-.rev-list{display:grid;gap:.8rem}
-.rev-card{
-  background:#fffdf8;color:var(--ink);border-radius:16px;padding:1rem;
-  border-left:5px solid #94a3b8;
-}
-.rev-card.ok{border-left-color:var(--green)}
-.rev-card.bad{border-left-color:var(--red)}
-.rev-meta{
-  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
-  font-size:.78rem;color:var(--soft);margin-bottom:.42rem;flex-wrap:wrap;
-}
-.rev-q{font:600 .98rem/1.5 var(--sans);color:#0b1440;margin-bottom:.65rem;white-space:pre-line}
-.rev-opts{display:grid;gap:.35rem;margin-bottom:.65rem}
-.rev-opt{
-  padding:.42rem .68rem;border-radius:9px;font-size:.86rem;
-  border:1px solid #e5dcc5;background:#fff;
-}
-.rev-opt.right{background:var(--green-soft);border-color:#22c55e;font-weight:700;color:#14532d}
-.rev-opt.wrong{background:var(--red-soft);border-color:#ef4444;color:#7f1d1d}
-.rev-exp{
-  padding:.58rem .75rem;border-radius:10px;
-  background:#eff6ff;border:1px solid #bfdbfe;
-  font-size:.84rem;color:#1e3a8a;line-height:1.5;
-}
+.rev-head{display:flex;flex-direction:column;gap:.5rem;margin-bottom:.72rem}
+@media(min-width:44rem){.rev-head{flex-direction:row;align-items:center;justify-content:space-between}}
+.rev-head h3{font:700 1.02rem var(--head);color:var(--heading-txt)}
+.rev-tabs{display:flex;flex-wrap:wrap;gap:.35rem;width:100%;max-width:100%}
+.rev-tab{cursor:pointer;border:1px solid var(--chip-border);background:var(--chip-bg);color:var(--chip-txt);padding:.34rem .7rem;border-radius:999px;font:600 .77rem var(--sans);white-space:nowrap}
+.rev-tab[aria-pressed="true"]{background:var(--accent-grad);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.rev-list{display:grid;grid-template-columns:minmax(0,1fr);gap:.72rem;width:100%}
+.rev-card{min-width:0;width:100%;max-width:100%;background:var(--paper-bg);color:var(--paper-ink);border:1px solid var(--paper-border);border-radius:16px;padding:.94rem .88rem;border-left:5px solid #94a3b8}
+.rev-card.ok{border-left-color:#16a34a}
+.rev-card.bad{border-left-color:#dc2626}
+.rev-meta{display:flex;align-items:center;justify-content:space-between;gap:.45rem;font-size:.77rem;color:var(--paper-soft);margin-bottom:.44rem;flex-wrap:wrap}
+.rev-q{font:600 .97rem/1.55 var(--sans);color:var(--paper-ink);margin-bottom:.65rem;white-space:pre-line;overflow-wrap:anywhere;word-break:break-word}
+.rev-opts{display:grid;grid-template-columns:minmax(0,1fr);gap:.36rem;margin-bottom:.68rem}
+.rev-opt{min-width:0;padding:.44rem .68rem;border-radius:10px;font-size:.86rem;line-height:1.42;border:1px solid var(--paper-line);background:var(--paper-opt-bg);color:var(--paper-ink);overflow-wrap:anywhere;word-break:break-word}
+.rev-opt.right{background:#dcfce7;border-color:#22c55e;font-weight:700;color:#14532d}
+.rev-opt.wrong{background:#fee2e2;border-color:#ef4444;font-weight:600;color:#7f1d1d}
+.rev-exp{padding:.58rem .74rem;border-radius:10px;background:var(--paper-topic-bg);border:1px solid var(--paper-key-border);font-size:.84rem;color:var(--paper-topic-txt);line-height:1.5;overflow-wrap:anywhere;word-break:break-word}
 
-/* Confirm Modal */
+/* Slow Liquid Glass Confirm Submit Modal */
 .modal-bg{
-  position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
-  padding:1rem;background:rgba(6,13,54,.78);
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;padding:1rem;
+  background:var(--backdrop-bg);-webkit-backdrop-filter:blur(14px) saturate(145%);backdrop-filter:blur(14px) saturate(145%);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .6s ease,visibility .6s ease;
 }
+.modal-bg.show{opacity:1;visibility:visible;pointer-events:auto}
 .modal{
-  width:min(100%,25rem);background:#fffdf8;color:var(--ink);
-  border-radius:20px;padding:1.25rem;border-top:5px solid var(--gold);
-  box-shadow:0 20px 50px rgba(0,0,0,.5);text-align:center;
+  position:relative;overflow:hidden;width:min(100%,24.5rem);color:var(--sheet-txt);
+  background:var(--sheet-bg);-webkit-backdrop-filter:blur(32px) saturate(195%);backdrop-filter:blur(32px) saturate(195%);
+  border:1.5px solid var(--sheet-rim-side);border-top:2px solid var(--sheet-rim-top);
+  border-radius:26px;padding:1.38rem 1.2rem;text-align:center;box-shadow:var(--sheet-shadow);
+  transform:perspective(1100px) translateY(28px) rotateX(20deg) scale(0.84);opacity:0;
+  transition:transform .82s cubic-bezier(.16,1,.3,1),opacity .55s ease;
 }
-.modal h3{font:800 1.15rem var(--head);margin-bottom:.4rem}
-.modal p{font-size:.88rem;color:var(--soft);margin-bottom:.9rem}
-.m-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-bottom:1rem}
-.m-stat{padding:.5rem .3rem;border-radius:11px;background:#f4efe0;font-size:.75rem;color:var(--soft)}
-.m-stat b{display:block;font:800 1.15rem var(--head);color:var(--navy)}
+.modal-bg.show .modal{transform:perspective(1100px) translateY(0) rotateX(0deg) scale(1);opacity:1}
+.modal-ico{
+  width:3.25rem;height:3.25rem;margin:0 auto .7rem;border-radius:16px;
+  display:grid;place-items:center;font-size:1.55rem;
+  background:rgba(22,163,74,0.2);border:1px solid rgba(74,222,128,0.52);color:#16a34a;
+}
+.modal-bg.show .modal-ico{animation:iconSwirlIn 1.1s cubic-bezier(.16,1,.3,1) .14s both}
+.modal h3{font:800 1.16rem var(--head);color:var(--sheet-title);margin-bottom:.3rem}
+.modal-bg.show .modal h3{animation:kineticTitleIn 1.05s cubic-bezier(.16,1,.3,1) .1s both}
+.modal p{font-size:.86rem;color:var(--sheet-sub);margin-bottom:.95rem}
+.m-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.48rem;margin-bottom:1.05rem}
+.m-stat{padding:.55rem .3rem;border-radius:14px;background:var(--tile-bg);border:1px solid var(--tile-border);font-size:.73rem;color:var(--sheet-sub);font-weight:600}
+.m-stat b{display:block;font:800 1.18rem var(--head);color:var(--sheet-title)}
 .m-btns{display:flex;gap:.55rem}
-.m-btns button{flex:1;padding:.62rem;border-radius:11px;font:700 .88rem var(--sans);cursor:pointer}
-.m-cancel{border:1.5px solid #d4c6a3;background:#fff;color:var(--ink)}
-.m-ok{border:0;background:linear-gradient(180deg,#4ade80,#16a34a);color:#042a12}
+.m-btns button{flex:1;padding:.7rem;border-radius:13px;font:700 .88rem var(--sans);cursor:pointer;transition:transform .16s ease}
+.m-btns button:active{transform:scale(.96)}
+.m-cancel{border:1.5px solid var(--tile-border);background:var(--tile-bg);color:var(--sheet-txt)}
+.m-ok{border:0;background:linear-gradient(180deg,#4ade80,#16a34a);color:#042a12;box-shadow:0 6px 18px rgba(22,163,74,0.36)}
 
 /* Footer */
 footer{
-  background:rgba(4,9,38,.94);color:#b9c3e8;
-  border-top:1px solid rgba(255,200,61,.24);
-  padding:1.15rem 1rem calc(1.1rem + env(safe-area-inset-bottom));
-  text-align:center;font-size:.82rem;margin-top:auto;
+  width:100%;max-width:100%;background:var(--footer-bg);color:var(--txt-muted);
+  border-top:1px solid var(--line);
+  padding:1rem .9rem calc(1rem + env(safe-area-inset-bottom));
+  text-align:center;font-size:.8rem;margin-top:auto;
 }
-footer a{color:var(--gold2);text-decoration:none}
+footer a{color:var(--accent-txt);text-decoration:none;font-weight:600}
 footer a:hover{text-decoration:underline}
+.footer-dock-pad{padding-bottom:calc(6.2rem + env(safe-area-inset-bottom))}
+@media(min-width:44rem){.footer-dock-pad.setup-pad{padding-bottom:1rem}}
+@media(min-width:56rem){.footer-dock-pad.test-pad{padding-bottom:1rem}}
 
-@media(max-width:40rem){
-  .util-pill{padding:.28rem .56rem;font-size:.73rem}
-  .panel{padding:1.05rem .85rem}
-  .test-top{top:3.1rem;padding:.55rem .65rem}
-  .pal-grid{grid-template-columns:repeat(5,1fr)}
+/* =========================================================
+   SLOW, CINEMATIC KEYFRAMES (Rotating Text & Liquid Glass)
+   ========================================================= */
+@keyframes kineticTitleIn{
+  0%{
+    opacity:0;
+    transform:perspective(820px) translateY(20px) rotateX(-58deg) rotateZ(-4.5deg) scale(0.82);
+    filter:blur(5px);
+    letter-spacing:0.08em;
+  }
+  60%{
+    opacity:1;
+    transform:perspective(820px) translateY(-2px) rotateX(6deg) rotateZ(0.8deg) scale(1.02);
+    filter:blur(0);
+  }
+  100%{
+    opacity:1;
+    transform:perspective(820px) translateY(0) rotateX(0deg) rotateZ(0deg) scale(1);
+    filter:blur(0);
+    letter-spacing:normal;
+  }
 }
+
+@keyframes kineticTileIn{
+  0%{
+    opacity:0;
+    transform:perspective(820px) translateY(26px) scale(0.80) rotateY(-28deg) rotateX(16deg) rotateZ(-3.5deg);
+  }
+  65%{
+    opacity:1;
+    transform:perspective(820px) translateY(-3px) scale(1.025) rotateY(4deg) rotateX(-2deg) rotateZ(0.6deg);
+  }
+  100%{
+    opacity:1;
+    transform:perspective(820px) translateY(0) scale(1) rotateY(0deg) rotateX(0deg) rotateZ(0deg);
+  }
+}
+
+@keyframes iconSwirlIn{
+  0%{opacity:0;transform:scale(0.32) rotate(-220deg)}
+  68%{opacity:1;transform:scale(1.12) rotate(12deg)}
+  100%{opacity:1;transform:scale(1) rotate(0deg)}
+}
+
+@keyframes popupLiquidSheen{
+  0%{transform:translateX(0) skewX(-18deg);opacity:0}
+  20%{opacity:1}
+  100%{transform:translateX(360%) skewX(-18deg);opacity:0}
+}
+
+@keyframes glassSheen{
+  0%,66%{transform:translateX(-115%)}
+  100%{transform:translateX(155%)}
+}
+
+@keyframes liquidSweep{
+  0%{transform:translateX(-125%);opacity:0}
+  24%{opacity:1}
+  100%{transform:translateX(135%);opacity:0}
+}
+
+@keyframes triggerFlipPop{
+  0%{transform:perspective(760px) rotateX(-20deg) scale(0.94)}
+  60%{transform:perspective(760px) rotateX(4deg) scale(1.02)}
+  100%{transform:perspective(760px) rotateX(0deg) scale(1)}
+}
+
+@keyframes chipPopIn{
+  0%{opacity:0;transform:translateY(12px) scale(0.84) rotate(-3.5deg)}
+  68%{opacity:1;transform:translateY(-2px) scale(1.03) rotate(0.6deg)}
+  100%{opacity:1;transform:translateY(0) scale(1) rotate(0deg)}
+}
+
+@keyframes qSwapIn{
+  0%{opacity:.45;transform:perspective(850px) translateY(12px) scale(0.985) rotateX(4deg)}
+  100%{opacity:1;transform:perspective(850px) translateY(0) scale(1) rotateX(0deg)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><i></i><i></i></div>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 
-<div class="utilbar">
+<header class="topbar">
   <a class="brand" href="index.html">
-    <img src="favicon.png" alt="Laser Classes" onerror="this.style.display='none';this.nextElementSibling.hidden=false;">
-    <span class="brand-fallback" hidden>LC</span>
-    <span>Laser Classes</span>
+    <span class="brand-logo">
+      <img src="favicon.png" alt="Laser Classes" onerror="this.style.display='none';this.nextElementSibling.hidden=false;">
+      <span class="brand-fallback" hidden>LC</span>
+    </span>
+    <span class="brand-txt">
+      <span class="brand-name">Laser Classes</span>
+      <span class="brand-sub">AI टेस्ट · Emerald Daylight</span>
+    </span>
   </a>
-  <div class="util-right">
-    <a class="util-pill" href="index.html">← होम</a>
-    <a class="util-pill" href="notes.html">📚 लाइब्रेरी</a>
+  <div class="top-actions">
+    <a class="nav-pill" href="notes.html" title="फ्री नोट्स">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>नोट्स</span>
+    </a>
+    <a class="nav-pill" href="index.html" title="होम पेज">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>होम</span>
+    </a>
   </div>
-</div>
+</header>
 
 <main class="wrap">
   <!-- VIEW 1: SETUP -->
   <section id="viewSetup">
-    <div class="hero">
-      <span class="badge">🎁 100% फ्री · लेज़र AI टेस्ट</span>
-      <h1>🤖 AI प्रैक्टिस टेस्ट जनरेटर</h1>
-      <p class="sub">अपनी परीक्षा, विषय और लेवल चुनें — सेकंडों में टाइमर, व्याख्या और कमज़ोर टॉपिक रिपोर्ट वाला नया टेस्ट तैयार!</p>
-      <div class="disclaimer-note">नोट: यह प्रश्न AI द्वारा अभ्यास के लिए बनाए जाते हैं (हूबहू पुराने शिफ्ट PYQ नहीं)। आधिकारिक जानकारी के लिए हमारे फ्री नोट्स देखें।</div>
+    <div class="hero-card compact-hero">
+      <span class="hero-tag">🌿 फ्रेश डेलाइट मोड · 100% फ्री</span>
+      <h1>अपना स्मार्ट AI टेस्ट बनाएँ</h1>
+      <p>पहले परीक्षा और विषय चुनें — केवल उसी पेपर के असली टॉपिक और प्रश्न आएँगे।</p>
     </div>
 
-    <div class="panel">
-      <div class="form-grid">
-        <div class="field">
-          <label for="selExam">🎯 परीक्षा चुनें (Exam)</label>
-          <select id="selExam">
-            <option value="REET Level 1">REET Level 1</option>
-            <option value="REET Level 2">REET Level 2</option>
-            <option value="BSTC">BSTC (Pre D.El.Ed)</option>
-            <option value="CET 12+ Level">CET (12+ Level)</option>
-            <option value="CET Graduation Level">CET (Graduation Level)</option>
-            <option value="राजस्थान पटवारी">राजस्थान पटवारी</option>
-            <option value="VDO">VDO (ग्राम विकास अधिकारी)</option>
-            <option value="राजस्थान पुलिस कांस्टेबल">राजस्थान पुलिस कांस्टेबल</option>
-            <option value="राजस्थान LDC">राजस्थान LDC</option>
-            <option value="PTET">PTET</option>
-            <option value="4th Grade">राजस्थान 4th Grade</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="selSubject">📚 विषय चुनें (Subject)</label>
-          <select id="selSubject">
-            <option value="राजस्थान इतिहास">राजस्थान इतिहास</option>
-            <option value="राजस्थान कला व संस्कृति">राजस्थान कला व संस्कृति</option>
-            <option value="राजस्थान भूगोल">राजस्थान भूगोल</option>
-            <option value="राजस्थान करंट अफेयर">राजस्थान करंट अफेयर</option>
-            <option value="हिन्दी व्याकरण">हिन्दी व्याकरण</option>
-            <option value="General English">General English</option>
-            <option value="पर्यावरण अध्ययन (EVS)">पर्यावरण अध्ययन (EVS)</option>
-            <option value="शिक्षण अभिरुचि">शिक्षण अभिरुचि</option>
-            <option value="कंप्यूटर सामान्य ज्ञान">कंप्यूटर सामान्य ज्ञान</option>
-            <option value="भारतीय संविधान व राजस्थान पॉलिटी">भारतीय संविधान व राजस्थान पॉलिटी</option>
-            <option value="गणित (Maths)">गणित (Maths)</option>
-            <option value="रीजनिंग (Reasoning)">रीजनिंग (Reasoning)</option>
-          </select>
-        </div>
-
-        <div class="field span-2">
-          <label for="inpTopic">📌 खास टॉपिक (वैकल्पिक / Optional — खाली छोड़ने पर मिक्स्ड टेस्ट बनेगा)</label>
-          <input type="text" id="inpTopic" maxlength="80" placeholder="जैसे: संधि, 1857 की क्रांति, नदियाँ, Tense, MS Word...">
-          <div class="suggest-row" id="topicSuggest"></div>
-        </div>
-
-        <div class="field">
-          <label>🌐 माध्यम (Language)</label>
-          <div class="pills" data-group="language">
-            <button type="button" class="pill-btn" data-val="hindi" aria-pressed="true">हिन्दी</button>
-            <button type="button" class="pill-btn" data-val="english" aria-pressed="false">English</button>
-            <button type="button" class="pill-btn" data-val="bilingual" aria-pressed="false">दोनों</button>
+    <div class="step-stack">
+      <div class="bento-pickers">
+        <div class="bento-mini-card">
+          <div class="bento-mini-head">
+            <span class="bento-mini-lbl">🎯 1. परीक्षा</span>
+            <span class="step-pill muted">11 परीक्षाएँ</span>
           </div>
+          <button type="button" id="btnOpenExamPicker" class="exam-picker-btn" aria-haspopup="dialog" aria-controls="examSheet">
+            <span class="ep-left">
+              <span class="ep-ico" id="epIco">👩‍🏫</span>
+              <span class="ep-txt">
+                <span class="ep-name" id="epName">REET Level 1</span>
+                <span class="ep-sub" id="epSub">कक्षा 1 से 5 · 6 विषय</span>
+              </span>
+            </span>
+            <span class="ep-change">चुनें ▾</span>
+          </button>
         </div>
 
-        <div class="field">
-          <label>⚡ कठिनाई स्तर (Level)</label>
-          <div class="pills" data-group="difficulty">
-            <button type="button" class="pill-btn" data-val="easy" aria-pressed="false">Easy</button>
-            <button type="button" class="pill-btn" data-val="medium" aria-pressed="true">Medium</button>
-            <button type="button" class="pill-btn" data-val="hard" aria-pressed="false">Hard</button>
-            <button type="button" class="pill-btn" data-val="mixed" aria-pressed="false">Mixed</button>
+        <div class="bento-mini-card">
+          <div class="bento-mini-head">
+            <span class="bento-mini-lbl">📚 2. विषय</span>
+            <span class="step-pill" id="subjectCountBadge">सिलेबस के 6 विषय</span>
           </div>
-        </div>
-
-        <div class="field">
-          <label>🔢 प्रश्नों की संख्या</label>
-          <div class="pills" data-group="count">
-            <button type="button" class="pill-btn" data-val="5" aria-pressed="false">5</button>
-            <button type="button" class="pill-btn" data-val="10" aria-pressed="true">10</button>
-            <button type="button" class="pill-btn" data-val="15" aria-pressed="false">15</button>
-            <button type="button" class="pill-btn" data-val="20" aria-pressed="false">20</button>
-            <button type="button" class="pill-btn" data-val="25" aria-pressed="false">25</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <label>⏱️ समय (Minutes) व नेगेटिव मार्किंग</label>
-          <div style="display:flex;gap:.5rem">
-            <select id="selTime" style="flex:1">
-              <option value="5">5 मिनट</option>
-              <option value="10" selected>10 मिनट</option>
-              <option value="15">15 मिनट</option>
-              <option value="20">20 मिनट</option>
-              <option value="25">25 मिनट</option>
-              <option value="30">30 मिनट</option>
-              <option value="0">बिना टाइमर</option>
-            </select>
-            <select id="selNeg" style="flex:1">
-              <option value="0" selected>Negative: बंद</option>
-              <option value="0.3333">Negative: −1/3</option>
-              <option value="0.25">Negative: −1/4</option>
-            </select>
-          </div>
+          <button type="button" id="btnOpenSubjectPicker" class="exam-picker-btn" aria-haspopup="dialog" aria-controls="subjectSheet">
+            <span class="ep-left">
+              <span class="ep-ico" id="spIco">🧠</span>
+              <span class="ep-txt">
+                <span class="ep-name" id="spName">बाल विकास एवं शिक्षाशास्त्र (CDP)</span>
+                <span class="ep-sub" id="spSub">REET Level 1 सिलेबस · 6 विषय</span>
+              </span>
+            </span>
+            <span class="ep-change">चुनें ▾</span>
+          </button>
         </div>
       </div>
 
-      <div class="cta-wrap">
-        <button type="button" id="btnStart" class="btn-primary">🚀 AI टेस्ट बनाएँ और शुरू करें</button>
-        <div id="setupErr" class="error-box" hidden></div>
+      <div class="step-card">
+        <div class="step-head">
+          <div class="step-title-wrap"><span class="step-num">📌</span><span class="step-title">खास टॉपिक (वैकल्पिक)</span></div>
+          <span class="step-pill muted">खाली = मिक्स्ड टेस्ट</span>
+        </div>
+        <div class="input-box">
+          <input type="text" id="inpTopic" maxlength="80" placeholder="या नीचे से किसी टॉपिक पर टैप करें...">
+          <button type="button" id="btnTopicClear" class="inp-clear" hidden aria-label="टॉपिक हटाएँ">×</button>
+        </div>
+        <div class="suggest-row" id="topicSuggest"></div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-head">
+          <div class="step-title-wrap"><span class="step-num">⚙</span><span class="step-title">टेस्ट नियम व सेटिंग्स</span></div>
+          <span class="step-pill muted">अधिकतम 15 प्रश्न</span>
+        </div>
+        <div class="settings-grid">
+          <div>
+            <div class="field" style="margin-bottom:.8rem">
+              <label>माध्यम (Language)</label>
+              <div class="seg-track" data-group="language">
+                <button type="button" class="seg-btn" data-val="hindi" aria-pressed="true">हिन्दी</button>
+                <button type="button" class="seg-btn" data-val="english" aria-pressed="false">English</button>
+                <button type="button" class="seg-btn" data-val="bilingual" aria-pressed="false">दोनों</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>कठिनाई स्तर (Level)</label>
+              <div class="diff-grid" data-group="difficulty">
+                <button type="button" class="diff-btn" data-val="easy" aria-pressed="false"><i class="diff-dot"></i>Easy</button>
+                <button type="button" class="diff-btn" data-val="medium" aria-pressed="true"><i class="diff-dot"></i>Medium</button>
+                <button type="button" class="diff-btn" data-val="hard" aria-pressed="false"><i class="diff-dot"></i>Hard</button>
+                <button type="button" class="diff-btn" data-val="mixed" aria-pressed="false"><i class="diff-dot"></i>Mixed</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="field" style="margin-bottom:.8rem">
+              <label>प्रश्नों की संख्या</label>
+              <div class="count-grid" data-group="count">
+                <button type="button" class="cnt-btn" data-val="5" aria-pressed="false"><b>5</b><span>तेज़</span></button>
+                <button type="button" class="cnt-btn" data-val="10" aria-pressed="false"><b>10</b><span>सही</span></button>
+                <button type="button" class="cnt-btn" data-val="15" aria-pressed="true"><b>15</b><span>बेस्ट</span></button>
+              </div>
+            </div>
+            <div class="two-col-tight">
+              <div class="field">
+                <label for="selTime">समय</label>
+                <div class="select-wrap">
+                  <select id="selTime">
+                    <option value="5">5 मिनट</option>
+                    <option value="10">10 मिनट</option>
+                    <option value="15" selected>15 मिनट</option>
+                    <option value="20">20 मिनट</option>
+                    <option value="25">25 मिनट</option>
+                    <option value="30">30 मिनट</option>
+                    <option value="0">बिना टाइमर</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="selNeg">नेगेटिव मार्किंग</label>
+                <div class="select-wrap">
+                  <select id="selNeg">
+                    <option value="0" selected>बंद</option>
+                    <option value="0.3333">−1/3</option>
+                    <option value="0.25">−1/4</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="setupErr" class="error-box" hidden></div>
+
+    <div class="info-strip">
+      <span>ℹ️</span>
+      <span>यह प्रश्न AI द्वारा अभ्यास के लिए बनाए जाते हैं (हूबहू पुराने शिफ्ट PYQ नहीं)। आधिकारिक जानकारी के लिए हमारे फ्री नोट्स देखें।</span>
+    </div>
+
+    <div class="start-dock">
+      <div class="dock-inner">
+        <div class="dock-summary" id="dockSummary"><b>REET Level 1</b> · बाल विकास एवं शिक्षाशास्त्र · 15 प्रश्न</div>
+        <button type="button" id="btnStart" class="btn-start">🚀 AI टेस्ट बनाएँ और शुरू करें</button>
       </div>
     </div>
 
     <div class="history-card" id="historyCard" hidden>
       <div class="history-head">
-        <h2>🕒 आपके हाल के टेस्ट स्कोर</h2>
+        <h2>🕒 आपके हाल के स्कोर</h2>
         <button type="button" id="btnClearHistory" class="link-btn">हटाएँ</button>
       </div>
       <div class="history-list" id="historyList"></div>
@@ -707,53 +1262,64 @@ footer a:hover{text-decoration:underline}
 
   <!-- VIEW 2: LOADING -->
   <section id="viewLoading" hidden>
-    <div class="loader-box">
-      <div class="spinner" aria-hidden="true"></div>
+    <div class="loader-card">
+      <div class="loader-orb" aria-hidden="true">🤖</div>
       <h2>AI आपका टेस्ट पेपर बना रहा है...</h2>
-      <p id="loadingMeta">REET · हिन्दी व्याकरण · 10 प्रश्न</p>
-      <div class="loader-step" id="loadingStep">नए प्रश्न तैयार हो रहे हैं...</div>
+      <div class="loader-meta" id="loadingMeta">REET Level 1 · 15 प्रश्न</div>
+      <div class="shimmer-bar" aria-hidden="true"><i></i></div>
+      <div class="loader-step" id="loadingStep">परीक्षा के स्तर अनुसार प्रश्न बन रहे हैं...</div>
+      <div class="loader-sec" id="loadingSec">0 सेकंड</div>
     </div>
   </section>
 
   <!-- VIEW 3: LIVE TEST -->
   <section id="viewTest" hidden>
-    <div class="test-top">
-      <div class="t-title-wrap">
-        <div class="t-title" id="testTitle">AI टेस्ट</div>
-        <div class="t-count" id="testProgressText">प्रश्न 1 / 10 · हल किए: 0</div>
+    <div class="test-bar">
+      <div class="tb-row">
+        <div class="tb-left">
+          <div class="tb-title" id="testTitle">AI टेस्ट</div>
+          <div class="tb-sub" id="testProgressText">प्रश्न 1 / 15 · हल किए: 0</div>
+        </div>
+        <div class="tb-right">
+          <div class="timer-pill" id="timerBox">⏱ 15:00</div>
+          <button type="button" id="btnSubmitTop" class="btn-finish-mini">सबमिट</button>
+        </div>
       </div>
-      <div class="t-right">
-        <div class="timer" id="timerBox">⏱ 10:00</div>
-        <button type="button" id="btnSubmitTop" class="btn-submit-top">सबमिट</button>
-      </div>
+      <div class="prog-rail"><div class="prog-bar" id="progFill"></div></div>
     </div>
 
-    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="jump-strip" id="jumpStrip" aria-label="त्वरित प्रश्न संख्या"></div>
 
     <div class="test-layout">
-      <div class="q-card">
+      <article class="q-card">
         <div class="q-head">
-          <span class="q-num" id="qNum">प्रश्न 1</span>
-          <span class="q-topic" id="qTopic">टॉपिक</span>
+          <div class="q-head-left">
+            <span class="q-num-pill" id="qNum">Q1 / 15</span>
+            <span class="q-topic-pill" id="qTopic">टॉपिक</span>
+          </div>
+          <button type="button" id="btnReview" class="q-mark-btn">🔖 रिव्यू</button>
         </div>
+
         <div class="q-text" id="qText"></div>
         <div class="opts" id="optsWrap"></div>
-        <div class="q-actions">
-          <div class="q-actions-left">
-            <button type="button" id="btnClear" class="btn-soft">साफ़ करें</button>
-            <button type="button" id="btnReview" class="btn-soft">🔖 रिव्यू</button>
-          </div>
-          <div class="q-actions-right">
-            <button type="button" id="btnPrev" class="btn-soft">← पिछला</button>
-            <button type="button" id="btnNext" class="btn-next">अगला →</button>
+
+        <div class="q-foot-row">
+          <button type="button" id="btnClear" class="btn-clear-txt">चुना उत्तर हटाएँ</button>
+          <div class="desk-nav">
+            <button type="button" id="btnPrevDesk" class="btn-nav-soft">← पिछला</button>
+            <button type="button" id="btnNextDesk" class="btn-nav-primary">अगला →</button>
           </div>
         </div>
-      </div>
+      </article>
 
-      <aside class="palette-card" aria-label="प्रश्न पैलेट">
+      <aside class="palette-sheet" id="paletteSheet" aria-label="प्रश्न पैलेट">
+        <div class="sheet-handle" aria-hidden="true"></div>
         <div class="pal-head">
-          <span>प्रश्न पैलेट</span>
-          <span id="palSummary">0 / 10</span>
+          <h3>प्रश्न पैलेट</h3>
+          <div class="pal-head-right">
+            <span class="pal-badge" id="palSummary">0 / 15</span>
+            <button type="button" id="btnCloseSheet" class="sheet-close" aria-label="बंद करें">×</button>
+          </div>
         </div>
         <div class="pal-grid" id="palGrid"></div>
         <div class="pal-legend">
@@ -765,6 +1331,12 @@ footer a:hover{text-decoration:underline}
         <button type="button" id="btnSubmitPal" class="pal-submit">✅ टेस्ट सबमिट करें</button>
       </aside>
     </div>
+
+    <nav class="exam-dock" aria-label="टेस्ट नेविगेशन">
+      <button type="button" id="btnPrev" class="dock-btn dock-prev">← पिछला</button>
+      <button type="button" id="btnOpenSheet" class="dock-btn dock-pal">📋 <span id="dockCount">0/15</span></button>
+      <button type="button" id="btnNext" class="dock-btn dock-next">अगला →</button>
+    </nav>
   </section>
 
   <!-- VIEW 4: RESULT -->
@@ -773,8 +1345,8 @@ footer a:hover{text-decoration:underline}
       <div class="ring-wrap">
         <div class="ring">
           <svg viewBox="0 0 120 120">
-            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="11"/>
-            <circle id="ringCircle" cx="60" cy="60" r="50" fill="none" stroke="#ffc83d" stroke-width="11" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="var(--ring-track)" stroke-width="11"/>
+            <circle id="ringCircle" cx="60" cy="60" r="50" fill="none" stroke="#6ee7b7" stroke-width="11" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
           </svg>
           <div class="ring-center">
             <span class="ring-pct" id="resAccuracy">0%</span>
@@ -785,29 +1357,29 @@ footer a:hover{text-decoration:underline}
       <div class="score-info">
         <h2 id="resHeadline">शाबाश! टेस्ट पूरा हुआ</h2>
         <p id="resSub">स्कोर: 0 / 0</p>
-        <div class="stat-row">
-          <div class="s-box ok"><b id="resCorrect">0</b><span>सही</span></div>
-          <div class="s-box bad"><b id="resWrong">0</b><span>गलत</span></div>
-          <div class="s-box sk"><b id="resSkip">0</b><span>छोड़े गए</span></div>
-          <div class="s-box tm"><b id="resTime">00:00</b><span>कुल समय</span></div>
+        <div class="stat-grid">
+          <div class="s-tile ok"><b id="resCorrect">0</b><span>सही</span></div>
+          <div class="s-tile bad"><b id="resWrong">0</b><span>गलत</span></div>
+          <div class="s-tile sk"><b id="resSkip">0</b><span>छोड़े गए</span></div>
+          <div class="s-tile tm"><b id="resTime">00:00</b><span>कुल समय</span></div>
         </div>
       </div>
     </div>
 
     <div class="res-actions">
-      <button type="button" id="btnRetrySame" class="btn-action gold">🔁 नया टेस्ट (यही सेटिंग)</button>
-      <button type="button" id="btnNewSetup" class="btn-action">⚙️ सेटिंग बदलें</button>
-      <button type="button" id="btnShareWa" class="btn-action wa">📤 WhatsApp पर स्कोर शेयर करें</button>
+      <button type="button" id="btnRetrySame" class="btn-act primary">🔁 नया टेस्ट</button>
+      <button type="button" id="btnNewSetup" class="btn-act">⚙️ सेटिंग बदलें</button>
+      <button type="button" id="btnShareWa" class="btn-act wa">📤 WhatsApp पर स्कोर शेयर करें</button>
     </div>
 
     <div class="report-card">
-      <h3>📊 टॉपिक-वाइज़ रिपोर्ट (कमज़ोर टॉपिक पहचान)</h3>
+      <h3>📊 टॉपिक-वाइज़ रिपोर्ट</h3>
       <div id="topicReportList"></div>
       <div class="weak-cta-row" id="weakCtaRow"></div>
     </div>
 
     <div class="rev-head">
-      <h3>📝 सभी प्रश्नों के उत्तर और व्याख्या</h3>
+      <h3>📝 उत्तर व व्याख्या</h3>
       <div class="rev-tabs" id="revTabs">
         <button type="button" class="rev-tab" data-filter="all" aria-pressed="true">सभी</button>
         <button type="button" class="rev-tab" data-filter="wrong" aria-pressed="false">गलत</button>
@@ -819,11 +1391,37 @@ footer a:hover{text-decoration:underline}
   </section>
 </main>
 
-<!-- Confirm Submit Modal -->
-<div id="confirmModal" class="modal-bg" hidden role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+<!-- Exam Picker Liquid Glass Popup -->
+<div id="examBackdrop" class="picker-backdrop" aria-hidden="true"></div>
+<div id="examSheet" class="exam-sheet" role="dialog" aria-modal="true" aria-labelledby="examSheetTitle" aria-hidden="true">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h3 id="examSheetTitle">🎯 अपनी परीक्षा चुनें</h3>
+    <button type="button" id="btnCloseExamSheet" class="sheet-close" aria-label="बंद करें">×</button>
+  </div>
+  <div class="exam-grid" id="examGrid" role="group" aria-label="परीक्षा सूची"></div>
+</div>
+
+<!-- Subject Picker Liquid Glass Popup -->
+<div id="subjectBackdrop" class="picker-backdrop" aria-hidden="true"></div>
+<div id="subjectSheet" class="exam-sheet" role="dialog" aria-modal="true" aria-labelledby="subjectSheetTitle" aria-hidden="true">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h3 id="subjectSheetTitle">📚 विषय चुनें</h3>
+    <button type="button" id="btnCloseSubjectSheet" class="sheet-close" aria-label="बंद करें">×</button>
+  </div>
+  <div class="subj-grid" id="subjectGrid" role="group" aria-label="विषय सूची"></div>
+</div>
+
+<!-- Palette Backdrop -->
+<div id="sheetBackdrop" class="sheet-backdrop" aria-hidden="true"></div>
+
+<!-- Confirm Submit Liquid Glass Modal -->
+<div id="confirmModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="cmTitle" aria-hidden="true">
   <div class="modal">
+    <div class="modal-ico" aria-hidden="true">✅</div>
     <h3 id="cmTitle">टेस्ट सबमिट करें?</h3>
-    <p>एक बार सबमिट करने के बाद आप उत्तर बदल नहीं पाएँगे।</p>
+    <p>सबमिट करने के बाद आप उत्तर बदल नहीं पाएँगे।</p>
     <div class="m-stats">
       <div class="m-stat"><b id="cmAns">0</b>हल किए</div>
       <div class="m-stat"><b id="cmSkip">0</b>बाकी</div>
@@ -836,30 +1434,253 @@ footer a:hover{text-decoration:underline}
   </div>
 </div>
 
-<footer>
+<footer id="siteFooter" class="footer-dock-pad setup-pad">
   © 2026 लेज़र क्लासेज, झालावाड़ (Laser Classes Jhalawar) · <a href="notes.html">फ्री स्टडी लाइब्रेरी</a> · <a href="tel:+918875472511">88754 72511</a>
 </footer>
-
 <script>
-// ================================================================
-// ज़रूरी सेटिंग: नया Cloudflare Worker बनने के बाद उसका URL यहाँ डालें
-// जैसे: "https://laser-ai-test.yourname.workers.dev"
-// ================================================================
+// Live Cloudflare Worker URL
 var WORKER_URL = "https://laser-ai-test.laserclassesjhalawar.workers.dev";
 
+/* ================================================================
+   EXAM-WISE REAL SYLLABUS MAPPING (Exact Worker EXAM_LEVEL_GUIDE IDs)
+   ================================================================ */
+var EXAMS = [
+  {
+    id: "REET Level 1",
+    label: "REET Level 1",
+    sub: "कक्षा 1 से 5",
+    ico: "👩‍🏫",
+    subjects: [
+      "बाल विकास एवं शिक्षाशास्त्र (CDP)",
+      "हिन्दी व्याकरण",
+      "General English",
+      "संस्कृत व्याकरण",
+      "गणित (Maths)",
+      "पर्यावरण अध्ययन (EVS)"
+    ]
+  },
+  {
+    id: "REET Level 2",
+    label: "REET Level 2",
+    sub: "कक्षा 6 से 8",
+    ico: "🎓",
+    subjects: [
+      "बाल विकास एवं शिक्षाशास्त्र (CDP)",
+      "हिन्दी व्याकरण",
+      "General English",
+      "संस्कृत व्याकरण",
+      "सामाजिक अध्ययन (SST)",
+      "राजस्थान इतिहास व कला-संस्कृति",
+      "गणित (Maths)",
+      "सामान्य विज्ञान (Science)"
+    ]
+  },
+  {
+    id: "BSTC",
+    label: "BSTC (Pre D.El.Ed)",
+    sub: "प्रवेश परीक्षा",
+    ico: "📘",
+    subjects: [
+      "मानसिक योग्यता (Reasoning)",
+      "शिक्षण अभिरुचि",
+      "राजस्थान इतिहास",
+      "राजस्थान कला व संस्कृति",
+      "राजस्थान भूगोल",
+      "राजस्थान पॉलिटी व करंट अफेयर",
+      "हिन्दी व्याकरण",
+      "General English",
+      "संस्कृत व्याकरण"
+    ]
+  },
+  {
+    id: "CET 12+ Level",
+    label: "CET (12+ Level)",
+    sub: "सीनियर सेकेंडरी",
+    ico: "📋",
+    subjects: [
+      "राजस्थान इतिहास",
+      "राजस्थान कला व संस्कृति",
+      "राजस्थान भूगोल",
+      "भारतीय संविधान व राजस्थान पॉलिटी",
+      "दैनिक विज्ञान (Science)",
+      "हिन्दी व्याकरण",
+      "General English",
+      "कंप्यूटर सामान्य ज्ञान",
+      "गणित (Maths)",
+      "मानसिक योग्यता (Reasoning)",
+      "राजस्थान करंट अफेयर"
+    ]
+  },
+  {
+    id: "CET Graduation Level",
+    label: "CET (Graduation)",
+    sub: "स्नातक स्तर",
+    ico: "🏛️",
+    subjects: [
+      "राजस्थान इतिहास",
+      "राजस्थान कला व संस्कृति",
+      "राजस्थान भूगोल",
+      "भारत का इतिहास व भूगोल",
+      "भारतीय संविधान व राजस्थान पॉलिटी",
+      "सामान्य विज्ञान (Science)",
+      "हिन्दी व्याकरण",
+      "General English",
+      "कंप्यूटर सामान्य ज्ञान",
+      "गणित (Maths)",
+      "मानसिक योग्यता (Reasoning)",
+      "राजस्थान करंट अफेयर"
+    ]
+  },
+  {
+    id: "राजस्थान पटवारी",
+    label: "राजस्थान पटवारी",
+    sub: "RSSB पटवार",
+    ico: "🗺️",
+    subjects: [
+      "राजस्थान इतिहास",
+      "राजस्थान कला व संस्कृति",
+      "राजस्थान भूगोल",
+      "भारत का इतिहास व भूगोल",
+      "भारतीय संविधान व राजस्थान पॉलिटी",
+      "सामान्य विज्ञान (Science)",
+      "हिन्दी व्याकरण",
+      "General English",
+      "कंप्यूटर सामान्य ज्ञान",
+      "गणित (Maths)",
+      "मानसिक योग्यता (Reasoning)",
+      "राजस्थान करंट अफेयर"
+    ]
+  },
+  {
+    id: "VDO",
+    label: "VDO (ग्राम विकास)",
+    sub: "RSSB स्नातक",
+    ico: "🏡",
+    subjects: [
+      "राजस्थान इतिहास",
+      "राजस्थान कला व संस्कृति",
+      "राजस्थान भूगोल",
+      "भारतीय संविधान व राजस्थान पॉलिटी",
+      "हिन्दी व्याकरण",
+      "General English",
+      "गणित (Maths)",
+      "मानसिक योग्यता (Reasoning)",
+      "कंप्यूटर सामान्य ज्ञान",
+      "सामान्य विज्ञान (Science)",
+      "राजस्थान करंट अफेयर"
+    ]
+  },
+  {
+    id: "राजस्थान पुलिस कांस्टेबल",
+    label: "राजस्थान पुलिस",
+    sub: "कांस्टेबल भर्ती",
+    ico: "👮",
+    subjects: [
+      "मानसिक योग्यता (Reasoning)",
+      "कंप्यूटर सामान्य ज्ञान",
+      "राजस्थान इतिहास",
+      "राजस्थान कला व संस्कृति",
+      "राजस्थान भूगोल",
+      "भारतीय संविधान व राजस्थान पॉलिटी",
+      "भारत का इतिहास व भूगोल",
+      "सामान्य विज्ञान (Science)",
+      "राजस्थान करंट अफेयर"
+    ]
+  },
+  {
+    id: "राजस्थान LDC",
+    label: "राजस्थान LDC",
+    sub: "लिपिक ग्रेड-II",
+    ico: "⌨️",
+    subjects: [
+      "हिन्दी व्याकरण",
+      "General English",
+      "गणित (Maths)",
+      "दैनिक विज्ञान (Science)",
+      "राजस्थान इतिहास व कला-संस्कृति",
+      "राजस्थान भूगोल",
+      "राजस्थान करंट अफेयर"
+    ]
+  },
+  {
+    id: "PTET",
+    label: "PTET (B.Ed)",
+    sub: "प्रवेश परीक्षा",
+    ico: "🎯",
+    subjects: [
+      "मानसिक योग्यता (Reasoning)",
+      "शिक्षण अभिरुचि",
+      "राजस्थान इतिहास व कला-संस्कृति",
+      "राजस्थान भूगोल",
+      "भारत का इतिहास व भूगोल",
+      "सामान्य विज्ञान (Science)",
+      "हिन्दी व्याकरण",
+      "General English",
+      "राजस्थान करंट अफेयर"
+    ]
+  },
+  {
+    id: "4th Grade",
+    label: "4th Grade",
+    sub: "चतुर्थ श्रेणी",
+    ico: "📝",
+    subjects: [
+      "हिन्दी व्याकरण",
+      "General English",
+      "गणित (Maths)",
+      "राजस्थान इतिहास व कला-संस्कृति",
+      "राजस्थान भूगोल",
+      "भारतीय संविधान व राजस्थान पॉलिटी",
+      "सामान्य विज्ञान (Science)",
+      "राजस्थान करंट अफेयर"
+    ]
+  }
+];
+
+var SUBJECT_ICONS = {
+  "बाल विकास एवं शिक्षाशास्त्र (CDP)": "🧠",
+  "हिन्दी व्याकरण": "📖",
+  "General English": "🔤",
+  "संस्कृत व्याकरण": "🕉️",
+  "गणित (Maths)": "➗",
+  "पर्यावरण अध्ययन (EVS)": "🌿",
+  "सामाजिक अध्ययन (SST)": "🌍",
+  "राजस्थान इतिहास": "🏰",
+  "राजस्थान कला व संस्कृति": "🎨",
+  "राजस्थान इतिहास व कला-संस्कृति": "🏰",
+  "राजस्थान भूगोल": "⛰️",
+  "राजस्थान पॉलिटी व करंट अफेयर": "⚖️",
+  "भारतीय संविधान व राजस्थान पॉलिटी": "⚖️",
+  "भारत का इतिहास व भूगोल": "🇮🇳",
+  "मानसिक योग्यता (Reasoning)": "🧩",
+  "शिक्षण अभिरुचि": "👨‍🏫",
+  "कंप्यूटर सामान्य ज्ञान": "💻",
+  "सामान्य विज्ञान (Science)": "🔬",
+  "दैनिक विज्ञान (Science)": "🧪",
+  "राजस्थान करंट अफेयर": "📰"
+};
+
 var TOPIC_SUGGESTIONS = {
-  "राजस्थान इतिहास": ["सभ्यताएँ", "मेवाड़ राजवंश", "मारवाड़ राजवंश", "1857 की क्रांति", "प्रजामंडल आंदोलन", "एकीकरण"],
-  "राजस्थान कला व संस्कृति": ["लोकदेवता", "प्रमुख दुर्ग", "मेले व त्योहार", "लोकनृत्य", "चित्रकला", "हस्तकला"],
-  "राजस्थान भूगोल": ["भौतिक प्रदेश", "नदियाँ व झीलें", "जलवायु", "मृदा व वन", "खनिज", "अभयारण्य"],
-  "राजस्थान करंट अफेयर": ["प्रमुख योजनाएँ", "खेल व पुरस्कार", "नियुक्तियाँ", "बजट", "नवीनतम तथ्य"],
+  "बाल विकास एवं शिक्षाशास्त्र (CDP)": ["वृद्धि एवं विकास", "पियाजे व वाइगोत्स्की", "अधिगम के सिद्धांत", "अभिप्रेरणा", "व्यक्तित्व एवं बुद्धि", "NCF 2005 व RTE 2009"],
   "हिन्दी व्याकरण": ["संधि", "समास", "उपसर्ग व प्रत्यय", "संज्ञा-सर्वनाम", "पर्यायवाची व विलोम", "वाक्य शुद्धि"],
   "General English": ["Tense", "Prepositions", "Articles", "Active-Passive", "Narration", "Synonyms & Antonyms"],
-  "पर्यावरण अध्ययन (EVS)": ["परिवार व समाज", "जल व वायु", "रोग व स्वास्थ्य", "ऊर्जा संसाधन", "आवास व वस्त्र"],
-  "शिक्षण अभिरुचि": ["शिक्षण अधिगम", "नेतृत्व गुण", "सामाजिक परिपक्वता", "संप्रेषण", "सृजनात्मकता"],
-  "कंप्यूटर सामान्य ज्ञान": ["Input-Output", "MS Word", "MS Excel", "इंटरनेट व नेटवर्किंग", "साइबर सुरक्षा", "Shortcut Keys"],
-  "भारतीय संविधान व राजस्थान पॉलिटी": ["मौलिक अधिकार", "अनुच्छेद 1–395", "राज्यपाल व मुख्यमंत्री", "पंचायती राज", "विधानसभा"],
+  "संस्कृत व्याकरण": ["संधि प्रकरण", "समास प्रकरण", "प्रत्यय", "कारक व विभक्ति", "शब्द रूप व धातु रूप", "अव्यय व उपसर्ग"],
   "गणित (Maths)": ["प्रतिशत", "लाभ-हानि", "अनुपात-समानुपात", "साधारण व चक्रवृद्धि ब्याज", "समय व कार्य", "क्षेत्रमिति"],
-  "रीजनिंग (Reasoning)": ["कोडिंग-डिकोडिंग", "नंबर सीरीज़", "रक्त संबंध", "दिशा ज्ञान", "कैलेंडर व घड़ी"]
+  "पर्यावरण अध्ययन (EVS)": ["परिवार व समाज", "जल व वायु", "रोग व स्वास्थ्य", "ऊर्जा संसाधन", "आवास व वस्त्र", "राजस्थान के मेले व पर्यटन"],
+  "सामाजिक अध्ययन (SST)": ["सिंधु घाटी व वैदिक सभ्यता", "मौर्य व गुप्त काल", "भारतीय संविधान", "सौरमंडल व पृथ्वी", "राजस्थान इतिहास", "बैंकिंग व सहकारिता"],
+  "राजस्थान इतिहास": ["प्राचीन सभ्यताएँ", "मेवाड़ राजवंश", "मारवाड़ राजवंश", "1857 की क्रांति", "प्रजामंडल आंदोलन", "राजस्थान का एकीकरण"],
+  "राजस्थान कला व संस्कृति": ["लोकदेवता व लोकदेवियाँ", "प्रमुख दुर्ग", "मेले व त्योहार", "लोकनृत्य व लोकगीत", "चित्रकला", "हस्तकला व आभूषण"],
+  "राजस्थान इतिहास व कला-संस्कृति": ["सभ्यताएँ व राजवंश", "1857 की क्रांति", "लोकदेवता व संत", "प्रमुख दुर्ग व महल", "मेले व त्योहार", "चित्रकला व लोकनृत्य"],
+  "राजस्थान भूगोल": ["भौतिक प्रदेश", "नदियाँ व झीलें", "जलवायु व मानसून", "मृदा व वनस्पति", "खनिज संसाधन", "अभयारण्य व राष्ट्रीय उद्यान"],
+  "राजस्थान पॉलिटी व करंट अफेयर": ["राज्यपाल व मुख्यमंत्री", "विधानसभा", "पंचायती राज", "प्रमुख योजनाएँ", "खेल व पुरस्कार", "नवीनतम नियुक्तियाँ"],
+  "भारतीय संविधान व राजस्थान पॉलिटी": ["मौलिक अधिकार", "अनुच्छेद 1–395", "राष्ट्रपति व संसद", "राज्यपाल व मुख्यमंत्री", "पंचायती राज", "विधानसभा"],
+  "भारत का इतिहास व भूगोल": ["सिंधु सभ्यता व वैदिक काल", "1857 व राष्ट्रीय आंदोलन", "हिमालय व नदियाँ", "जलवायु व मानसून", "राष्ट्रीय उद्यान", "खनिज व उद्योग"],
+  "मानसिक योग्यता (Reasoning)": ["कोडिंग-डिकोडिंग", "नंबर सीरीज़", "रक्त संबंध", "दिशा ज्ञान", "कैलेंडर व घड़ी", "कथन व निष्कर्ष"],
+  "शिक्षण अभिरुचि": ["शिक्षण अधिगम", "नेतृत्व गुण", "सामाजिक परिपक्वता", "संप्रेषण", "सृजनात्मकता", "व्यावसायिक प्रतिबद्धता"],
+  "कंप्यूटर सामान्य ज्ञान": ["Input-Output Devices", "MS Word", "MS Excel", "इंटरनेट व नेटवर्किंग", "साइबर सुरक्षा", "Shortcut Keys"],
+  "सामान्य विज्ञान (Science)": ["मानव शरीर व रोग", "विटामिन व पोषण", "अम्ल, क्षार व लवण", "प्रकाश व ध्वनि", "विद्युत व चुंबकत्व", "कोशिका व आनुवंशिकी"],
+  "दैनिक विज्ञान (Science)": ["मानव रोग व पोषण", "भौतिक व रासायनिक परिवर्तन", "धातु व अधातु", "प्रकाश व लेंस", "विद्युत धारा", "पर्यावरण व पारिस्थितिकी"],
+  "राजस्थान करंट अफेयर": ["प्रमुख सरकारी योजनाएँ", "खेल व पुरस्कार", "नियुक्तियाँ व व्यक्तित्व", "राजस्थान बजट", "नवीनतम अभियान"]
 };
 
 var HISTORY_KEY = "lc_ai_test_history_v1";
@@ -867,11 +1688,13 @@ var OPT_LABELS = ["A", "B", "C", "D"];
 
 var $ = function(id){ return document.getElementById(id); };
 var state = {
+  exam: EXAMS[0].id,
+  subject: EXAMS[0].subjects[0],
   language: "hindi",
   difficulty: "medium",
-  count: 10,
+  count: 15,
   negMark: 0,
-  timeMin: 10,
+  timeMin: 15,
   lastConfig: null,
   testTitle: "",
   questions: [],
@@ -884,6 +1707,7 @@ var state = {
   remainingSec: 0,
   timerId: null,
   loadingTimerId: null,
+  loadingSecId: null,
   inTest: false
 };
 
@@ -894,11 +1718,234 @@ function el(tag, cls, txt){
   return node;
 }
 
+function getExamObj(examId){
+  for(var i = 0; i < EXAMS.length; i++){
+    if(EXAMS[i].id === examId) return EXAMS[i];
+  }
+  return EXAMS[0];
+}
+
+/* Helper to cleanly replay kinetic CSS animation on any element */
+function replayAnimClass(node, cls){
+  if(!node) return;
+  node.classList.remove(cls);
+  void node.offsetWidth;
+  node.classList.add(cls);
+}
+
+/* Exam Picker Liquid Glass Sheet */
+function openExamSheet(){
+  closeSubjectSheet();
+  var sheet = $("examSheet");
+  sheet.classList.remove("anim-run");
+  sheet.classList.add("open");
+  sheet.setAttribute("aria-hidden", "false");
+  $("examBackdrop").classList.add("show");
+  $("examBackdrop").setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  requestAnimationFrame(function(){ replayAnimClass(sheet, "anim-run"); });
+}
+function closeExamSheet(){
+  var sheet = $("examSheet");
+  sheet.classList.remove("open", "anim-run");
+  sheet.setAttribute("aria-hidden", "true");
+  $("examBackdrop").classList.remove("show");
+  $("examBackdrop").setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+$("btnOpenExamPicker").addEventListener("click", openExamSheet);
+$("btnCloseExamSheet").addEventListener("click", closeExamSheet);
+$("examBackdrop").addEventListener("click", closeExamSheet);
+
+/* Subject Picker Liquid Glass Sheet */
+function openSubjectSheet(){
+  closeExamSheet();
+  var sheet = $("subjectSheet");
+  sheet.classList.remove("anim-run");
+  sheet.classList.add("open");
+  sheet.setAttribute("aria-hidden", "false");
+  $("subjectBackdrop").classList.add("show");
+  $("subjectBackdrop").setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  requestAnimationFrame(function(){ replayAnimClass(sheet, "anim-run"); });
+}
+function closeSubjectSheet(){
+  var sheet = $("subjectSheet");
+  sheet.classList.remove("open", "anim-run");
+  sheet.setAttribute("aria-hidden", "true");
+  $("subjectBackdrop").classList.remove("show");
+  $("subjectBackdrop").setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+$("btnOpenSubjectPicker").addEventListener("click", openSubjectSheet);
+$("btnCloseSubjectSheet").addEventListener("click", closeSubjectSheet);
+$("subjectBackdrop").addEventListener("click", closeSubjectSheet);
+
+function renderSelectedExamTrigger(){
+  var ex = getExamObj(state.exam);
+  $("epIco").textContent = ex.ico;
+  $("epName").textContent = ex.label;
+  $("epSub").textContent = ex.sub + " · सिलेबस के " + ex.subjects.length + " विषय";
+}
+
+function renderSelectedSubjectTrigger(){
+  var ex = getExamObj(state.exam);
+  $("spIco").textContent = SUBJECT_ICONS[state.subject] || "📘";
+  $("spName").textContent = state.subject;
+  $("spSub").textContent = ex.label + " सिलेबस · " + ex.subjects.length + " में से चुना गया";
+  $("subjectSheetTitle").textContent = "📚 विषय चुनें (" + ex.label + ")";
+}
+
+function renderExamGrid(){
+  var grid = $("examGrid");
+  grid.innerHTML = "";
+  EXAMS.forEach(function(ex, idx){
+    var btn = el("button", "exam-tile");
+    btn.type = "button";
+    btn.style.setProperty("--i", String(idx));
+    btn.setAttribute("aria-pressed", ex.id === state.exam ? "true" : "false");
+    btn.appendChild(el("span", "ex-ico", ex.ico));
+    var tx = el("span", "ex-txt");
+    tx.appendChild(el("span", "ex-name", ex.label));
+    tx.appendChild(el("span", "ex-sub", ex.sub + " · " + ex.subjects.length + " विषय"));
+    btn.appendChild(tx);
+    btn.addEventListener("click", function(){
+      if(state.exam !== ex.id){
+        state.exam = ex.id;
+        if(ex.subjects.indexOf(state.subject) === -1){
+          state.subject = ex.subjects[0];
+          $("inpTopic").value = "";
+        }
+        renderSelectedExamTrigger();
+        renderExamGrid();
+        renderSubjectGrid();
+        renderSelectedSubjectTrigger();
+        renderTopicSuggestions();
+        updateDockSummary();
+        replayAnimClass($("btnOpenExamPicker"), "pop-flash");
+        replayAnimClass($("btnOpenSubjectPicker"), "pop-flash");
+      }
+      closeExamSheet();
+    });
+    grid.appendChild(btn);
+  });
+}
+
+/* Render Step 2: Only Selected Exam's Real Subjects (inside Subject Popup Sheet) */
+function renderSubjectGrid(){
+  var ex = getExamObj(state.exam);
+  var grid = $("subjectGrid");
+  grid.innerHTML = "";
+  $("subjectCountBadge").textContent = "सिलेबस के " + ex.subjects.length + " विषय";
+
+  if(ex.subjects.indexOf(state.subject) === -1){
+    state.subject = ex.subjects[0];
+  }
+
+  ex.subjects.forEach(function(subj, idx){
+    var btn = el("button", "subj-btn");
+    btn.type = "button";
+    btn.style.setProperty("--i", String(idx));
+    btn.setAttribute("aria-pressed", subj === state.subject ? "true" : "false");
+    btn.appendChild(el("span", "subj-ico", SUBJECT_ICONS[subj] || "📘"));
+    btn.appendChild(el("span", "subj-lbl", subj));
+    btn.addEventListener("click", function(){
+      if(state.subject !== subj){
+        state.subject = subj;
+        $("inpTopic").value = "";
+        renderSubjectGrid();
+        renderSelectedSubjectTrigger();
+        renderTopicSuggestions();
+        updateDockSummary();
+        replayAnimClass($("btnOpenSubjectPicker"), "pop-flash");
+      }
+      closeSubjectSheet();
+    });
+    grid.appendChild(btn);
+  });
+}
+
+function updateDockSummary(){
+  var ex = getExamObj(state.exam);
+  var tp = $("inpTopic").value.trim();
+  var box = $("dockSummary");
+  box.innerHTML = "";
+  box.appendChild(el("b", "", ex.label));
+  box.appendChild(document.createTextNode(" · " + state.subject + (tp ? " (" + tp + ")" : "") + " · " + state.count + " प्रश्न"));
+}
+
+/* Topic suggestions */
+function syncTopicClear(){
+  $("btnTopicClear").hidden = !$("inpTopic").value.trim();
+}
+function renderTopicSuggestions(){
+  var box = $("topicSuggest");
+  box.innerHTML = "";
+  var list = TOPIC_SUGGESTIONS[state.subject] || [];
+  var curVal = $("inpTopic").value.trim();
+  list.forEach(function(t, idx){
+    var b = el("button", "s-chip chip-anim" + (t === curVal ? " active" : ""), t);
+    b.type = "button";
+    b.style.setProperty("--i", String(idx));
+    b.addEventListener("click", function(){
+      $("inpTopic").value = t;
+      syncTopicClear();
+      box.querySelectorAll(".s-chip").forEach(function(c){ c.classList.remove("active"); });
+      b.classList.add("active");
+      updateDockSummary();
+    });
+    box.appendChild(b);
+  });
+  syncTopicClear();
+}
+$("inpTopic").addEventListener("input", function(){
+  var cur = $("inpTopic").value.trim();
+  syncTopicClear();
+  $("topicSuggest").querySelectorAll(".s-chip").forEach(function(c){
+    c.classList.toggle("active", c.textContent === cur);
+  });
+  updateDockSummary();
+});
+$("btnTopicClear").addEventListener("click", function(){
+  $("inpTopic").value = "";
+  syncTopicClear();
+  $("topicSuggest").querySelectorAll(".s-chip").forEach(function(c){ c.classList.remove("active"); });
+  updateDockSummary();
+  $("inpTopic").focus();
+});
+
+/* Palette sheet controls */
+function openPaletteSheet(){
+  $("paletteSheet").classList.add("open");
+  $("sheetBackdrop").classList.add("show");
+  $("sheetBackdrop").setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+function closePaletteSheet(){
+  $("paletteSheet").classList.remove("open");
+  $("sheetBackdrop").classList.remove("show");
+  $("sheetBackdrop").setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+$("btnOpenSheet").addEventListener("click", openPaletteSheet);
+$("btnCloseSheet").addEventListener("click", closePaletteSheet);
+$("sheetBackdrop").addEventListener("click", closePaletteSheet);
+
 function showView(name){
+  closeExamSheet();
+  closeSubjectSheet();
+  closePaletteSheet();
+  closeConfirmModal();
   $("viewSetup").hidden = (name !== "setup");
   $("viewLoading").hidden = (name !== "loading");
   $("viewTest").hidden = (name !== "test");
   $("viewResult").hidden = (name !== "result");
+
+  var ft = $("siteFooter");
+  ft.classList.remove("footer-dock-pad", "setup-pad", "test-pad");
+  if(name === "setup") ft.classList.add("footer-dock-pad", "setup-pad");
+  else if(name === "test") ft.classList.add("footer-dock-pad", "test-pad");
+
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -909,22 +1956,23 @@ function formatTime(sec){
   return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
 }
 
-/* Segmented pills handler */
-document.querySelectorAll(".pills").forEach(function(group){
+/* Segmented settings handlers */
+document.querySelectorAll("[data-group]").forEach(function(group){
   var gName = group.getAttribute("data-group");
   group.addEventListener("click", function(e){
-    var btn = e.target.closest(".pill-btn");
+    var btn = e.target.closest("button[data-val]");
     if(!btn) return;
-    group.querySelectorAll(".pill-btn").forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+    group.querySelectorAll("button[data-val]").forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
     btn.setAttribute("aria-pressed", "true");
     var val = btn.getAttribute("data-val");
     if(gName === "count"){
-      state.count = parseInt(val, 10) || 10;
+      state.count = Math.min(15, Math.max(5, parseInt(val, 10) || 15));
       var tSel = $("selTime");
       if(tSel.value !== "0"){
         var matchOpt = Array.from(tSel.options).find(function(o){ return o.value === String(state.count); });
         if(matchOpt) tSel.value = matchOpt.value;
       }
+      updateDockSummary();
     } else if(gName === "language"){
       state.language = val;
     } else if(gName === "difficulty"){
@@ -933,35 +1981,7 @@ document.querySelectorAll(".pills").forEach(function(group){
   });
 });
 
-/* Topic suggestion chips */
-function renderTopicSuggestions(){
-  var subj = $("selSubject").value;
-  var box = $("topicSuggest");
-  box.innerHTML = "";
-  var list = TOPIC_SUGGESTIONS[subj] || [];
-  list.forEach(function(t){
-    var b = el("button", "s-chip", t);
-    b.type = "button";
-    b.addEventListener("click", function(){
-      $("inpTopic").value = t;
-      box.querySelectorAll(".s-chip").forEach(function(c){ c.classList.remove("active"); });
-      b.classList.add("active");
-    });
-    box.appendChild(b);
-  });
-}
-$("selSubject").addEventListener("change", function(){
-  $("inpTopic").value = "";
-  renderTopicSuggestions();
-});
-$("inpTopic").addEventListener("input", function(){
-  var cur = $("inpTopic").value.trim();
-  $("topicSuggest").querySelectorAll(".s-chip").forEach(function(c){
-    c.classList.toggle("active", c.textContent === cur);
-  });
-});
-
-/* History management */
+/* History storage */
 function getHistory(){
   try{
     var arr = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
@@ -998,22 +2018,26 @@ $("btnClearHistory").addEventListener("click", function(){
   renderHistory();
 });
 
-/* Error helper */
 function showSetupError(msg){
   var box = $("setupErr");
   box.textContent = msg;
   box.hidden = false;
+  box.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 function clearSetupError(){
   $("setupErr").hidden = true;
   $("setupErr").textContent = "";
+}
+function stopLoadingTimers(){
+  clearInterval(state.loadingTimerId);
+  clearInterval(state.loadingSecId);
 }
 
 /* Generate test via Cloudflare Worker */
 async function generateAndStart(config){
   clearSetupError();
   if(!WORKER_URL || WORKER_URL.indexOf("YOUR-SUBDOMAIN") !== -1){
-    showSetupError("अभी WORKER_URL सेट नहीं हुआ है। कृपया ai-test.html के <script> में अपना असली Cloudflare Worker URL पेस्ट करें।");
+    showSetupError("अभी WORKER_URL सेट नहीं हुआ है। कृपया अपना असली Cloudflare Worker URL जोड़ें।");
     showView("setup");
     return;
   }
@@ -1023,22 +2047,27 @@ async function generateAndStart(config){
   showView("loading");
 
   var steps = [
-    "सिलेबस और स्तर के अनुसार प्रश्न चुने जा रहे हैं...",
+    "परीक्षा के स्तर अनुसार प्रश्न बन रहे हैं...",
     "4 विकल्प और सही उत्तर तैयार हो रहे हैं...",
     "हर प्रश्न की व्याख्या जोड़ी जा रही है...",
-    "लगभग तैयार है, बस कुछ सेकंड और..."
+    "बस कुछ ही सेकंड में टेस्ट खुल जाएगा..."
   ];
-  var si = 0;
+  var si = 0, sec = 0;
   $("loadingStep").textContent = steps[0];
-  clearInterval(state.loadingTimerId);
+  $("loadingSec").textContent = "0 सेकंड";
+  stopLoadingTimers();
   state.loadingTimerId = setInterval(function(){
     si = (si + 1) % steps.length;
     $("loadingStep").textContent = steps[si];
   }, 2600);
+  state.loadingSecId = setInterval(function(){
+    sec++;
+    $("loadingSec").textContent = sec + " सेकंड";
+  }, 1000);
 
   try{
     var controller = new AbortController();
-    var timeoutId = setTimeout(function(){ controller.abort(); }, 45000);
+    var timeoutId = setTimeout(function(){ controller.abort(); }, 50000);
     var res = await fetch(WORKER_URL.replace(/\/+$/, ""), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -1056,27 +2085,27 @@ async function generateAndStart(config){
       throw new Error("AI से प्रश्न सही फ़ॉर्मैट में नहीं मिले। कृपया दोबारा प्रयास करें।");
     }
 
-    clearInterval(state.loadingTimerId);
+    stopLoadingTimers();
     beginTest(data, config);
   }catch(err){
-    clearInterval(state.loadingTimerId);
+    stopLoadingTimers();
     showView("setup");
     if(err && err.name === "AbortError"){
-      showSetupError("जवाब आने में बहुत देर हो गई (Timeout)। कृपया प्रश्नों की संख्या 10 रखें और दोबारा कोशिश करें।");
+      showSetupError("जवाब आने में बहुत देर हो गई (Timeout)। कृपया 5 या 10 प्रश्न चुनकर दोबारा कोशिश करें।");
     } else {
-      showSetupError("टेस्ट लोड नहीं हो पाया: " + (err && err.message ? err.message : "कृपया इंटरनेट या Worker सेटिंग जांचें।"));
+      showSetupError("टेस्ट लोड नहीं हो पाया: " + (err && err.message ? err.message : "कृपया इंटरनेट कनेक्शन या सर्वर सेटिंग जांचें।"));
     }
   }
 }
 
 $("btnStart").addEventListener("click", function(){
   var cfg = {
-    exam: $("selExam").value,
-    subject: $("selSubject").value,
+    exam: state.exam,
+    subject: state.subject,
     topic: $("inpTopic").value.trim(),
     language: state.language,
     difficulty: state.difficulty,
-    count: state.count,
+    count: Math.min(15, Math.max(5, state.count)),
     timeMin: parseInt($("selTime").value, 10) || 0,
     negMark: parseFloat($("selNeg").value) || 0
   };
@@ -1134,9 +2163,9 @@ function recordCurrentQuestionTime(){
 function startTimer(){
   clearInterval(state.timerId);
   var box = $("timerBox");
-  box.className = "timer";
+  box.className = "timer-pill";
   if(state.timeMin <= 0){
-    box.textContent = "∞ फ्री टाइम";
+    box.textContent = "∞ फ्री";
     return;
   }
   state.remainingSec = state.timeMin * 60;
@@ -1144,11 +2173,8 @@ function startTimer(){
   state.timerId = setInterval(function(){
     state.remainingSec--;
     box.textContent = "⏱ " + formatTime(state.remainingSec);
-    if(state.remainingSec <= 60){
-      box.className = "timer danger";
-    } else if(state.remainingSec <= 180){
-      box.className = "timer warn";
-    }
+    if(state.remainingSec <= 60) box.className = "timer-pill danger";
+    else if(state.remainingSec <= 180) box.className = "timer-pill warn";
     if(state.remainingSec <= 0){
       clearInterval(state.timerId);
       finishTest();
@@ -1165,7 +2191,15 @@ function updateTopBar(){
   var ans = countAnswered();
   $("testProgressText").textContent = "प्रश्न " + (state.curIdx + 1) + " / " + n + " · हल किए: " + ans;
   $("palSummary").textContent = ans + " / " + n;
+  $("dockCount").textContent = ans + "/" + n;
   $("progFill").style.width = ((ans / n) * 100) + "%";
+}
+
+function jumpToQuestion(idx){
+  recordCurrentQuestionTime();
+  state.curIdx = idx;
+  renderQuestion();
+  closePaletteSheet();
 }
 
 function renderQuestion(){
@@ -1173,7 +2207,8 @@ function renderQuestion(){
   var qObj = state.questions[i];
   var n = state.questions.length;
 
-  $("qNum").textContent = "प्रश्न " + (i + 1) + " / " + n;
+  replayAnimClass(document.querySelector(".q-card"), "q-swap");
+  $("qNum").textContent = "Q" + (i + 1) + " / " + n;
   $("qTopic").textContent = qObj.topic;
   $("qText").textContent = qObj.q;
 
@@ -1183,44 +2218,77 @@ function renderQuestion(){
     var btn = el("button", "opt" + (state.answers[i] === k ? " selected" : ""));
     btn.type = "button";
     btn.appendChild(el("span", "opt-key", OPT_LABELS[k]));
-    var sp = el("span", "", optText);
-    btn.appendChild(sp);
+    btn.appendChild(el("span", "opt-txt", optText));
     btn.addEventListener("click", function(){
       state.answers[i] = k;
       optsWrap.querySelectorAll(".opt").forEach(function(o, idx){
         o.classList.toggle("selected", idx === k);
       });
+      $("btnClear").disabled = false;
       renderPalette();
       updateTopBar();
     });
     optsWrap.appendChild(btn);
   });
 
+  $("btnClear").disabled = (state.answers[i] === null);
   $("btnReview").classList.toggle("marked", state.reviews[i]);
-  $("btnReview").textContent = state.reviews[i] ? "🔖 रिव्यू हटाएँ" : "🔖 रिव्यू";
-  $("btnPrev").disabled = (i === 0);
-  $("btnNext").textContent = (i === n - 1) ? "सबमिट करें ✓" : "अगला →";
+  $("btnReview").textContent = state.reviews[i] ? "🔖 मार्क्ड" : "🔖 रिव्यू";
+
+  var isFirst = (i === 0), isLast = (i === n - 1);
+  $("btnPrev").disabled = isFirst;
+  $("btnPrevDesk").disabled = isFirst;
+
+  var nextTxt = isLast ? "सबमिट ✓" : "अगला →";
+  $("btnNext").textContent = nextTxt;
+  $("btnNext").classList.toggle("finish", isLast);
+  $("btnNextDesk").textContent = nextTxt;
+  $("btnNextDesk").classList.toggle("finish", isLast);
+
   renderPalette();
   updateTopBar();
+
+  var activeDot = $("jumpStrip").querySelector(".cur");
+  if(activeDot && activeDot.scrollIntoView){
+    activeDot.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }
 }
 
 function renderPalette(){
   var grid = $("palGrid");
+  var strip = $("jumpStrip");
   grid.innerHTML = "";
+  strip.innerHTML = "";
+
   state.questions.forEach(function(_, i){
-    var cls = "pal-btn";
-    if(state.answers[i] !== null) cls += " ans";
-    if(state.reviews[i]) cls += " rev";
-    if(i === state.curIdx) cls += " cur";
-    var b = el("button", cls, String(i + 1));
+    var mod = "";
+    if(state.answers[i] !== null) mod += " ans";
+    if(state.reviews[i]) mod += " rev";
+    if(i === state.curIdx) mod += " cur";
+
+    var b = el("button", "pal-btn" + mod, String(i + 1));
     b.type = "button";
-    b.addEventListener("click", function(){
-      recordCurrentQuestionTime();
-      state.curIdx = i;
-      renderQuestion();
-    });
+    b.addEventListener("click", function(){ jumpToQuestion(i); });
     grid.appendChild(b);
+
+    var j = el("button", "j-dot" + mod, String(i + 1));
+    j.type = "button";
+    j.addEventListener("click", function(){ jumpToQuestion(i); });
+    strip.appendChild(j);
   });
+}
+
+function goPrev(){
+  if(state.curIdx > 0) jumpToQuestion(state.curIdx - 1);
+}
+function goNext(){
+  recordCurrentQuestionTime();
+  if(state.curIdx < state.questions.length - 1){
+    state.curIdx++;
+    renderQuestion();
+  } else {
+    openConfirmModal();
+  }
 }
 
 $("btnClear").addEventListener("click", function(){
@@ -1231,41 +2299,56 @@ $("btnReview").addEventListener("click", function(){
   state.reviews[state.curIdx] = !state.reviews[state.curIdx];
   renderQuestion();
 });
-$("btnPrev").addEventListener("click", function(){
-  if(state.curIdx > 0){
-    recordCurrentQuestionTime();
-    state.curIdx--;
-    renderQuestion();
-  }
-});
-$("btnNext").addEventListener("click", function(){
-  recordCurrentQuestionTime();
-  if(state.curIdx < state.questions.length - 1){
-    state.curIdx++;
-    renderQuestion();
-  } else {
-    openConfirmModal();
-  }
-});
+$("btnPrev").addEventListener("click", goPrev);
+$("btnPrevDesk").addEventListener("click", goPrev);
+$("btnNext").addEventListener("click", goNext);
+$("btnNextDesk").addEventListener("click", goNext);
 
 function openConfirmModal(){
+  closePaletteSheet();
   var n = state.questions.length;
   var ans = countAnswered();
   var rev = state.reviews.filter(Boolean).length;
   $("cmAns").textContent = ans;
   $("cmSkip").textContent = n - ans;
   $("cmRev").textContent = rev;
-  $("confirmModal").hidden = false;
+  $("confirmModal").classList.add("show");
+  $("confirmModal").setAttribute("aria-hidden", "false");
 }
+function closeConfirmModal(){
+  $("confirmModal").classList.remove("show");
+  $("confirmModal").setAttribute("aria-hidden", "true");
+}
+
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape"){
+    if($("confirmModal").classList.contains("show")) closeConfirmModal();
+    else if($("examSheet").classList.contains("open")) closeExamSheet();
+    else if($("subjectSheet").classList.contains("open")) closeSubjectSheet();
+    else if($("paletteSheet").classList.contains("open")) closePaletteSheet();
+    return;
+  }
+  if(!state.inTest || $("confirmModal").classList.contains("show")) return;
+  if(e.key === "ArrowLeft") goPrev();
+  else if(e.key === "ArrowRight") goNext();
+  else if(["1","2","3","4"].indexOf(e.key) !== -1){
+    var idx = parseInt(e.key, 10) - 1;
+    var optBtns = $("optsWrap").querySelectorAll(".opt");
+    if(optBtns[idx]) optBtns[idx].click();
+  }
+});
+
 $("btnSubmitTop").addEventListener("click", openConfirmModal);
 $("btnSubmitPal").addEventListener("click", openConfirmModal);
-$("cmCancel").addEventListener("click", function(){ $("confirmModal").hidden = true; });
+$("cmCancel").addEventListener("click", closeConfirmModal);
+$("confirmModal").addEventListener("click", function(e){
+  if(e.target === $("confirmModal")) closeConfirmModal();
+});
 $("cmOk").addEventListener("click", function(){
-  $("confirmModal").hidden = true;
+  closeConfirmModal();
   finishTest();
 });
 
-/* Prevent accidental tab close during live test */
 window.addEventListener("beforeunload", function(e){
   if(state.inTest){
     e.preventDefault();
@@ -1273,12 +2356,13 @@ window.addEventListener("beforeunload", function(e){
   }
 });
 
-/* Compute Results & Report */
+/* Results & Analytics */
 var lastResultSummary = null;
 
 function finishTest(){
   recordCurrentQuestionTime();
   clearInterval(state.timerId);
+  closePaletteSheet();
   state.inTest = false;
 
   var n = state.questions.length;
@@ -1290,14 +2374,11 @@ function finishTest(){
     if(!topicMap[q.topic]) topicMap[q.topic] = { total: 0, correct: 0, wrong: 0, skip: 0 };
     topicMap[q.topic].total++;
     if(chosen === null){
-      skip++;
-      topicMap[q.topic].skip++;
+      skip++; topicMap[q.topic].skip++;
     } else if(chosen === q.ans){
-      correct++;
-      topicMap[q.topic].correct++;
+      correct++; topicMap[q.topic].correct++;
     } else {
-      wrong++;
-      topicMap[q.topic].wrong++;
+      wrong++; topicMap[q.topic].wrong++;
     }
   });
 
@@ -1313,7 +2394,7 @@ function finishTest(){
   $("resTime").textContent = formatTime(totalSec);
 
   var headline = "अच्छी कोशिश! और अभ्यास करें";
-  if(acc >= 85) headline = "🏆 शानदार प्रदर्शन! टॉप लेवल तैयारी";
+  if(acc >= 85) headline = "🏆 शानदार प्रदर्शन! टॉप लेवल";
   else if(acc >= 65) headline = "👍 बढ़िया प्रदर्शन! थोड़ा और निखारें";
   else if(acc >= 45) headline = "💪 ठीक शुरुआत! कमज़ोर टॉपिक दोहराएँ";
   $("resHeadline").textContent = headline;
@@ -1326,7 +2407,13 @@ function finishTest(){
   ring.style.transition = "stroke-dashoffset .8s ease";
   ring.style.strokeDashoffset = String(circ - (circ * pctScore / 100));
 
-  /* Topic breakdown */
+  var tabLabels = { all: "सभी (" + n + ")", wrong: "गलत (" + wrong + ")", correct: "सही (" + correct + ")", skip: "छोड़े (" + skip + ")" };
+  $("revTabs").querySelectorAll(".rev-tab").forEach(function(t){
+    var f = t.getAttribute("data-filter");
+    t.textContent = tabLabels[f] || f;
+    t.setAttribute("aria-pressed", f === "all" ? "true" : "false");
+  });
+
   var tBox = $("topicReportList");
   var wBox = $("weakCtaRow");
   tBox.innerHTML = "";
@@ -1359,7 +2446,7 @@ function finishTest(){
 
   if(weakTopics.length){
     weakTopics.slice(0, 3).forEach(function(wt){
-      var b = el("button", "btn-weak", "🎯 " + wt + " का नया टेस्ट बनाएँ (10 प्रश्न)");
+      var b = el("button", "btn-weak", "🎯 " + wt + " — दोबारा टेस्ट (10 प्रश्न)");
       b.type = "button";
       b.addEventListener("click", function(){
         var cfg = Object.assign({}, state.lastConfig, { topic: wt, count: 10, timeMin: 10 });
@@ -1385,7 +2472,6 @@ function finishTest(){
   showView("result");
 }
 
-/* Review filter */
 $("revTabs").addEventListener("click", function(e){
   var b = e.target.closest(".rev-tab");
   if(!b) return;
@@ -1409,7 +2495,7 @@ function renderReview(filter){
     var meta = el("div", "rev-meta");
     var stLabel = (status === "correct") ? "✅ सही" : (status === "wrong" ? "❌ गलत" : "⚪ छोड़ा गया");
     meta.appendChild(el("strong", "", "Q" + (i + 1) + " · " + stLabel + " · " + q.topic));
-    meta.appendChild(el("span", "", "समय: " + Math.round(state.qTimes[i] || 0) + " सेकंड"));
+    meta.appendChild(el("span", "", Math.round(state.qTimes[i] || 0) + " सेकंड"));
     card.appendChild(meta);
     card.appendChild(el("div", "rev-q", q.q));
 
@@ -1418,11 +2504,10 @@ function renderReview(filter){
       var cls = "rev-opt";
       if(k === q.ans) cls += " right";
       else if(k === chosen && chosen !== q.ans) cls += " wrong";
-      var prefix = OPT_LABELS[k] + ") ";
       var suffix = "";
-      if(k === q.ans) suffix = "  ✓ (सही)";
-      else if(k === chosen && chosen !== q.ans) suffix = "  ✗ (आपका उत्तर)";
-      opts.appendChild(el("div", cls, prefix + oText + suffix));
+      if(k === q.ans) suffix = "  ✓";
+      else if(k === chosen && chosen !== q.ans) suffix = "  ✗ (आपका)";
+      opts.appendChild(el("div", cls, OPT_LABELS[k] + ") " + oText + suffix));
     });
     card.appendChild(opts);
     card.appendChild(el("div", "rev-exp", "💡 व्याख्या: " + q.exp));
@@ -1449,27 +2534,38 @@ $("btnShareWa").addEventListener("click", function(){
   window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
 });
 
-/* Support URL params like ai-test.html?subject=... */
+/* URL params support (e.g. ai-test.html?exam=BSTC&subject=हिन्दी) */
 function applyUrlParams(){
   try{
     var p = new URLSearchParams(location.search);
     var ex = p.get("exam"), sub = p.get("subject"), tp = p.get("topic");
     if(ex){
-      Array.from($("selExam").options).forEach(function(o){
-        if(o.value.toLowerCase().indexOf(ex.toLowerCase()) !== -1) $("selExam").value = o.value;
+      var foundEx = EXAMS.find(function(x){
+        return x.id.toLowerCase().indexOf(ex.toLowerCase()) !== -1 || x.label.toLowerCase().indexOf(ex.toLowerCase()) !== -1;
       });
+      if(foundEx){
+        state.exam = foundEx.id;
+        state.subject = foundEx.subjects[0];
+      }
     }
     if(sub){
-      Array.from($("selSubject").options).forEach(function(o){
-        if(o.value.toLowerCase().indexOf(sub.toLowerCase()) !== -1) $("selSubject").value = o.value;
+      var curEx = getExamObj(state.exam);
+      var foundSub = curEx.subjects.find(function(s){
+        return s.toLowerCase().indexOf(sub.toLowerCase()) !== -1;
       });
+      if(foundSub) state.subject = foundSub;
     }
     if(tp) $("inpTopic").value = tp;
   }catch(e){}
 }
 
 applyUrlParams();
+renderSelectedExamTrigger();
+renderExamGrid();
+renderSubjectGrid();
+renderSelectedSubjectTrigger();
 renderTopicSuggestions();
+updateDockSummary();
 renderHistory();
 </script>
 </body>
