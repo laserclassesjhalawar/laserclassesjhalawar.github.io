@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI प्रैक्टिस टेस्ट टूल | Laser Classes Jhalawar</title>
+<meta name="description" content="Laser Classes Jhalawar का फ्री AI प्रैक्टिस टेस्ट जनरेटर — REET, BSTC, CET, पटवारी, VDO, पुलिस व LDC के लिए कस्टम मॉक टेस्ट, टाइमर, व्याख्या और कमज़ोर टॉपिक रिपोर्ट।">
+<meta name="theme-color" content="#0a1450">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1450;
+  --deep:#060d36;
+  --panel:#0e1b63;
+  --gold:#ffc83d;
+  --gold2:#ffd45e;
+  --cream:#fffaf0;
+  --ink:#0a1450;
+  --soft:#4a5278;
+  --green:#16a34a;
+  --green-soft:#dcfce7;
+  --red:#dc2626;
+  --red-soft:#fee2e2;
+  --purple:#7e22ce;
+  --purple-soft:#f3e8ff;
+  --amber:#d97706;
+  --head:"Poppins","Hind","Noto Sans Devanagari",sans-serif;
+  --sans:"Hind","Noto Sans Devanagari",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--deep);
+  color:#fff;
+  font:400 1rem/1.55 var(--sans);
+  min-height:100dvh;
+  overflow-x:hidden;
+  display:flex;
+  flex-direction:column;
+}
+button,input,select{font-family:inherit}
+:focus-visible{outline:2.5px solid var(--gold);outline-offset:2px}
+::selection{background:var(--gold);color:var(--navy)}
+
+/* Ambient Background */
+.bg{
+  position:fixed;inset:0;z-index:-1;overflow:hidden;
+  background:linear-gradient(160deg,#0a1450 0%,#060d36 74%);
+  pointer-events:none;
+}
+.bg i{
+  position:absolute;border-radius:50%;filter:blur(14px);
+  animation:drift 18s ease-in-out infinite alternate;
+}
+.bg i:nth-child(1){
+  width:34rem;height:34rem;right:-11rem;top:-10rem;
+  background:radial-gradient(circle,rgba(255,200,61,.26),transparent 66%);
+}
+.bg i:nth-child(2){
+  width:38rem;height:38rem;left:-14rem;bottom:-12rem;
+  background:radial-gradient(circle,rgba(75,105,255,.32),transparent 66%);
+  animation-delay:-6s;
+}
+.bg::after{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 25%,#000 45%,transparent 100%);
+  mask-image:radial-gradient(ellipse 85% 75% at 50% 25%,#000 45%,transparent 100%);
+}
+@keyframes drift{to{transform:translate(-2rem,1.8rem) scale(1.08)}}
+
+/* Top Utility Bar */
+.utilbar{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;gap:.65rem;
+  padding:.55rem 1rem;padding-top:calc(.55rem + env(safe-area-inset-top));
+  background:rgba(6,13,54,.88);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,200,61,.3);
+}
+.utilbar a{color:#e8edff;text-decoration:none}
+.brand{display:flex;align-items:center;gap:.55rem;color:#fff!important}
+.brand img{width:2.1rem;height:2.1rem;border-radius:8px;flex:none;object-fit:cover;background:#16267c}
+.brand-fallback{
+  width:2.1rem;height:2.1rem;border-radius:8px;flex:none;
+  display:grid;place-items:center;font:800 .85rem var(--head);
+  background:linear-gradient(135deg,#ffe48a,var(--gold));color:var(--navy);
+}
+.brand span{font:700 .95rem var(--head);white-space:nowrap}
+.util-right{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;justify-content:flex-end}
+.util-pill{
+  display:inline-flex;align-items:center;gap:.28rem;
+  padding:.32rem .68rem;border-radius:999px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,200,61,.35);
+  color:var(--gold2)!important;font-size:.78rem;font-weight:600;
+  transition:background .15s ease,transform .15s ease;
+}
+.util-pill:hover{background:rgba(255,200,61,.18);transform:translateY(-1px)}
+
+/* Main Wrapper */
+.wrap{width:100%;max-width:62rem;margin:0 auto;padding:1.25rem .95rem 2.2rem;flex:1}
+
+/* Hero Header */
+.hero{text-align:center;margin-bottom:1.15rem}
+.badge{
+  display:inline-flex;align-items:center;gap:.35rem;
+  padding:.28rem .92rem;margin-bottom:.65rem;border-radius:999px;
+  font:700 .78rem/1.2 var(--sans);color:var(--navy);
+  background:linear-gradient(180deg,#ffe48a,var(--gold));
+  box-shadow:0 0 18px rgba(255,200,61,.45),0 4px 12px rgba(0,0,0,.22);
+}
+h1{
+  font:800 clamp(1.55rem,5.4vw,2.25rem)/1.25 var(--head);
+  color:var(--gold2);margin-bottom:.32rem;
+}
+.sub{color:#d5dfff;font-size:.94rem;max-width:38rem;margin:0 auto}
+.disclaimer-note{
+  display:inline-block;margin-top:.65rem;padding:.35rem .85rem;border-radius:10px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,200,61,.25);
+  color:#cbd5f5;font-size:.78rem;
+}
+
+/* Setup Panel */
+.panel{
+  background:linear-gradient(165deg,rgba(255,255,255,.11),rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.2);
+  border-top:4px solid var(--gold);
+  border-radius:22px;padding:1.25rem 1.1rem;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:0 16px 40px rgba(0,0,0,.28);
+}
+.form-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+@media(min-width:44rem){
+  .form-grid{grid-template-columns:1fr 1fr;gap:1.1rem 1.25rem}
+  .span-2{grid-column:1 / -1}
+}
+.field label{
+  display:flex;align-items:center;gap:.35rem;
+  font:700 .88rem var(--sans);color:var(--gold2);margin-bottom:.42rem;
+}
+.field select,.field input[type="text"]{
+  width:100%;padding:.68rem .85rem;border-radius:13px;
+  border:1.5px solid rgba(255,255,255,.22);
+  background:rgba(6,13,54,.72);color:#fff;
+  font-size:.95rem;font-weight:500;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.field select option{background:#0a1450;color:#fff}
+.field select:focus,.field input[type="text"]:focus{
+  outline:none;border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(255,200,61,.2);
+}
+.field input::placeholder{color:#9ca8d6}
+
+/* Topic suggestion chips */
+.suggest-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.s-chip{
+  cursor:pointer;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.07);color:#dbe4ff;
+  padding:.24rem .62rem;border-radius:999px;font-size:.75rem;font-weight:500;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.s-chip:hover,.s-chip.active{
+  background:rgba(255,200,61,.22);border-color:var(--gold);color:#fff;
+}
+
+/* Segmented Pill Groups */
+.pills{display:flex;flex-wrap:wrap;gap:.45rem}
+.pill-btn{
+  flex:1 1 auto;min-width:4.2rem;cursor:pointer;
+  padding:.52rem .75rem;border-radius:12px;
+  border:1.5px solid rgba(255,255,255,.2);
+  background:rgba(6,13,54,.55);color:#cfd8ff;
+  font:600 .86rem var(--sans);text-align:center;
+  transition:all .16s ease;
+}
+.pill-btn:hover{border-color:rgba(255,200,61,.55);color:#fff}
+.pill-btn[aria-pressed="true"]{
+  background:linear-gradient(180deg,#ffe07d,var(--gold));
+  border-color:var(--gold);color:var(--navy);font-weight:700;
+  box-shadow:0 4px 12px rgba(255,200,61,.3);
+}
+
+/* Main CTA Button */
+.cta-wrap{margin-top:1.25rem;display:flex;flex-direction:column;gap:.65rem;align-items:center}
+.btn-primary{
+  width:100%;max-width:26rem;cursor:pointer;border:0;
+  padding:.88rem 1.4rem;border-radius:15px;
+  font:800 1.04rem var(--head);color:var(--navy);
+  background:linear-gradient(180deg,#ffe48a,var(--gold));
+  box-shadow:0 8px 24px rgba(255,200,61,.35);
+  transition:transform .14s ease,filter .15s ease;
+}
+.btn-primary:hover{filter:brightness(1.04);transform:translateY(-2px)}
+.btn-primary:active{transform:scale(.98)}
+.btn-primary:disabled{opacity:.65;cursor:not-allowed;transform:none}
+
+.error-box{
+  width:100%;margin-top:.85rem;padding:.78rem .95rem;border-radius:13px;
+  background:rgba(220,38,38,.18);border:1.5px solid rgba(248,113,113,.65);
+  color:#fecaca;font-size:.88rem;line-height:1.5;
+}
+.error-box strong{color:#fff}
+
+/* History Strip */
+.history-card{
+  margin-top:1.25rem;padding:1rem;border-radius:18px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,200,61,.25);
+}
+.history-head{
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  margin-bottom:.65rem;
+}
+.history-head h2{font:700 .92rem var(--head);color:var(--gold2)}
+.link-btn{
+  border:0;background:none;color:#b7c4f0;font-size:.78rem;
+  cursor:pointer;text-decoration:underline;
+}
+.link-btn:hover{color:#fff}
+.history-list{display:grid;gap:.5rem}
+.h-row{
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  padding:.58rem .78rem;border-radius:12px;
+  background:rgba(6,13,54,.55);border:1px solid rgba(255,255,255,.12);
+  font-size:.83rem;
+}
+.h-meta{min-width:0}
+.h-title{font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h-sub{font-size:.74rem;color:#b7c4f0}
+.h-score{
+  flex:none;padding:.24rem .62rem;border-radius:999px;
+  font:700 .76rem var(--head);background:rgba(255,200,61,.16);color:var(--gold2);
+}
+
+/* Loading View */
+.loader-box{
+  max-width:30rem;margin:2rem auto;text-align:center;
+  padding:2.2rem 1.4rem;border-radius:22px;
+  background:linear-gradient(165deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+  border:1px solid rgba(255,200,61,.35);
+}
+.spinner{
+  width:3.6rem;height:3.6rem;margin:0 auto 1.1rem;border-radius:50%;
+  border:4px solid rgba(255,200,61,.2);border-top-color:var(--gold);
+  animation:spin .85s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader-box h2{font:700 1.18rem var(--head);color:var(--gold2);margin-bottom:.35rem}
+.loader-box p{color:#d5dfff;font-size:.9rem}
+.loader-step{
+  margin-top:.9rem;font-size:.82rem;color:#ffd45e;font-weight:600;
+  min-height:1.4em;
+}
+
+/* Live Test View */
+.test-top{
+  position:sticky;top:3.35rem;z-index:25;
+  display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;
+  padding:.68rem .9rem;margin-bottom:.85rem;border-radius:16px;
+  background:rgba(10,20,80,.94);
+  border:1.5px solid rgba(255,200,61,.4);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.t-title-wrap{min-width:0;flex:1}
+.t-title{font:700 .92rem/1.25 var(--head);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-count{font-size:.76rem;color:#cbd5f5;font-weight:600}
+.t-right{display:flex;align-items:center;gap:.5rem;flex:none}
+.timer{
+  display:inline-flex;align-items:center;gap:.32rem;
+  padding:.34rem .72rem;border-radius:999px;
+  font:800 .92rem var(--head);color:var(--gold2);
+  background:rgba(255,200,61,.14);border:1px solid rgba(255,200,61,.45);
+  min-width:5.2rem;justify-content:center;
+}
+.timer.warn{color:#fde68a;border-color:#f59e0b;background:rgba(245,158,11,.2)}
+.timer.danger{color:#fecaca;border-color:#ef4444;background:rgba(220,38,38,.32);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.btn-submit-top{
+  cursor:pointer;border:0;padding:.42rem .82rem;border-radius:999px;
+  background:linear-gradient(180deg,#4ade80,#16a34a);color:#042a12;
+  font:700 .8rem var(--sans);
+}
+
+.prog-track{
+  width:100%;height:6px;border-radius:999px;
+  background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:.9rem;
+}
+.prog-fill{
+  height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg,var(--gold),#ff8c1a);
+  transition:width .25s ease;
+}
+
+.test-layout{display:grid;grid-template-columns:1fr;gap:1rem}
+@media(min-width:52rem){
+  .test-layout{grid-template-columns:1fr 16.5rem;align-items:start}
+}
+
+/* Question Card */
+.q-card{
+  background:linear-gradient(180deg,#fffdf8,var(--cream));
+  color:var(--ink);border-radius:20px;padding:1.2rem 1.05rem;
+  border-top:5px solid var(--gold);
+  box-shadow:0 14px 36px rgba(0,0,0,.35);
+}
+.q-head{
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  margin-bottom:.75rem;padding-bottom:.55rem;border-bottom:1px solid #eadfc4;
+  flex-wrap:wrap;
+}
+.q-num{font:800 .92rem var(--head);color:var(--navy)}
+.q-topic{
+  padding:.18rem .6rem;border-radius:999px;
+  font:700 .72rem var(--sans);color:#1e3a8a;background:#dbeafe;
+}
+.q-text{
+  font:600 1.06rem/1.62 var(--sans);color:#0b1440;
+  margin-bottom:1rem;white-space:pre-line;
+}
+.opts{display:grid;gap:.6rem}
+.opt{
+  width:100%;text-align:left;cursor:pointer;
+  display:flex;align-items:flex-start;gap:.7rem;
+  padding:.75rem .85rem;border-radius:14px;
+  background:#fff;border:2px solid #dfd3b5;color:#111b4d;
+  font:500 .96rem/1.45 var(--sans);
+  transition:border-color .14s ease,background .14s ease,transform .1s ease;
+}
+.opt:hover{border-color:#2563eb;background:#f8fbff}
+.opt:active{transform:scale(.99)}
+.opt-key{
+  flex:none;width:1.75rem;height:1.75rem;border-radius:50%;
+  display:grid;place-items:center;font:800 .82rem var(--head);
+  background:#eef2ff;color:var(--navy);border:1.5px solid #c7d2fe;
+}
+.opt.selected{
+  background:#eff6ff;border-color:#1d4ed8;
+  box-shadow:0 4px 14px rgba(29,78,216,.16);
+}
+.opt.selected .opt-key{
+  background:#1d4ed8;border-color:#1d4ed8;color:#fff;
+}
+
+.q-actions{
+  display:flex;flex-wrap:wrap;gap:.55rem;justify-content:space-between;
+  margin-top:1.1rem;padding-top:.85rem;border-top:1px solid #eadfc4;
+}
+.q-actions-left,.q-actions-right{display:flex;gap:.5rem;flex-wrap:wrap}
+.btn-soft{
+  cursor:pointer;border:1.5px solid #cfc2a3;background:#fff;color:var(--ink);
+  padding:.52rem .85rem;border-radius:11px;font:600 .84rem var(--sans);
+  transition:background .15s ease;
+}
+.btn-soft:hover{background:#f5efe0}
+.btn-soft.marked{background:var(--purple-soft);border-color:var(--purple);color:var(--purple)}
+.btn-next{
+  cursor:pointer;border:0;padding:.56rem 1.15rem;border-radius:11px;
+  background:var(--navy);color:#fff;font:700 .86rem var(--sans);
+}
+.btn-next:hover{background:#16267c}
+.btn-next:disabled{opacity:.45;cursor:not-allowed}
+
+/* Palette Side Card */
+.palette-card{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  border-radius:18px;padding:.95rem;
+}
+.pal-head{
+  display:flex;align-items:center;justify-content:space-between;
+  font:700 .85rem var(--head);color:var(--gold2);margin-bottom:.65rem;
+}
+.pal-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.42rem}
+.pal-btn{
+  aspect-ratio:1;cursor:pointer;border-radius:10px;
+  border:1.5px solid rgba(255,255,255,.26);
+  background:rgba(6,13,54,.6);color:#e5ebff;
+  font:700 .84rem var(--head);transition:transform .12s ease;
+}
+.pal-btn:hover{transform:translateY(-1px)}
+.pal-btn.ans{background:var(--green);border-color:#4ade80;color:#fff}
+.pal-btn.rev{background:var(--purple);border-color:#c084fc;color:#fff}
+.pal-btn.ans.rev{box-shadow:inset 0 0 0 3px #4ade80}
+.pal-btn.cur{outline:2.5px solid var(--gold);outline-offset:1px}
+.pal-legend{
+  display:grid;grid-template-columns:1fr 1fr;gap:.38rem .5rem;
+  margin-top:.8rem;font-size:.73rem;color:#cbd5f5;
+}
+.leg{display:flex;align-items:center;gap:.35rem}
+.dot{width:11px;height:11px;border-radius:3px;flex:none}
+.dot.d-ans{background:var(--green)}
+.dot.d-rev{background:var(--purple)}
+.dot.d-un{background:rgba(6,13,54,.7);border:1.5px solid rgba(255,255,255,.35)}
+.dot.d-cur{border:2px solid var(--gold);background:transparent}
+.pal-submit{
+  width:100%;margin-top:.85rem;cursor:pointer;border:0;
+  padding:.62rem .9rem;border-radius:12px;
+  background:linear-gradient(180deg,#ffe48a,var(--gold));
+  color:var(--navy);font:800 .88rem var(--head);
+}
+
+/* Result View */
+.score-hero{
+  display:grid;grid-template-columns:1fr;gap:1.1rem;align-items:center;
+  padding:1.3rem 1.15rem;border-radius:22px;margin-bottom:1.1rem;
+  background:linear-gradient(165deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+  border:1px solid rgba(255,200,61,.4);
+}
+@media(min-width:44rem){
+  .score-hero{grid-template-columns:auto 1fr;gap:1.5rem;padding:1.5rem}
+}
+.ring-wrap{display:flex;flex-direction:column;align-items:center;gap:.3rem}
+.ring{position:relative;width:8.5rem;height:8.5rem}
+.ring svg{transform:rotate(-90deg);width:100%;height:100%}
+.ring-center{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+}
+.ring-pct{font:800 1.65rem/1.1 var(--head);color:var(--gold2)}
+.ring-lab{font-size:.72rem;color:#cbd5f5;font-weight:600}
+.score-info h2{font:800 1.32rem/1.25 var(--head);color:var(--gold2);margin-bottom:.22rem}
+.score-info p{color:#d5dfff;font-size:.88rem;margin-bottom:.75rem}
+.stat-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;
+}
+@media(max-width:34rem){.stat-row{grid-template-columns:repeat(2,1fr)}}
+.s-box{
+  padding:.58rem .45rem;border-radius:13px;text-align:center;
+  background:rgba(6,13,54,.6);border:1px solid rgba(255,255,255,.14);
+}
+.s-box b{display:block;font:800 1.15rem/1.2 var(--head)}
+.s-box span{font-size:.73rem;color:#cbd5f5}
+.s-box.ok b{color:#4ade80}
+.s-box.bad b{color:#f87171}
+.s-box.sk b{color:#cbd5e1}
+.s-box.tm b{color:var(--gold2)}
+
+/* Action row */
+.res-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.1rem}
+.btn-action{
+  flex:1 1 10.5rem;cursor:pointer;border:1.5px solid rgba(255,255,255,.24);
+  background:rgba(255,255,255,.09);color:#fff;
+  padding:.68rem .9rem;border-radius:13px;font:700 .86rem var(--sans);
+  text-align:center;transition:background .15s ease,transform .12s ease;
+}
+.btn-action:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
+.btn-action.gold{
+  background:linear-gradient(180deg,#ffe48a,var(--gold));
+  border-color:var(--gold);color:var(--navy);
+}
+.btn-action.wa{
+  background:#25d366;border-color:#25d366;color:#04361a;
+}
+
+/* Topic Report Card */
+.report-card{
+  padding:1.1rem;border-radius:18px;margin-bottom:1.15rem;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+}
+.report-card h3{font:700 1.02rem var(--head);color:var(--gold2);margin-bottom:.75rem}
+.topic-item{
+  margin-bottom:.68rem;padding:.65rem .78rem;border-radius:12px;
+  background:rgba(6,13,54,.55);border:1px solid rgba(255,255,255,.12);
+}
+.topic-item:last-child{margin-bottom:0}
+.topic-top{
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  margin-bottom:.38rem;flex-wrap:wrap;
+}
+.topic-name{font-weight:700;font-size:.9rem}
+.topic-tag{
+  padding:.14rem .55rem;border-radius:999px;font:700 .7rem var(--sans);
+}
+.t-weak{background:rgba(220,38,38,.28);color:#fecaca}
+.t-avg{background:rgba(245,158,11,.28);color:#fde68a}
+.t-good{background:rgba(22,163,74,.28);color:#bbf7d0}
+.t-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.t-fill{height:100%;border-radius:999px}
+.weak-cta-row{
+  display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.85rem;
+}
+.btn-weak{
+  cursor:pointer;border:1.5px solid #f87171;
+  background:rgba(220,38,38,.2);color:#fff;
+  padding:.48rem .85rem;border-radius:11px;font:700 .8rem var(--sans);
+}
+.btn-weak:hover{background:rgba(220,38,38,.36)}
+
+/* Review Section */
+.rev-head{
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  flex-wrap:wrap;margin-bottom:.75rem;
+}
+.rev-head h3{font:700 1.05rem var(--head);color:var(--gold2)}
+.rev-tabs{display:flex;gap:.38rem;flex-wrap:wrap}
+.rev-tab{
+  cursor:pointer;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.07);color:#dbe4ff;
+  padding:.3rem .72rem;border-radius:999px;font:600 .78rem var(--sans);
+}
+.rev-tab[aria-pressed="true"]{
+  background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700;
+}
+.rev-list{display:grid;gap:.8rem}
+.rev-card{
+  background:#fffdf8;color:var(--ink);border-radius:16px;padding:1rem;
+  border-left:5px solid #94a3b8;
+}
+.rev-card.ok{border-left-color:var(--green)}
+.rev-card.bad{border-left-color:var(--red)}
+.rev-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  font-size:.78rem;color:var(--soft);margin-bottom:.42rem;flex-wrap:wrap;
+}
+.rev-q{font:600 .98rem/1.5 var(--sans);color:#0b1440;margin-bottom:.65rem;white-space:pre-line}
+.rev-opts{display:grid;gap:.35rem;margin-bottom:.65rem}
+.rev-opt{
+  padding:.42rem .68rem;border-radius:9px;font-size:.86rem;
+  border:1px solid #e5dcc5;background:#fff;
+}
+.rev-opt.right{background:var(--green-soft);border-color:#22c55e;font-weight:700;color:#14532d}
+.rev-opt.wrong{background:var(--red-soft);border-color:#ef4444;color:#7f1d1d}
+.rev-exp{
+  padding:.58rem .75rem;border-radius:10px;
+  background:#eff6ff;border:1px solid #bfdbfe;
+  font-size:.84rem;color:#1e3a8a;line-height:1.5;
+}
+
+/* Confirm Modal */
+.modal-bg{
+  position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+  padding:1rem;background:rgba(6,13,54,.78);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.modal{
+  width:min(100%,25rem);background:#fffdf8;color:var(--ink);
+  border-radius:20px;padding:1.25rem;border-top:5px solid var(--gold);
+  box-shadow:0 20px 50px rgba(0,0,0,.5);text-align:center;
+}
+.modal h3{font:800 1.15rem var(--head);margin-bottom:.4rem}
+.modal p{font-size:.88rem;color:var(--soft);margin-bottom:.9rem}
+.m-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-bottom:1rem}
+.m-stat{padding:.5rem .3rem;border-radius:11px;background:#f4efe0;font-size:.75rem;color:var(--soft)}
+.m-stat b{display:block;font:800 1.15rem var(--head);color:var(--navy)}
+.m-btns{display:flex;gap:.55rem}
+.m-btns button{flex:1;padding:.62rem;border-radius:11px;font:700 .88rem var(--sans);cursor:pointer}
+.m-cancel{border:1.5px solid #d4c6a3;background:#fff;color:var(--ink)}
+.m-ok{border:0;background:linear-gradient(180deg,#4ade80,#16a34a);color:#042a12}
+
+/* Footer */
+footer{
+  background:rgba(4,9,38,.94);color:#b9c3e8;
+  border-top:1px solid rgba(255,200,61,.24);
+  padding:1.15rem 1rem calc(1.1rem + env(safe-area-inset-bottom));
+  text-align:center;font-size:.82rem;margin-top:auto;
+}
+footer a{color:var(--gold2);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+@media(max-width:40rem){
+  .util-pill{padding:.28rem .56rem;font-size:.73rem}
+  .panel{padding:1.05rem .85rem}
+  .test-top{top:3.1rem;padding:.55rem .65rem}
+  .pal-grid{grid-template-columns:repeat(5,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i></div>
+
+<div class="utilbar">
+  <a class="brand" href="index.html">
+    <img src="favicon.png" alt="Laser Classes" onerror="this.style.display='none';this.nextElementSibling.hidden=false;">
+    <span class="brand-fallback" hidden>LC</span>
+    <span>Laser Classes</span>
+  </a>
+  <div class="util-right">
+    <a class="util-pill" href="index.html">← होम</a>
+    <a class="util-pill" href="notes.html">📚 लाइब्रेरी</a>
+  </div>
+</div>
+
+<main class="wrap">
+  <!-- VIEW 1: SETUP -->
+  <section id="viewSetup">
+    <div class="hero">
+      <span class="badge">🎁 100% फ्री · लेज़र AI टेस्ट</span>
+      <h1>🤖 AI प्रैक्टिस टेस्ट जनरेटर</h1>
+      <p class="sub">अपनी परीक्षा, विषय और लेवल चुनें — सेकंडों में टाइमर, व्याख्या और कमज़ोर टॉपिक रिपोर्ट वाला नया टेस्ट तैयार!</p>
+      <div class="disclaimer-note">नोट: यह प्रश्न AI द्वारा अभ्यास के लिए बनाए जाते हैं (हूबहू पुराने शिफ्ट PYQ नहीं)। आधिकारिक जानकारी के लिए हमारे फ्री नोट्स देखें।</div>
+    </div>
+
+    <div class="panel">
+      <div class="form-grid">
+        <div class="field">
+          <label for="selExam">🎯 परीक्षा चुनें (Exam)</label>
+          <select id="selExam">
+            <option value="REET Level 1">REET Level 1</option>
+            <option value="REET Level 2">REET Level 2</option>
+            <option value="BSTC">BSTC (Pre D.El.Ed)</option>
+            <option value="CET 12+ Level">CET (12+ Level)</option>
+            <option value="CET Graduation Level">CET (Graduation Level)</option>
+            <option value="राजस्थान पटवारी">राजस्थान पटवारी</option>
+            <option value="VDO">VDO (ग्राम विकास अधिकारी)</option>
+            <option value="राजस्थान पुलिस कांस्टेबल">राजस्थान पुलिस कांस्टेबल</option>
+            <option value="राजस्थान LDC">राजस्थान LDC</option>
+            <option value="PTET">PTET</option>
+            <option value="4th Grade">राजस्थान 4th Grade</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="selSubject">📚 विषय चुनें (Subject)</label>
+          <select id="selSubject">
+            <option value="राजस्थान इतिहास">राजस्थान इतिहास</option>
+            <option value="राजस्थान कला व संस्कृति">राजस्थान कला व संस्कृति</option>
+            <option value="राजस्थान भूगोल">राजस्थान भूगोल</option>
+            <option value="राजस्थान करंट अफेयर">राजस्थान करंट अफेयर</option>
+            <option value="हिन्दी व्याकरण">हिन्दी व्याकरण</option>
+            <option value="General English">General English</option>
+            <option value="पर्यावरण अध्ययन (EVS)">पर्यावरण अध्ययन (EVS)</option>
+            <option value="शिक्षण अभिरुचि">शिक्षण अभिरुचि</option>
+            <option value="कंप्यूटर सामान्य ज्ञान">कंप्यूटर सामान्य ज्ञान</option>
+            <option value="भारतीय संविधान व राजस्थान पॉलिटी">भारतीय संविधान व राजस्थान पॉलिटी</option>
+            <option value="गणित (Maths)">गणित (Maths)</option>
+            <option value="रीजनिंग (Reasoning)">रीजनिंग (Reasoning)</option>
+          </select>
+        </div>
+
+        <div class="field span-2">
+          <label for="inpTopic">📌 खास टॉपिक (वैकल्पिक / Optional — खाली छोड़ने पर मिक्स्ड टेस्ट बनेगा)</label>
+          <input type="text" id="inpTopic" maxlength="80" placeholder="जैसे: संधि, 1857 की क्रांति, नदियाँ, Tense, MS Word...">
+          <div class="suggest-row" id="topicSuggest"></div>
+        </div>
+
+        <div class="field">
+          <label>🌐 माध्यम (Language)</label>
+          <div class="pills" data-group="language">
+            <button type="button" class="pill-btn" data-val="hindi" aria-pressed="true">हिन्दी</button>
+            <button type="button" class="pill-btn" data-val="english" aria-pressed="false">English</button>
+            <button type="button" class="pill-btn" data-val="bilingual" aria-pressed="false">दोनों</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>⚡ कठिनाई स्तर (Level)</label>
+          <div class="pills" data-group="difficulty">
+            <button type="button" class="pill-btn" data-val="easy" aria-pressed="false">Easy</button>
+            <button type="button" class="pill-btn" data-val="medium" aria-pressed="true">Medium</button>
+            <button type="button" class="pill-btn" data-val="hard" aria-pressed="false">Hard</button>
+            <button type="button" class="pill-btn" data-val="mixed" aria-pressed="false">Mixed</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>🔢 प्रश्नों की संख्या</label>
+          <div class="pills" data-group="count">
+            <button type="button" class="pill-btn" data-val="5" aria-pressed="false">5</button>
+            <button type="button" class="pill-btn" data-val="10" aria-pressed="true">10</button>
+            <button type="button" class="pill-btn" data-val="15" aria-pressed="false">15</button>
+            <button type="button" class="pill-btn" data-val="20" aria-pressed="false">20</button>
+            <button type="button" class="pill-btn" data-val="25" aria-pressed="false">25</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>⏱️ समय (Minutes) व नेगेटिव मार्किंग</label>
+          <div style="display:flex;gap:.5rem">
+            <select id="selTime" style="flex:1">
+              <option value="5">5 मिनट</option>
+              <option value="10" selected>10 मिनट</option>
+              <option value="15">15 मिनट</option>
+              <option value="20">20 मिनट</option>
+              <option value="25">25 मिनट</option>
+              <option value="30">30 मिनट</option>
+              <option value="0">बिना टाइमर</option>
+            </select>
+            <select id="selNeg" style="flex:1">
+              <option value="0" selected>Negative: बंद</option>
+              <option value="0.3333">Negative: −1/3</option>
+              <option value="0.25">Negative: −1/4</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-wrap">
+        <button type="button" id="btnStart" class="btn-primary">🚀 AI टेस्ट बनाएँ और शुरू करें</button>
+        <div id="setupErr" class="error-box" hidden></div>
+      </div>
+    </div>
+
+    <div class="history-card" id="historyCard" hidden>
+      <div class="history-head">
+        <h2>🕒 आपके हाल के टेस्ट स्कोर</h2>
+        <button type="button" id="btnClearHistory" class="link-btn">हटाएँ</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: LOADING -->
+  <section id="viewLoading" hidden>
+    <div class="loader-box">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2>AI आपका टेस्ट पेपर बना रहा है...</h2>
+      <p id="loadingMeta">REET · हिन्दी व्याकरण · 10 प्रश्न</p>
+      <div class="loader-step" id="loadingStep">नए प्रश्न तैयार हो रहे हैं...</div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: LIVE TEST -->
+  <section id="viewTest" hidden>
+    <div class="test-top">
+      <div class="t-title-wrap">
+        <div class="t-title" id="testTitle">AI टेस्ट</div>
+        <div class="t-count" id="testProgressText">प्रश्न 1 / 10 · हल किए: 0</div>
+      </div>
+      <div class="t-right">
+        <div class="timer" id="timerBox">⏱ 10:00</div>
+        <button type="button" id="btnSubmitTop" class="btn-submit-top">सबमिट</button>
+      </div>
+    </div>
+
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+
+    <div class="test-layout">
+      <div class="q-card">
+        <div class="q-head">
+          <span class="q-num" id="qNum">प्रश्न 1</span>
+          <span class="q-topic" id="qTopic">टॉपिक</span>
+        </div>
+        <div class="q-text" id="qText"></div>
+        <div class="opts" id="optsWrap"></div>
+        <div class="q-actions">
+          <div class="q-actions-left">
+            <button type="button" id="btnClear" class="btn-soft">साफ़ करें</button>
+            <button type="button" id="btnReview" class="btn-soft">🔖 रिव्यू</button>
+          </div>
+          <div class="q-actions-right">
+            <button type="button" id="btnPrev" class="btn-soft">← पिछला</button>
+            <button type="button" id="btnNext" class="btn-next">अगला →</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="palette-card" aria-label="प्रश्न पैलेट">
+        <div class="pal-head">
+          <span>प्रश्न पैलेट</span>
+          <span id="palSummary">0 / 10</span>
+        </div>
+        <div class="pal-grid" id="palGrid"></div>
+        <div class="pal-legend">
+          <div class="leg"><span class="dot d-ans"></span>हल किया</div>
+          <div class="leg"><span class="dot d-rev"></span>रिव्यू</div>
+          <div class="leg"><span class="dot d-un"></span>बाकी</div>
+          <div class="leg"><span class="dot d-cur"></span>वर्तमान</div>
+        </div>
+        <button type="button" id="btnSubmitPal" class="pal-submit">✅ टेस्ट सबमिट करें</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- VIEW 4: RESULT -->
+  <section id="viewResult" hidden>
+    <div class="score-hero">
+      <div class="ring-wrap">
+        <div class="ring">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="11"/>
+            <circle id="ringCircle" cx="60" cy="60" r="50" fill="none" stroke="#ffc83d" stroke-width="11" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+          </svg>
+          <div class="ring-center">
+            <span class="ring-pct" id="resAccuracy">0%</span>
+            <span class="ring-lab">Accuracy</span>
+          </div>
+        </div>
+      </div>
+      <div class="score-info">
+        <h2 id="resHeadline">शाबाश! टेस्ट पूरा हुआ</h2>
+        <p id="resSub">स्कोर: 0 / 0</p>
+        <div class="stat-row">
+          <div class="s-box ok"><b id="resCorrect">0</b><span>सही</span></div>
+          <div class="s-box bad"><b id="resWrong">0</b><span>गलत</span></div>
+          <div class="s-box sk"><b id="resSkip">0</b><span>छोड़े गए</span></div>
+          <div class="s-box tm"><b id="resTime">00:00</b><span>कुल समय</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button type="button" id="btnRetrySame" class="btn-action gold">🔁 नया टेस्ट (यही सेटिंग)</button>
+      <button type="button" id="btnNewSetup" class="btn-action">⚙️ सेटिंग बदलें</button>
+      <button type="button" id="btnShareWa" class="btn-action wa">📤 WhatsApp पर स्कोर शेयर करें</button>
+    </div>
+
+    <div class="report-card">
+      <h3>📊 टॉपिक-वाइज़ रिपोर्ट (कमज़ोर टॉपिक पहचान)</h3>
+      <div id="topicReportList"></div>
+      <div class="weak-cta-row" id="weakCtaRow"></div>
+    </div>
+
+    <div class="rev-head">
+      <h3>📝 सभी प्रश्नों के उत्तर और व्याख्या</h3>
+      <div class="rev-tabs" id="revTabs">
+        <button type="button" class="rev-tab" data-filter="all" aria-pressed="true">सभी</button>
+        <button type="button" class="rev-tab" data-filter="wrong" aria-pressed="false">गलत</button>
+        <button type="button" class="rev-tab" data-filter="correct" aria-pressed="false">सही</button>
+        <button type="button" class="rev-tab" data-filter="skip" aria-pressed="false">छोड़े गए</button>
+      </div>
+    </div>
+    <div class="rev-list" id="revList"></div>
+  </section>
+</main>
+
+<!-- Confirm Submit Modal -->
+<div id="confirmModal" class="modal-bg" hidden role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+  <div class="modal">
+    <h3 id="cmTitle">टेस्ट सबमिट करें?</h3>
+    <p>एक बार सबमिट करने के बाद आप उत्तर बदल नहीं पाएँगे।</p>
+    <div class="m-stats">
+      <div class="m-stat"><b id="cmAns">0</b>हल किए</div>
+      <div class="m-stat"><b id="cmSkip">0</b>बाकी</div>
+      <div class="m-stat"><b id="cmRev">0</b>रिव्यू</div>
+    </div>
+    <div class="m-btns">
+      <button type="button" id="cmCancel" class="m-cancel">वापस जाएँ</button>
+      <button type="button" id="cmOk" class="m-ok">हाँ, सबमिट करें</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 लेज़र क्लासेज, झालावाड़ (Laser Classes Jhalawar) · <a href="notes.html">फ्री स्टडी लाइब्रेरी</a> · <a href="tel:+918875472511">88754 72511</a>
+</footer>
+
+<script>
+// ================================================================
+// ज़रूरी सेटिंग: नया Cloudflare Worker बनने के बाद उसका URL यहाँ डालें
+// जैसे: "https://laser-ai-test.yourname.workers.dev"
+// ================================================================
+var WORKER_URL = "https://laser-ai-test.laserclassesjhalawar.workers.dev";
+
+var TOPIC_SUGGESTIONS = {
+  "राजस्थान इतिहास": ["सभ्यताएँ", "मेवाड़ राजवंश", "मारवाड़ राजवंश", "1857 की क्रांति", "प्रजामंडल आंदोलन", "एकीकरण"],
+  "राजस्थान कला व संस्कृति": ["लोकदेवता", "प्रमुख दुर्ग", "मेले व त्योहार", "लोकनृत्य", "चित्रकला", "हस्तकला"],
+  "राजस्थान भूगोल": ["भौतिक प्रदेश", "नदियाँ व झीलें", "जलवायु", "मृदा व वन", "खनिज", "अभयारण्य"],
+  "राजस्थान करंट अफेयर": ["प्रमुख योजनाएँ", "खेल व पुरस्कार", "नियुक्तियाँ", "बजट", "नवीनतम तथ्य"],
+  "हिन्दी व्याकरण": ["संधि", "समास", "उपसर्ग व प्रत्यय", "संज्ञा-सर्वनाम", "पर्यायवाची व विलोम", "वाक्य शुद्धि"],
+  "General English": ["Tense", "Prepositions", "Articles", "Active-Passive", "Narration", "Synonyms & Antonyms"],
+  "पर्यावरण अध्ययन (EVS)": ["परिवार व समाज", "जल व वायु", "रोग व स्वास्थ्य", "ऊर्जा संसाधन", "आवास व वस्त्र"],
+  "शिक्षण अभिरुचि": ["शिक्षण अधिगम", "नेतृत्व गुण", "सामाजिक परिपक्वता", "संप्रेषण", "सृजनात्मकता"],
+  "कंप्यूटर सामान्य ज्ञान": ["Input-Output", "MS Word", "MS Excel", "इंटरनेट व नेटवर्किंग", "साइबर सुरक्षा", "Shortcut Keys"],
+  "भारतीय संविधान व राजस्थान पॉलिटी": ["मौलिक अधिकार", "अनुच्छेद 1–395", "राज्यपाल व मुख्यमंत्री", "पंचायती राज", "विधानसभा"],
+  "गणित (Maths)": ["प्रतिशत", "लाभ-हानि", "अनुपात-समानुपात", "साधारण व चक्रवृद्धि ब्याज", "समय व कार्य", "क्षेत्रमिति"],
+  "रीजनिंग (Reasoning)": ["कोडिंग-डिकोडिंग", "नंबर सीरीज़", "रक्त संबंध", "दिशा ज्ञान", "कैलेंडर व घड़ी"]
+};
+
+var HISTORY_KEY = "lc_ai_test_history_v1";
+var OPT_LABELS = ["A", "B", "C", "D"];
+
+var $ = function(id){ return document.getElementById(id); };
+var state = {
+  language: "hindi",
+  difficulty: "medium",
+  count: 10,
+  negMark: 0,
+  timeMin: 10,
+  lastConfig: null,
+  testTitle: "",
+  questions: [],
+  answers: [],
+  reviews: [],
+  qTimes: [],
+  curIdx: 0,
+  qEnteredAt: 0,
+  testStartedAt: 0,
+  remainingSec: 0,
+  timerId: null,
+  loadingTimerId: null,
+  inTest: false
+};
+
+function el(tag, cls, txt){
+  var node = document.createElement(tag);
+  if(cls) node.className = cls;
+  if(txt != null) node.textContent = txt;
+  return node;
+}
+
+function showView(name){
+  $("viewSetup").hidden = (name !== "setup");
+  $("viewLoading").hidden = (name !== "loading");
+  $("viewTest").hidden = (name !== "test");
+  $("viewResult").hidden = (name !== "result");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function formatTime(sec){
+  sec = Math.max(0, Math.floor(sec));
+  var m = Math.floor(sec / 60);
+  var s = sec % 60;
+  return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+}
+
+/* Segmented pills handler */
+document.querySelectorAll(".pills").forEach(function(group){
+  var gName = group.getAttribute("data-group");
+  group.addEventListener("click", function(e){
+    var btn = e.target.closest(".pill-btn");
+    if(!btn) return;
+    group.querySelectorAll(".pill-btn").forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+    btn.setAttribute("aria-pressed", "true");
+    var val = btn.getAttribute("data-val");
+    if(gName === "count"){
+      state.count = parseInt(val, 10) || 10;
+      var tSel = $("selTime");
+      if(tSel.value !== "0"){
+        var matchOpt = Array.from(tSel.options).find(function(o){ return o.value === String(state.count); });
+        if(matchOpt) tSel.value = matchOpt.value;
+      }
+    } else if(gName === "language"){
+      state.language = val;
+    } else if(gName === "difficulty"){
+      state.difficulty = val;
+    }
+  });
+});
+
+/* Topic suggestion chips */
+function renderTopicSuggestions(){
+  var subj = $("selSubject").value;
+  var box = $("topicSuggest");
+  box.innerHTML = "";
+  var list = TOPIC_SUGGESTIONS[subj] || [];
+  list.forEach(function(t){
+    var b = el("button", "s-chip", t);
+    b.type = "button";
+    b.addEventListener("click", function(){
+      $("inpTopic").value = t;
+      box.querySelectorAll(".s-chip").forEach(function(c){ c.classList.remove("active"); });
+      b.classList.add("active");
+    });
+    box.appendChild(b);
+  });
+}
+$("selSubject").addEventListener("change", function(){
+  $("inpTopic").value = "";
+  renderTopicSuggestions();
+});
+$("inpTopic").addEventListener("input", function(){
+  var cur = $("inpTopic").value.trim();
+  $("topicSuggest").querySelectorAll(".s-chip").forEach(function(c){
+    c.classList.toggle("active", c.textContent === cur);
+  });
+});
+
+/* History management */
+function getHistory(){
+  try{
+    var arr = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+    return Array.isArray(arr) ? arr : [];
+  }catch(e){ return []; }
+}
+function saveHistory(entry){
+  try{
+    var arr = getHistory();
+    arr.unshift(entry);
+    if(arr.length > 5) arr = arr.slice(0, 5);
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(arr));
+    renderHistory();
+  }catch(e){}
+}
+function renderHistory(){
+  var arr = getHistory();
+  var card = $("historyCard"), list = $("historyList");
+  list.innerHTML = "";
+  if(!arr.length){ card.hidden = true; return; }
+  card.hidden = false;
+  arr.forEach(function(it){
+    var row = el("div", "h-row");
+    var meta = el("div", "h-meta");
+    meta.appendChild(el("div", "h-title", it.title));
+    meta.appendChild(el("div", "h-sub", it.date + " · Accuracy: " + it.acc + "%"));
+    row.appendChild(meta);
+    row.appendChild(el("span", "h-score", it.scoreText));
+    list.appendChild(row);
+  });
+}
+$("btnClearHistory").addEventListener("click", function(){
+  try{ localStorage.removeItem(HISTORY_KEY); }catch(e){}
+  renderHistory();
+});
+
+/* Error helper */
+function showSetupError(msg){
+  var box = $("setupErr");
+  box.textContent = msg;
+  box.hidden = false;
+}
+function clearSetupError(){
+  $("setupErr").hidden = true;
+  $("setupErr").textContent = "";
+}
+
+/* Generate test via Cloudflare Worker */
+async function generateAndStart(config){
+  clearSetupError();
+  if(!WORKER_URL || WORKER_URL.indexOf("YOUR-SUBDOMAIN") !== -1){
+    showSetupError("अभी WORKER_URL सेट नहीं हुआ है। कृपया ai-test.html के <script> में अपना असली Cloudflare Worker URL पेस्ट करें।");
+    showView("setup");
+    return;
+  }
+
+  state.lastConfig = config;
+  $("loadingMeta").textContent = config.exam + " · " + config.subject + (config.topic ? " (" + config.topic + ")" : "") + " · " + config.count + " प्रश्न";
+  showView("loading");
+
+  var steps = [
+    "सिलेबस और स्तर के अनुसार प्रश्न चुने जा रहे हैं...",
+    "4 विकल्प और सही उत्तर तैयार हो रहे हैं...",
+    "हर प्रश्न की व्याख्या जोड़ी जा रही है...",
+    "लगभग तैयार है, बस कुछ सेकंड और..."
+  ];
+  var si = 0;
+  $("loadingStep").textContent = steps[0];
+  clearInterval(state.loadingTimerId);
+  state.loadingTimerId = setInterval(function(){
+    si = (si + 1) % steps.length;
+    $("loadingStep").textContent = steps[si];
+  }, 2600);
+
+  try{
+    var controller = new AbortController();
+    var timeoutId = setTimeout(function(){ controller.abort(); }, 45000);
+    var res = await fetch(WORKER_URL.replace(/\/+$/, ""), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(config),
+      signal: controller.signal
+    });
+    clearTimeout(timeoutId);
+
+    var data = await res.json().catch(function(){ return null; });
+    if(!res.ok){
+      var errText = (data && data.error) ? data.error : ("सर्वर एरर (" + res.status + ")");
+      throw new Error(errText);
+    }
+    if(!data || !Array.isArray(data.questions) || !data.questions.length){
+      throw new Error("AI से प्रश्न सही फ़ॉर्मैट में नहीं मिले। कृपया दोबारा प्रयास करें।");
+    }
+
+    clearInterval(state.loadingTimerId);
+    beginTest(data, config);
+  }catch(err){
+    clearInterval(state.loadingTimerId);
+    showView("setup");
+    if(err && err.name === "AbortError"){
+      showSetupError("जवाब आने में बहुत देर हो गई (Timeout)। कृपया प्रश्नों की संख्या 10 रखें और दोबारा कोशिश करें।");
+    } else {
+      showSetupError("टेस्ट लोड नहीं हो पाया: " + (err && err.message ? err.message : "कृपया इंटरनेट या Worker सेटिंग जांचें।"));
+    }
+  }
+}
+
+$("btnStart").addEventListener("click", function(){
+  var cfg = {
+    exam: $("selExam").value,
+    subject: $("selSubject").value,
+    topic: $("inpTopic").value.trim(),
+    language: state.language,
+    difficulty: state.difficulty,
+    count: state.count,
+    timeMin: parseInt($("selTime").value, 10) || 0,
+    negMark: parseFloat($("selNeg").value) || 0
+  };
+  generateAndStart(cfg);
+});
+
+/* Test engine */
+function beginTest(data, config){
+  state.testTitle = data.testTitle || (config.exam + " — " + config.subject);
+  state.questions = data.questions.filter(function(q){
+    return q && typeof q.q === "string" && Array.isArray(q.options) && q.options.length === 4;
+  }).map(function(q){
+    var ansIdx = Number(q.ans);
+    if(!(ansIdx >= 0 && ansIdx <= 3)) ansIdx = 0;
+    return {
+      q: q.q.trim(),
+      options: q.options.map(function(o){ return String(o).trim(); }),
+      ans: Math.floor(ansIdx),
+      topic: String(q.topic || config.topic || config.subject).trim(),
+      exp: String(q.exp || "सही विकल्प ऊपर दर्शाया गया है।").trim()
+    };
+  });
+
+  if(!state.questions.length){
+    showView("setup");
+    showSetupError("मिले हुए प्रश्न अधूरे थे। कृपया दोबारा टेस्ट बनाएँ।");
+    return;
+  }
+
+  var n = state.questions.length;
+  state.answers = new Array(n).fill(null);
+  state.reviews = new Array(n).fill(false);
+  state.qTimes = new Array(n).fill(0);
+  state.curIdx = 0;
+  state.negMark = config.negMark || 0;
+  state.timeMin = config.timeMin || 0;
+  state.testStartedAt = Date.now();
+  state.qEnteredAt = Date.now();
+  state.inTest = true;
+
+  $("testTitle").textContent = state.testTitle;
+  renderPalette();
+  renderQuestion();
+  startTimer();
+  showView("test");
+}
+
+function recordCurrentQuestionTime(){
+  if(!state.inTest || !state.qEnteredAt) return;
+  var delta = Math.max(0, (Date.now() - state.qEnteredAt) / 1000);
+  state.qTimes[state.curIdx] = (state.qTimes[state.curIdx] || 0) + delta;
+  state.qEnteredAt = Date.now();
+}
+
+function startTimer(){
+  clearInterval(state.timerId);
+  var box = $("timerBox");
+  box.className = "timer";
+  if(state.timeMin <= 0){
+    box.textContent = "∞ फ्री टाइम";
+    return;
+  }
+  state.remainingSec = state.timeMin * 60;
+  box.textContent = "⏱ " + formatTime(state.remainingSec);
+  state.timerId = setInterval(function(){
+    state.remainingSec--;
+    box.textContent = "⏱ " + formatTime(state.remainingSec);
+    if(state.remainingSec <= 60){
+      box.className = "timer danger";
+    } else if(state.remainingSec <= 180){
+      box.className = "timer warn";
+    }
+    if(state.remainingSec <= 0){
+      clearInterval(state.timerId);
+      finishTest();
+    }
+  }, 1000);
+}
+
+function countAnswered(){
+  return state.answers.filter(function(a){ return a !== null; }).length;
+}
+
+function updateTopBar(){
+  var n = state.questions.length;
+  var ans = countAnswered();
+  $("testProgressText").textContent = "प्रश्न " + (state.curIdx + 1) + " / " + n + " · हल किए: " + ans;
+  $("palSummary").textContent = ans + " / " + n;
+  $("progFill").style.width = ((ans / n) * 100) + "%";
+}
+
+function renderQuestion(){
+  var i = state.curIdx;
+  var qObj = state.questions[i];
+  var n = state.questions.length;
+
+  $("qNum").textContent = "प्रश्न " + (i + 1) + " / " + n;
+  $("qTopic").textContent = qObj.topic;
+  $("qText").textContent = qObj.q;
+
+  var optsWrap = $("optsWrap");
+  optsWrap.innerHTML = "";
+  qObj.options.forEach(function(optText, k){
+    var btn = el("button", "opt" + (state.answers[i] === k ? " selected" : ""));
+    btn.type = "button";
+    btn.appendChild(el("span", "opt-key", OPT_LABELS[k]));
+    var sp = el("span", "", optText);
+    btn.appendChild(sp);
+    btn.addEventListener("click", function(){
+      state.answers[i] = k;
+      optsWrap.querySelectorAll(".opt").forEach(function(o, idx){
+        o.classList.toggle("selected", idx === k);
+      });
+      renderPalette();
+      updateTopBar();
+    });
+    optsWrap.appendChild(btn);
+  });
+
+  $("btnReview").classList.toggle("marked", state.reviews[i]);
+  $("btnReview").textContent = state.reviews[i] ? "🔖 रिव्यू हटाएँ" : "🔖 रिव्यू";
+  $("btnPrev").disabled = (i === 0);
+  $("btnNext").textContent = (i === n - 1) ? "सबमिट करें ✓" : "अगला →";
+  renderPalette();
+  updateTopBar();
+}
+
+function renderPalette(){
+  var grid = $("palGrid");
+  grid.innerHTML = "";
+  state.questions.forEach(function(_, i){
+    var cls = "pal-btn";
+    if(state.answers[i] !== null) cls += " ans";
+    if(state.reviews[i]) cls += " rev";
+    if(i === state.curIdx) cls += " cur";
+    var b = el("button", cls, String(i + 1));
+    b.type = "button";
+    b.addEventListener("click", function(){
+      recordCurrentQuestionTime();
+      state.curIdx = i;
+      renderQuestion();
+    });
+    grid.appendChild(b);
+  });
+}
+
+$("btnClear").addEventListener("click", function(){
+  state.answers[state.curIdx] = null;
+  renderQuestion();
+});
+$("btnReview").addEventListener("click", function(){
+  state.reviews[state.curIdx] = !state.reviews[state.curIdx];
+  renderQuestion();
+});
+$("btnPrev").addEventListener("click", function(){
+  if(state.curIdx > 0){
+    recordCurrentQuestionTime();
+    state.curIdx--;
+    renderQuestion();
+  }
+});
+$("btnNext").addEventListener("click", function(){
+  recordCurrentQuestionTime();
+  if(state.curIdx < state.questions.length - 1){
+    state.curIdx++;
+    renderQuestion();
+  } else {
+    openConfirmModal();
+  }
+});
+
+function openConfirmModal(){
+  var n = state.questions.length;
+  var ans = countAnswered();
+  var rev = state.reviews.filter(Boolean).length;
+  $("cmAns").textContent = ans;
+  $("cmSkip").textContent = n - ans;
+  $("cmRev").textContent = rev;
+  $("confirmModal").hidden = false;
+}
+$("btnSubmitTop").addEventListener("click", openConfirmModal);
+$("btnSubmitPal").addEventListener("click", openConfirmModal);
+$("cmCancel").addEventListener("click", function(){ $("confirmModal").hidden = true; });
+$("cmOk").addEventListener("click", function(){
+  $("confirmModal").hidden = true;
+  finishTest();
+});
+
+/* Prevent accidental tab close during live test */
+window.addEventListener("beforeunload", function(e){
+  if(state.inTest){
+    e.preventDefault();
+    e.returnValue = "";
+  }
+});
+
+/* Compute Results & Report */
+var lastResultSummary = null;
+
+function finishTest(){
+  recordCurrentQuestionTime();
+  clearInterval(state.timerId);
+  state.inTest = false;
+
+  var n = state.questions.length;
+  var correct = 0, wrong = 0, skip = 0;
+  var topicMap = {};
+
+  state.questions.forEach(function(q, i){
+    var chosen = state.answers[i];
+    if(!topicMap[q.topic]) topicMap[q.topic] = { total: 0, correct: 0, wrong: 0, skip: 0 };
+    topicMap[q.topic].total++;
+    if(chosen === null){
+      skip++;
+      topicMap[q.topic].skip++;
+    } else if(chosen === q.ans){
+      correct++;
+      topicMap[q.topic].correct++;
+    } else {
+      wrong++;
+      topicMap[q.topic].wrong++;
+    }
+  });
+
+  var marks = correct - (wrong * state.negMark);
+  var marksStr = Number.isInteger(marks) ? String(marks) : marks.toFixed(2);
+  var acc = (correct + wrong > 0) ? Math.round((correct / (correct + wrong)) * 100) : 0;
+  var totalSec = Math.round((Date.now() - state.testStartedAt) / 1000);
+
+  $("resAccuracy").textContent = acc + "%";
+  $("resCorrect").textContent = correct;
+  $("resWrong").textContent = wrong;
+  $("resSkip").textContent = skip;
+  $("resTime").textContent = formatTime(totalSec);
+
+  var headline = "अच्छी कोशिश! और अभ्यास करें";
+  if(acc >= 85) headline = "🏆 शानदार प्रदर्शन! टॉप लेवल तैयारी";
+  else if(acc >= 65) headline = "👍 बढ़िया प्रदर्शन! थोड़ा और निखारें";
+  else if(acc >= 45) headline = "💪 ठीक शुरुआत! कमज़ोर टॉपिक दोहराएँ";
+  $("resHeadline").textContent = headline;
+  $("resSub").textContent = state.testTitle + " · स्कोर: " + marksStr + " / " + n + (state.negMark > 0 ? " (Negative चालू)" : "");
+
+  var circ = 314.16;
+  var pctScore = Math.max(0, Math.min(100, (marks / n) * 100));
+  var ring = $("ringCircle");
+  ring.setAttribute("stroke", acc >= 75 ? "#4ade80" : (acc >= 45 ? "#ffc83d" : "#f87171"));
+  ring.style.transition = "stroke-dashoffset .8s ease";
+  ring.style.strokeDashoffset = String(circ - (circ * pctScore / 100));
+
+  /* Topic breakdown */
+  var tBox = $("topicReportList");
+  var wBox = $("weakCtaRow");
+  tBox.innerHTML = "";
+  wBox.innerHTML = "";
+
+  var weakTopics = [];
+  Object.keys(topicMap).forEach(function(tName){
+    var info = topicMap[tName];
+    var tPct = Math.round((info.correct / info.total) * 100);
+    var tagTxt = "मज़बूत", tagCls = "t-good", barCol = "#22c55e";
+    if(tPct < 60){
+      tagTxt = "कमज़ोर"; tagCls = "t-weak"; barCol = "#ef4444";
+      weakTopics.push(tName);
+    } else if(tPct < 80){
+      tagTxt = "सुधारें"; tagCls = "t-avg"; barCol = "#f59e0b";
+    }
+    var item = el("div", "topic-item");
+    var top = el("div", "topic-top");
+    top.appendChild(el("span", "topic-name", tName + " (" + info.correct + "/" + info.total + ")"));
+    top.appendChild(el("span", "topic-tag " + tagCls, tagTxt + " · " + tPct + "%"));
+    item.appendChild(top);
+    var bar = el("div", "t-bar");
+    var fill = el("div", "t-fill");
+    fill.style.width = tPct + "%";
+    fill.style.background = barCol;
+    bar.appendChild(fill);
+    item.appendChild(bar);
+    tBox.appendChild(item);
+  });
+
+  if(weakTopics.length){
+    weakTopics.slice(0, 3).forEach(function(wt){
+      var b = el("button", "btn-weak", "🎯 " + wt + " का नया टेस्ट बनाएँ (10 प्रश्न)");
+      b.type = "button";
+      b.addEventListener("click", function(){
+        var cfg = Object.assign({}, state.lastConfig, { topic: wt, count: 10, timeMin: 10 });
+        generateAndStart(cfg);
+      });
+      wBox.appendChild(b);
+    });
+  }
+
+  lastResultSummary = {
+    title: state.testTitle,
+    scoreText: marksStr + " / " + n,
+    acc: acc
+  };
+  saveHistory({
+    title: state.testTitle,
+    scoreText: marksStr + "/" + n,
+    acc: acc,
+    date: new Date().toLocaleDateString("hi-IN")
+  });
+
+  renderReview("all");
+  showView("result");
+}
+
+/* Review filter */
+$("revTabs").addEventListener("click", function(e){
+  var b = e.target.closest(".rev-tab");
+  if(!b) return;
+  $("revTabs").querySelectorAll(".rev-tab").forEach(function(t){ t.setAttribute("aria-pressed", "false"); });
+  b.setAttribute("aria-pressed", "true");
+  renderReview(b.getAttribute("data-filter"));
+});
+
+function renderReview(filter){
+  var list = $("revList");
+  list.innerHTML = "";
+  var shown = 0;
+
+  state.questions.forEach(function(q, i){
+    var chosen = state.answers[i];
+    var status = (chosen === null) ? "skip" : (chosen === q.ans ? "correct" : "wrong");
+    if(filter !== "all" && status !== filter) return;
+    shown++;
+
+    var card = el("div", "rev-card " + (status === "correct" ? "ok" : (status === "wrong" ? "bad" : "")));
+    var meta = el("div", "rev-meta");
+    var stLabel = (status === "correct") ? "✅ सही" : (status === "wrong" ? "❌ गलत" : "⚪ छोड़ा गया");
+    meta.appendChild(el("strong", "", "Q" + (i + 1) + " · " + stLabel + " · " + q.topic));
+    meta.appendChild(el("span", "", "समय: " + Math.round(state.qTimes[i] || 0) + " सेकंड"));
+    card.appendChild(meta);
+    card.appendChild(el("div", "rev-q", q.q));
+
+    var opts = el("div", "rev-opts");
+    q.options.forEach(function(oText, k){
+      var cls = "rev-opt";
+      if(k === q.ans) cls += " right";
+      else if(k === chosen && chosen !== q.ans) cls += " wrong";
+      var prefix = OPT_LABELS[k] + ") ";
+      var suffix = "";
+      if(k === q.ans) suffix = "  ✓ (सही)";
+      else if(k === chosen && chosen !== q.ans) suffix = "  ✗ (आपका उत्तर)";
+      opts.appendChild(el("div", cls, prefix + oText + suffix));
+    });
+    card.appendChild(opts);
+    card.appendChild(el("div", "rev-exp", "💡 व्याख्या: " + q.exp));
+    list.appendChild(card);
+  });
+
+  if(!shown){
+    list.appendChild(el("div", "report-card", "इस श्रेणी में कोई प्रश्न नहीं है।"));
+  }
+}
+
+$("btnRetrySame").addEventListener("click", function(){
+  if(state.lastConfig) generateAndStart(state.lastConfig);
+  else showView("setup");
+});
+$("btnNewSetup").addEventListener("click", function(){ showView("setup"); });
+$("btnShareWa").addEventListener("click", function(){
+  if(!lastResultSummary) return;
+  var msg = "🤖 Laser Classes Jhalawar — AI टेस्ट स्कोर!\n"
+    + "📚 टेस्ट: " + lastResultSummary.title + "\n"
+    + "🏆 स्कोर: " + lastResultSummary.scoreText + "\n"
+    + "🎯 Accuracy: " + lastResultSummary.acc + "%\n\n"
+    + "आप भी बिल्कुल फ्री AI प्रैक्टिस टेस्ट लगाएँ:\nhttps://laserclassesjhalawar.github.io/ai-test.html";
+  window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
+});
+
+/* Support URL params like ai-test.html?subject=... */
+function applyUrlParams(){
+  try{
+    var p = new URLSearchParams(location.search);
+    var ex = p.get("exam"), sub = p.get("subject"), tp = p.get("topic");
+    if(ex){
+      Array.from($("selExam").options).forEach(function(o){
+        if(o.value.toLowerCase().indexOf(ex.toLowerCase()) !== -1) $("selExam").value = o.value;
+      });
+    }
+    if(sub){
+      Array.from($("selSubject").options).forEach(function(o){
+        if(o.value.toLowerCase().indexOf(sub.toLowerCase()) !== -1) $("selSubject").value = o.value;
+      });
+    }
+    if(tp) $("inpTopic").value = tp;
+  }catch(e){}
+}
+
+applyUrlParams();
+renderTopicSuggestions();
+renderHistory();
+</script>
+</body>
+</html>
