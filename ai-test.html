@@ -2025,7 +2025,7 @@ async function generateAndStart(config){
 
   try{
     var controller = new AbortController();
-    var timeoutId = setTimeout(function(){ controller.abort(); }, 50000);
+    var timeoutId = setTimeout(function(){ controller.abort(); }, 35000);
     var res = await fetch(WORKER_URL.replace(/\/+$/, ""), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -2049,7 +2049,7 @@ async function generateAndStart(config){
     stopLoadingTimers();
     showView("setup");
     if(err && err.name === "AbortError"){
-      showSetupError("जवाब आने में बहुत देर हो गई (Timeout)। कृपया 5 या 10 प्रश्न चुनकर दोबारा कोशिश करें।");
+      showSetupError("सर्वर पर लोड ज़्यादा है या एक साथ कई रिक्वेस्ट आ रही हैं। कृपया 10–15 सेकंड रुककर 5 या 10 प्रश्नों से दोबारा कोशिश करें।");
     } else {
       showSetupError("टेस्ट लोड नहीं हो पाया: " + (err && err.message ? err.message : "कृपया इंटरनेट कनेक्शन या सर्वर सेटिंग जांचें।"));
     }
