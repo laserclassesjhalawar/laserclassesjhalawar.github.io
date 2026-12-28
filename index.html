@@ -177,7 +177,7 @@
 try{if(localStorage.getItem("lc_theme_v1")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}
 </script>
 <style>
-/* AI Test & Compact Free Student Zone Styles (Light & Dark Mode Compatible) */
+/* AI Test, Compact Sunday Test & Side-by-Side Mobile Free Student Zone */
 .hero .btn.ai-test-hero{
   background:linear-gradient(135deg,#10b981 0%,#059669 55%,#0284c7 100%);
   border-color:rgba(167,243,208,.55);
@@ -186,11 +186,78 @@ try{if(localStorage.getItem("lc_theme_v1")==="dark"){document.documentElement.se
 }
 .hero .btn.ai-test-hero:hover{filter:brightness(1.06)}
 
-/* Unified Free Student Zone (Notes + AI Test in 1 compact section) */
+/* Compact Sunday OMR Test Card */
+#sunday-test-cta{
+  margin:.65rem 0 .45rem !important;
+  padding-top:0 !important;
+}
+#sunday-test-cta .sunday-cta-box{
+  padding:.85rem .85rem !important;
+  border-radius:16px !important;
+}
+#sunday-test-cta .sunday-cta-box .tag{
+  font-size:.69rem !important;
+  padding:.18rem .58rem !important;
+  margin-bottom:.32rem !important;
+  line-height:1.3 !important;
+}
+#sunday-test-cta .sunday-cta-box h3{
+  font-size:clamp(1rem,3.6vw,1.18rem) !important;
+  margin:.08rem 0 .22rem !important;
+  line-height:1.25 !important;
+}
+#sunday-test-cta .sunday-cta-box p{
+  font-size:.8rem !important;
+  line-height:1.38 !important;
+  margin:0 auto .52rem !important;
+  max-width:34rem;
+}
+#sunday-test-cta .st-timer-wrap{
+  margin:.35rem 0 .58rem !important;
+  padding:0 !important;
+}
+#sunday-test-cta .st-timer-lbl{
+  font-size:.73rem !important;
+  margin-bottom:.3rem !important;
+}
+#sunday-test-cta .st-timer{
+  gap:.38rem !important;
+}
+#sunday-test-cta .st-unit{
+  min-width:3.05rem !important;
+  padding:.28rem .4rem !important;
+  border-radius:10px !important;
+}
+#sunday-test-cta .st-unit b{
+  font-size:1.05rem !important;
+  line-height:1.12 !important;
+}
+#sunday-test-cta .st-unit span{
+  font-size:.63rem !important;
+}
+#sunday-test-cta #stRegBtn{
+  padding:.46rem .95rem !important;
+  font-size:.79rem !important;
+  margin-top:.1rem !important;
+}
+@media(min-width:44rem){
+  #sunday-test-cta .sunday-cta-box{
+    padding:1rem 1.25rem !important;
+  }
+  #sunday-test-cta .st-unit{
+    min-width:3.55rem !important;
+    padding:.35rem .55rem !important;
+  }
+  #sunday-test-cta .st-unit b{
+    font-size:1.2rem !important;
+  }
+}
+
+/* Unified Free Student Zone (Side-by-Side Compact Cards on Mobile + Full Cards on Laptop) */
 .free-zone{
-  margin:1.15rem 0;
-  padding:1.1rem .95rem;
-  border-radius:20px;
+  margin:.82rem 0;
+  padding:.82rem .58rem;
+  border-radius:16px;
   background:linear-gradient(160deg,#eef6ff 0%,#ecfdf5 100%);
   border:1px solid rgba(15,118,110,.18);
   box-shadow:0 10px 26px -12px rgba(15,23,42,.12);
@@ -202,18 +269,18 @@ try{if(localStorage.getItem("lc_theme_v1")==="dark"){document.documentElement.se
 }
 .fz-head{
   text-align:center;
-  margin-bottom:.85rem;
+  margin-bottom:.62rem;
 }
 .fz-badge{
   display:inline-block;
-  padding:.2rem .7rem;
+  padding:.18rem .64rem;
   border-radius:999px;
-  font-size:.74rem;
+  font-size:.71rem;
   font-weight:700;
   background:rgba(5,150,105,.12);
   color:#047857;
   border:1px solid rgba(5,150,105,.26);
-  margin-bottom:.34rem;
+  margin-bottom:.28rem;
 }
 [data-theme="dark"] .fz-badge{
   background:rgba(16,185,129,.2);
@@ -221,34 +288,33 @@ try{if(localStorage.getItem("lc_theme_v1")==="dark"){document.documentElement.se
   border-color:rgba(110,231,183,.35);
 }
 .fz-head h2{
-  margin:.05rem 0 .2rem;
-  font-size:clamp(1.18rem,4.2vw,1.46rem);
+  margin:.05rem 0 .18rem;
+  font-size:clamp(1.12rem,4.2vw,1.46rem);
 }
 .fz-head p{
   margin:0 auto;
   max-width:34rem;
-  font-size:.86rem;
-  opacity:.82;
+  font-size:.78rem;
+  line-height:1.38;
+  opacity:.84;
 }
 
+/* 2 Columns Side-by-Side even on Mobile! */
 .fz-grid{
   display:grid;
-  grid-template-columns:minmax(0,1fr);
-  gap:.78rem;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.5rem;
   width:100%;
-}
-@media(min-width:44rem){
-  .fz-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.95rem}
 }
 .fz-card{
   min-width:0;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  padding:1.05rem .95rem;
-  border-radius:16px;
+  padding:.72rem .58rem;
+  border-radius:14px;
   color:#fff;
-  box-shadow:0 12px 26px -10px rgba(15,23,42,.28);
+  box-shadow:0 10px 22px -10px rgba(15,23,42,.28);
 }
 .fz-card.fz-notes{
   background:linear-gradient(135deg,#0a1450 0%,#1d3596 62%,#2563eb 100%);
@@ -262,66 +328,92 @@ try{if(localStorage.getItem("lc_theme_v1")==="dark"){document.documentElement.se
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:.4rem;
-  margin-bottom:.42rem;
+  gap:.3rem;
+  margin-bottom:.34rem;
 }
 .fz-chip{
   display:inline-block;
-  padding:.16rem .56rem;
+  padding:.13rem .42rem;
   border-radius:999px;
-  font-size:.71rem;
+  font-size:.63rem;
   font-weight:700;
   background:rgba(255,255,255,.18);
   border:1px solid rgba(255,255,255,.28);
   color:#fff;
+  white-space:nowrap;
 }
+.fz-chip-extra{display:none}
 .fz-card h3{
-  margin:0 0 .3rem;
-  font-size:1.12rem;
-  line-height:1.28;
+  margin:0 0 .24rem;
+  font-size:.9rem;
+  line-height:1.22;
   color:#fff;
 }
 .fz-card p{
-  margin:0 0 .72rem;
-  font-size:.85rem;
-  line-height:1.48;
+  margin:0 0 .5rem;
+  font-size:.71rem;
+  line-height:1.36;
   color:rgba(255,255,255,.9);
 }
 .fz-meta{
   display:flex;
   flex-wrap:wrap;
-  gap:.34rem;
-  margin-bottom:.85rem;
+  gap:.22rem;
+  margin-bottom:.62rem;
 }
 .fz-meta span{
-  padding:.18rem .55rem;
+  padding:.13rem .38rem;
   border-radius:999px;
-  font-size:.73rem;
+  font-size:.61rem;
   font-weight:600;
   background:rgba(15,23,42,.24);
   border:1px solid rgba(255,255,255,.18);
   color:#f8fafc;
+  white-space:nowrap;
 }
 .fz-btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:.36rem;
+  gap:.28rem;
   width:100%;
-  padding:.64rem 1rem;
-  border-radius:12px;
+  padding:.48rem .35rem;
+  border-radius:10px;
   text-decoration:none;
   font-weight:700;
-  font-size:.9rem;
+  font-size:.74rem;
+  white-space:nowrap;
   background:linear-gradient(180deg,#ffe48a,#ffc83d);
   color:#0a1450;
-  box-shadow:0 6px 16px rgba(0,0,0,.22);
+  box-shadow:0 6px 14px rgba(0,0,0,.22);
   transition:transform .15s ease,filter .15s ease;
 }
 .fz-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
 .fz-card.fz-notes .fz-btn{
   background:linear-gradient(180deg,#fff,#eef2ff);
   color:#0a1450;
+}
+.fz-desk{display:none}
+.fz-mob{display:inline}
+
+/* Laptop / Desktop keeps spacious layout unchanged */
+@media(min-width:44rem){
+  .free-zone{margin:1.15rem 0;padding:1.15rem 1rem;border-radius:20px}
+  .fz-head{margin-bottom:.85rem}
+  .fz-badge{font-size:.74rem;padding:.2rem .7rem;margin-bottom:.34rem}
+  .fz-head p{font-size:.86rem}
+  .fz-grid{gap:.95rem}
+  .fz-card{padding:1.05rem .95rem;border-radius:16px}
+  .fz-card-top{margin-bottom:.42rem}
+  .fz-chip{font-size:.71rem;padding:.16rem .56rem}
+  .fz-chip-extra{display:inline-block}
+  .fz-card h3{font-size:1.12rem;margin-bottom:.3rem}
+  .fz-card p{font-size:.85rem;line-height:1.48;margin-bottom:.72rem}
+  .fz-meta{gap:.34rem;margin-bottom:.85rem}
+  .fz-meta span{font-size:.73rem;padding:.18rem .55rem}
+  .fz-btn{padding:.64rem 1rem;font-size:.9rem;border-radius:12px}
+  .fz-desk{display:inline}
+  .fz-mob{display:none}
 }
 
 /* Direct AI Test Bar inside Laser Sahayak Popup */
@@ -442,25 +534,7 @@ try{if(localStorage.getItem("lc_theme_v1")==="dark"){document.documentElement.se
       </a>
     </section>
 
-    <section id="exam-finder" class="finder-box" aria-labelledby="finderHeading">
-      <div class="finder-top">
-        <div>
-          <h3 id="finderHeading">🎯 योग्यता के अनुसार परीक्षा चुनें</h3>
-          <p class="finder-sub">अपनी पढ़ाई चुनें और देखें आप किन-किन सरकारी परीक्षाओं के लिए योग्य हैं:</p>
-        </div>
-        <div class="finder-tabs" role="tablist" aria-label="योग्यता चुनें">
-          <button type="button" data-qual="12th" aria-pressed="true">📘 12वीं पास</button>
-          <button type="button" data-qual="grad" aria-pressed="false">🎓 ग्रेजुएशन</button>
-        </div>
-      </div>
-      <div class="finder-grid" id="finderGrid"></div>
-      <div class="finder-foot">
-        <span>सही बैच चुनने में मदद चाहिए?</span>
-        <a class="btn hl openWaBtn" href="https://wa.me/918875472511?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%B8%E0%A4%B0%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%85%E0%A4%AA%E0%A4%A8%E0%A5%80%20%E0%A4%AF%E0%A5%8B%E0%A4%97%E0%A5%8D%E0%A4%AF%E0%A4%A4%E0%A4%BE%20%E0%A4%95%E0%A5%87%20%E0%A4%B9%E0%A4%BF%E0%A4%B8%E0%A4%BE%E0%A4%AC%20%E0%A4%B8%E0%A5%87%20%E0%A4%B8%E0%A4%B9%E0%A5%80%20%E0%A4%AC%E0%A5%88%E0%A4%9A%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener">
-          <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>सर से गाइडेंस लें
-        </a>
-      </div>
-    </section>
+    <div id="exam-finder" hidden aria-hidden="true" style="display:none!important"><div id="finderGrid"></div></div>
 
     <section id="courses">
       <h2>हमारे प्रमुख कोर्स</h2>
@@ -505,40 +579,39 @@ try{if(localStorage.getItem("lc_theme_v1")==="dark"){document.documentElement.se
       <div class="fz-head">
         <span class="fz-badge">🎁 100% फ्री · विद्यार्थियों के लिए</span>
         <h2 id="freeZoneHeading">फ्री स्टूडेंट ज़ोन</h2>
-        <p>फ्री PDF नोट्स डाउनलोड करें या ऑनलाइन AI प्रैक्टिस टेस्ट देकर अपनी तैयारी जाँचें।</p>
+        <p>फ्री PDF नोट्स डाउनलोड करें या ऑनलाइन AI टेस्ट देकर अपनी तैयारी जाँचें।</p>
       </div>
       <div class="fz-grid">
         <div class="fz-card fz-notes">
           <div>
             <div class="fz-card-top">
               <span class="fz-chip">📚 PDF लाइब्रेरी</span>
-              <span class="fz-chip">100% फ्री</span>
+              <span class="fz-chip fz-chip-extra">100% फ्री</span>
             </div>
             <h3>फ्री स्टडी मटेरियल</h3>
-            <p>REET, BSTC, CET, पटवारी, VDO, पुलिस, LDC व 4th Grade के सिलेबस और फुल-लेंथ मॉडल टेस्ट पेपर PDF।</p>
+            <p>REET, BSTC, CET, पटवारी, VDO, पुलिस व LDC के सिलेबस और मॉडल पेपर PDF।</p>
             <div class="fz-meta">
               <span>📄 13 सिलेबस</span>
-              <span>📝 150 मॉडल पेपर</span>
+              <span>📝 150 पेपर</span>
             </div>
           </div>
-          <a class="fz-btn" href="notes.html">📥 फ्री नोट्स डाउनलोड करें</a>
+          <a class="fz-btn" href="notes.html"><span class="fz-mob">📥 नोट्स देखें</span><span class="fz-desk">📥 फ्री नोट्स डाउनलोड करें</span></a>
         </div>
 
         <div class="fz-card fz-ai">
           <div>
             <div class="fz-card-top">
               <span class="fz-chip">✨ नया टूल</span>
-              <span class="fz-chip">100% फ्री</span>
+              <span class="fz-chip fz-chip-extra">100% फ्री</span>
             </div>
             <h3>🤖 AI प्रैक्टिस टेस्ट</h3>
-            <p>अपनी परीक्षा व विषय चुनकर कस्टम ऑनलाइन टेस्ट दें — लाइव टाइमर, व्याख्या और कमज़ोर टॉपिक रिपोर्ट के साथ।</p>
+            <p>परीक्षा व विषय चुनकर कस्टम ऑनलाइन टेस्ट दें — टाइमर, व्याख्या व रिपोर्ट के साथ।</p>
             <div class="fz-meta">
               <span>🎯 11 परीक्षाएँ</span>
-              <span>⏱ लाइव टाइमर</span>
-              <span>📊 रिपोर्ट</span>
+              <span>⏱ टाइमर</span>
             </div>
           </div>
-          <a class="fz-btn" href="ai-test.html">🚀 अभी AI टेस्ट शुरू करें</a>
+          <a class="fz-btn" href="ai-test.html"><span class="fz-mob">🚀 टेस्ट शुरू करें</span><span class="fz-desk">🚀 अभी AI टेस्ट शुरू करें</span></a>
         </div>
       </div>
     </section>
