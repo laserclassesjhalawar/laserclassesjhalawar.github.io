@@ -176,6 +176,108 @@
 <script>
 try{if(localStorage.getItem("lc_theme_v1")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}
 </script>
+<style>
+/* AI Test Integration Styles (Light & Dark Mode Compatible) */
+.hero .btn.ai-test-hero{
+  background:linear-gradient(135deg,#10b981 0%,#059669 55%,#0284c7 100%);
+  border-color:rgba(167,243,208,.55);
+  color:#fff;
+  box-shadow:0 8px 22px rgba(5,150,105,.35);
+}
+.hero .btn.ai-test-hero:hover{filter:brightness(1.06)}
+
+.ai-test-banner{
+  margin:1.1rem 0;
+  padding:1.2rem 1.05rem;
+  border-radius:18px;
+  text-align:center;
+  background:linear-gradient(135deg,#065f46 0%,#0f766e 52%,#0369a1 100%);
+  color:#fff;
+  border:1px solid rgba(110,231,183,.38);
+  box-shadow:0 14px 30px -10px rgba(6,95,70,.38);
+}
+.ai-test-banner .atb-tag{
+  display:inline-block;
+  padding:.22rem .72rem;
+  border-radius:999px;
+  font-size:.76rem;
+  font-weight:700;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.32);
+  color:#ecfdf5;
+  margin-bottom:.48rem;
+}
+.ai-test-banner h3{
+  margin:.1rem 0 .35rem;
+  font-size:clamp(1.15rem,4vw,1.42rem);
+  color:#fff;
+}
+.ai-test-banner p{
+  margin:0 auto .85rem;
+  max-width:36rem;
+  font-size:.9rem;
+  line-height:1.5;
+  color:#d1fae5;
+}
+.ai-test-banner .atb-pills{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:.4rem;
+  margin-bottom:.9rem;
+}
+.ai-test-banner .atb-pills span{
+  padding:.2rem .62rem;
+  border-radius:999px;
+  font-size:.75rem;
+  font-weight:600;
+  background:rgba(15,23,42,.24);
+  border:1px solid rgba(255,255,255,.2);
+  color:#f0fdfa;
+}
+.ai-test-banner .atb-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.4rem;
+  padding:.68rem 1.35rem;
+  border-radius:999px;
+  text-decoration:none;
+  font-weight:700;
+  font-size:.94rem;
+  background:linear-gradient(180deg,#ffe48a,#ffc83d);
+  color:#0a1450;
+  box-shadow:0 8px 20px rgba(0,0,0,.25);
+  transition:transform .16s ease,filter .16s ease;
+}
+.ai-test-banner .atb-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+
+/* Direct AI Test Bar inside Laser Sahayak Popup */
+.ai-test-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.5rem;
+  padding:.52rem .78rem;
+  text-decoration:none;
+  background:linear-gradient(135deg,#059669 0%,#0f766e 60%,#0284c7 100%);
+  color:#fff;
+  font-size:.82rem;
+  font-weight:700;
+  border-bottom:1px solid rgba(255,255,255,.2);
+  transition:filter .16s ease;
+}
+.ai-test-bar:hover{filter:brightness(1.07)}
+.ai-test-bar .atb-go{
+  flex:none;
+  padding:.18rem .56rem;
+  border-radius:999px;
+  background:#ffd45e;
+  color:#0a1450;
+  font-size:.74rem;
+  font-weight:800;
+}
+</style>
 </head>
 <body>
 
@@ -199,6 +301,7 @@ try{if(localStorage.getItem("lc_theme_v1")==="dark"){document.documentElement.se
   </button>
   <nav aria-label="मेन्यू" id="siteNav">
     <a href="notes.html">📚 FREE NOTES</a>
+    <a href="ai-test.html">🤖 AI TEST</a>
     <a href="#courses">कोर्स</a>
     <a href="#results">सफलता</a>
     <a href="#teachers">शिक्षक</a>
@@ -225,6 +328,9 @@ try{if(localStorage.getItem("lc_theme_v1")==="dark"){document.documentElement.se
         <div><b>150</b><span>फ्री मॉडल पेपर</span></div>
       </div>
       <div class="buttons">
+        <a class="btn ai-test-hero" href="ai-test.html">
+          🤖 फ्री AI टेस्ट दें
+        </a>
         <a class="btn hl" href="https://play.google.com/store/apps/details?id=com.hkfywo.mrblyu" target="_blank" rel="noopener">
           <svg class="ic" aria-hidden="true"><use href="#i-gp"/></svg>ऐप डाउनलोड करें
         </a>
@@ -345,6 +451,21 @@ try{if(localStorage.getItem("lc_theme_v1")==="dark"){document.documentElement.se
         </div>
         <a class="btn glow-red" href="notes.html">📥 अभी फ्री डाउनलोड करें</a>
         <p class="promo-steps">1️⃣ कोर्स चुनें &nbsp;→&nbsp; 2️⃣ PDF डाउनलोड करें</p>
+      </div>
+    </section>
+
+    <section id="ai-practice-test">
+      <div class="ai-test-banner">
+        <span class="atb-tag">✨ नया फीचर · 100% फ्री ऑनलाइन अभ्यास</span>
+        <h3>🤖 लेज़र AI प्रैक्टिस टेस्ट जनरेटर</h3>
+        <p>REET, BSTC, CET, पटवारी, VDO, राजस्थान पुलिस, LDC व 4th Grade के असली सिलेबस अनुसार अपना कस्टम ऑनलाइन टेस्ट बनाएँ — लाइव टाइमर, व्याख्या और कमज़ोर टॉपिक रिपोर्ट के साथ।</p>
+        <div class="atb-pills">
+          <span>🎯 11 परीक्षाएँ</span>
+          <span>📚 सिलेबस-आधारित विषय</span>
+          <span>⏱ लाइव टाइमर</span>
+          <span>📊 टॉपिक रिपोर्ट</span>
+        </div>
+        <a class="atb-btn" href="ai-test.html">🚀 अभी फ्री AI टेस्ट शुरू करें</a>
       </div>
     </section>
 
@@ -654,6 +775,10 @@ try{if(localStorage.getItem("lc_theme_v1")==="dark"){document.documentElement.se
     </div>
     <button type="button" class="ai-x" id="aiClose" aria-label="बंद करें">✕</button>
   </div>
+  <a class="ai-test-bar" href="ai-test.html">
+    <span>🤖 फ्री AI प्रैक्टिस टेस्ट (REET, BSTC, CET...)</span>
+    <span class="atb-go">टेस्ट दें →</span>
+  </a>
   <div class="ai-msgs" id="aiMsgs" aria-live="polite" aria-relevant="additions"></div>
   <div class="ai-chips" id="aiChips">
     <button type="button" data-q="संडे टेस्ट फॉर्म कैसे भरें?">📝 संडे टेस्ट फॉर्म</button>
