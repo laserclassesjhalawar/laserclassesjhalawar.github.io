@@ -177,80 +177,152 @@
 try{if(localStorage.getItem("lc_theme_v1")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}
 </script>
 <style>
-/* AI Test Integration Styles (Light & Dark Mode Compatible) */
+/* AI Test & Compact Free Student Zone Styles (Light & Dark Mode Compatible) */
 .hero .btn.ai-test-hero{
   background:linear-gradient(135deg,#10b981 0%,#059669 55%,#0284c7 100%);
   border-color:rgba(167,243,208,.55);
   color:#fff;
-  box-shadow:0 8px 22px rgba(5,150,105,.35);
+  box-shadow:0 8px 20px rgba(5,150,105,.32);
 }
 .hero .btn.ai-test-hero:hover{filter:brightness(1.06)}
 
-.ai-test-banner{
-  margin:1.1rem 0;
-  padding:1.2rem 1.05rem;
-  border-radius:18px;
-  text-align:center;
-  background:linear-gradient(135deg,#065f46 0%,#0f766e 52%,#0369a1 100%);
-  color:#fff;
-  border:1px solid rgba(110,231,183,.38);
-  box-shadow:0 14px 30px -10px rgba(6,95,70,.38);
+/* Unified Free Student Zone (Notes + AI Test in 1 compact section) */
+.free-zone{
+  margin:1.15rem 0;
+  padding:1.1rem .95rem;
+  border-radius:20px;
+  background:linear-gradient(160deg,#eef6ff 0%,#ecfdf5 100%);
+  border:1px solid rgba(15,118,110,.18);
+  box-shadow:0 10px 26px -12px rgba(15,23,42,.12);
 }
-.ai-test-banner .atb-tag{
+[data-theme="dark"] .free-zone{
+  background:linear-gradient(160deg,rgba(14,27,99,.58) 0%,rgba(6,78,59,.42) 100%);
+  border-color:rgba(110,231,183,.24);
+  box-shadow:0 12px 30px rgba(0,0,0,.36);
+}
+.fz-head{
+  text-align:center;
+  margin-bottom:.85rem;
+}
+.fz-badge{
   display:inline-block;
-  padding:.22rem .72rem;
+  padding:.2rem .7rem;
   border-radius:999px;
-  font-size:.76rem;
+  font-size:.74rem;
+  font-weight:700;
+  background:rgba(5,150,105,.12);
+  color:#047857;
+  border:1px solid rgba(5,150,105,.26);
+  margin-bottom:.34rem;
+}
+[data-theme="dark"] .fz-badge{
+  background:rgba(16,185,129,.2);
+  color:#6ee7b7;
+  border-color:rgba(110,231,183,.35);
+}
+.fz-head h2{
+  margin:.05rem 0 .2rem;
+  font-size:clamp(1.18rem,4.2vw,1.46rem);
+}
+.fz-head p{
+  margin:0 auto;
+  max-width:34rem;
+  font-size:.86rem;
+  opacity:.82;
+}
+
+.fz-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:.78rem;
+  width:100%;
+}
+@media(min-width:44rem){
+  .fz-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.95rem}
+}
+.fz-card{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:1.05rem .95rem;
+  border-radius:16px;
+  color:#fff;
+  box-shadow:0 12px 26px -10px rgba(15,23,42,.28);
+}
+.fz-card.fz-notes{
+  background:linear-gradient(135deg,#0a1450 0%,#1d3596 62%,#2563eb 100%);
+  border:1px solid rgba(255,200,61,.35);
+}
+.fz-card.fz-ai{
+  background:linear-gradient(135deg,#065f46 0%,#0f766e 58%,#0284c7 100%);
+  border:1px solid rgba(110,231,183,.4);
+}
+.fz-card-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.4rem;
+  margin-bottom:.42rem;
+}
+.fz-chip{
+  display:inline-block;
+  padding:.16rem .56rem;
+  border-radius:999px;
+  font-size:.71rem;
   font-weight:700;
   background:rgba(255,255,255,.18);
-  border:1px solid rgba(255,255,255,.32);
-  color:#ecfdf5;
-  margin-bottom:.48rem;
-}
-.ai-test-banner h3{
-  margin:.1rem 0 .35rem;
-  font-size:clamp(1.15rem,4vw,1.42rem);
+  border:1px solid rgba(255,255,255,.28);
   color:#fff;
 }
-.ai-test-banner p{
-  margin:0 auto .85rem;
-  max-width:36rem;
-  font-size:.9rem;
-  line-height:1.5;
-  color:#d1fae5;
+.fz-card h3{
+  margin:0 0 .3rem;
+  font-size:1.12rem;
+  line-height:1.28;
+  color:#fff;
 }
-.ai-test-banner .atb-pills{
+.fz-card p{
+  margin:0 0 .72rem;
+  font-size:.85rem;
+  line-height:1.48;
+  color:rgba(255,255,255,.9);
+}
+.fz-meta{
   display:flex;
   flex-wrap:wrap;
-  justify-content:center;
-  gap:.4rem;
-  margin-bottom:.9rem;
+  gap:.34rem;
+  margin-bottom:.85rem;
 }
-.ai-test-banner .atb-pills span{
-  padding:.2rem .62rem;
+.fz-meta span{
+  padding:.18rem .55rem;
   border-radius:999px;
-  font-size:.75rem;
+  font-size:.73rem;
   font-weight:600;
   background:rgba(15,23,42,.24);
-  border:1px solid rgba(255,255,255,.2);
-  color:#f0fdfa;
+  border:1px solid rgba(255,255,255,.18);
+  color:#f8fafc;
 }
-.ai-test-banner .atb-btn{
+.fz-btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:.4rem;
-  padding:.68rem 1.35rem;
-  border-radius:999px;
+  gap:.36rem;
+  width:100%;
+  padding:.64rem 1rem;
+  border-radius:12px;
   text-decoration:none;
   font-weight:700;
-  font-size:.94rem;
+  font-size:.9rem;
   background:linear-gradient(180deg,#ffe48a,#ffc83d);
   color:#0a1450;
-  box-shadow:0 8px 20px rgba(0,0,0,.25);
-  transition:transform .16s ease,filter .16s ease;
+  box-shadow:0 6px 16px rgba(0,0,0,.22);
+  transition:transform .15s ease,filter .15s ease;
 }
-.ai-test-banner .atb-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.fz-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.fz-card.fz-notes .fz-btn{
+  background:linear-gradient(180deg,#fff,#eef2ff);
+  color:#0a1450;
+}
 
 /* Direct AI Test Bar inside Laser Sahayak Popup */
 .ai-test-bar{
@@ -343,13 +415,6 @@ try{if(localStorage.getItem("lc_theme_v1")==="dark"){document.documentElement.se
       </svg>
     </section>
 
-    <dl class="stats">
-      <div><dt>30+</dt><dd>छात्र प्रति बैच (सीमित सीटें)</dd></div>
-      <div><dt>50+</dt><dd>फुल लेंथ OMR टेस्ट आयोजित</dd></div>
-      <div><dt>100%</dt><dd>नवीनतम सिलेबस आधारित नोट्स</dd></div>
-      <div><dt>1 to 1</dt><dd>व्यक्तिगत डाउट समाधान</dd></div>
-    </dl>
-
    <section id="sunday-test-cta" style="margin: 1rem 0 .5rem; padding-top: .5rem;">
       <div class="sunday-cta-box">
         <span class="tag">⏰ रजिस्ट्रेशन समय: शनिवार शाम 6:00 बजे से रविवार सुबह 10:00 बजे तक</span>
@@ -436,36 +501,45 @@ try{if(localStorage.getItem("lc_theme_v1")==="dark"){document.documentElement.se
       </ul>
     </section>
 
-    <section class="promo">
-      <div class="promo-box">
-        <span class="tag">🎓 विद्यार्थियों के लिए विशेष सौगात</span>
-        <h3>🎁 फ्री स्टडी मटेरियल</h3>
-        <details class="promo-more">
-          <summary>📖 पूरी जानकारी देखें</summary>
-          <p class="promo-sub">REET, BSTC, CET (12+ व Graduation), VDO, पुलिस, LDC, PTET, 4th Grade और पटवारी के संपूर्ण सिलेबस और हर कोर्स के 15 फुल-लेंथ मॉडल टेस्ट पेपर — बिल्कुल फ्री डाउनलोड करें।</p>
-        </details>
-        <div class="promo-stats">
-          <div><b>13</b><span>सिलेबस</span></div>
-          <div><b>150</b><span>टेस्ट पेपर</span></div>
-          <div><b>100%</b><span>फ्री</span></div>
-        </div>
-        <a class="btn glow-red" href="notes.html">📥 अभी फ्री डाउनलोड करें</a>
-        <p class="promo-steps">1️⃣ कोर्स चुनें &nbsp;→&nbsp; 2️⃣ PDF डाउनलोड करें</p>
+    <section id="free-zone" class="free-zone" aria-labelledby="freeZoneHeading">
+      <div class="fz-head">
+        <span class="fz-badge">🎁 100% फ्री · विद्यार्थियों के लिए</span>
+        <h2 id="freeZoneHeading">फ्री स्टूडेंट ज़ोन</h2>
+        <p>फ्री PDF नोट्स डाउनलोड करें या ऑनलाइन AI प्रैक्टिस टेस्ट देकर अपनी तैयारी जाँचें।</p>
       </div>
-    </section>
-
-    <section id="ai-practice-test">
-      <div class="ai-test-banner">
-        <span class="atb-tag">✨ नया फीचर · 100% फ्री ऑनलाइन अभ्यास</span>
-        <h3>🤖 लेज़र AI प्रैक्टिस टेस्ट जनरेटर</h3>
-        <p>REET, BSTC, CET, पटवारी, VDO, राजस्थान पुलिस, LDC व 4th Grade के असली सिलेबस अनुसार अपना कस्टम ऑनलाइन टेस्ट बनाएँ — लाइव टाइमर, व्याख्या और कमज़ोर टॉपिक रिपोर्ट के साथ।</p>
-        <div class="atb-pills">
-          <span>🎯 11 परीक्षाएँ</span>
-          <span>📚 सिलेबस-आधारित विषय</span>
-          <span>⏱ लाइव टाइमर</span>
-          <span>📊 टॉपिक रिपोर्ट</span>
+      <div class="fz-grid">
+        <div class="fz-card fz-notes">
+          <div>
+            <div class="fz-card-top">
+              <span class="fz-chip">📚 PDF लाइब्रेरी</span>
+              <span class="fz-chip">100% फ्री</span>
+            </div>
+            <h3>फ्री स्टडी मटेरियल</h3>
+            <p>REET, BSTC, CET, पटवारी, VDO, पुलिस, LDC व 4th Grade के सिलेबस और फुल-लेंथ मॉडल टेस्ट पेपर PDF।</p>
+            <div class="fz-meta">
+              <span>📄 13 सिलेबस</span>
+              <span>📝 150 मॉडल पेपर</span>
+            </div>
+          </div>
+          <a class="fz-btn" href="notes.html">📥 फ्री नोट्स डाउनलोड करें</a>
         </div>
-        <a class="atb-btn" href="ai-test.html">🚀 अभी फ्री AI टेस्ट शुरू करें</a>
+
+        <div class="fz-card fz-ai">
+          <div>
+            <div class="fz-card-top">
+              <span class="fz-chip">✨ नया टूल</span>
+              <span class="fz-chip">100% फ्री</span>
+            </div>
+            <h3>🤖 AI प्रैक्टिस टेस्ट</h3>
+            <p>अपनी परीक्षा व विषय चुनकर कस्टम ऑनलाइन टेस्ट दें — लाइव टाइमर, व्याख्या और कमज़ोर टॉपिक रिपोर्ट के साथ।</p>
+            <div class="fz-meta">
+              <span>🎯 11 परीक्षाएँ</span>
+              <span>⏱ लाइव टाइमर</span>
+              <span>📊 रिपोर्ट</span>
+            </div>
+          </div>
+          <a class="fz-btn" href="ai-test.html">🚀 अभी AI टेस्ट शुरू करें</a>
+        </div>
       </div>
     </section>
 
@@ -475,7 +549,6 @@ try{if(localStorage.getItem("lc_theme_v1")==="dark"){document.documentElement.se
         <figure><img src="images/teacher1.jpeg" alt="मनीष कुलारिया" width="400" height="500" loading="lazy" decoding="async"><figcaption><strong>मनीष कुलारिया</strong><span>सामान्य हिन्दी</span></figcaption></figure>
         <figure><img src="images/teacher2.png" alt="आर. एस. सिसोदिया" width="400" height="500" loading="lazy" decoding="async"><figcaption><strong>आर. एस. सिसोदिया</strong><span>संविधान एवं राजव्यवस्था</span></figcaption></figure>
         <figure><img src="images/teacher4.jpeg" alt="नवीन सुमन" width="400" height="500" loading="lazy" decoding="async"><figcaption><strong>नवीन सुमन</strong><span>राजस्थान इतिहास</span></figcaption></figure>
-        <!--<figure><img src="images/teacher3.png" alt="हिम्मत नगर " width="400" height="500" loading="lazy" decoding="async"><figcaption><strong>लोकेश गुर्जर</strong><span>रीज़निंग एवं गणित</span></figcaption></figure>-->
         <figure><img src="images/teacher10.jpeg" alt="मनोज मेरोठा" width="400" height="500" loading="lazy" decoding="async"><figcaption><strong>मनोज मेरोठा</strong><span>राजस्थान भूगोल</span></figcaption></figure>
         <figure><img src="images/teacher6.jpeg" alt="हरिओम सुमन" width="400" height="500" loading="lazy" decoding="async"><figcaption><strong>हरिओम सुमन</strong><span>राजस्थान कला और संस्कृति</span></figcaption></figure>
         <figure><img src="images/teacher7.png" alt="दुर्गालाल राठोर" width="400" height="500" loading="lazy" decoding="async"><figcaption><strong>दुर्गालाल राठोर</strong><span>संस्कृत</span></figcaption></figure>
