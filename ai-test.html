@@ -1393,6 +1393,7 @@ footer a:hover{text-decoration:underline}
 <footer id="siteFooter" class="footer-dock-pad setup-pad">
   © 2026 लेज़र क्लासेज, झालावाड़ (Laser Classes Jhalawar) · <a href="notes.html">फ्री स्टडी लाइब्रेरी</a> · <a href="tel:+918875472511">88754 72511</a>
 </footer>
+
 <script>
 // Live Cloudflare Worker URL
 var WORKER_URL = "https://laser-ai-test.laserclassesjhalawar.workers.dev";
@@ -1664,6 +1665,7 @@ var state = {
   timerId: null,
   loadingTimerId: null,
   loadingSecId: null,
+  isLoading: false,
   inTest: false
 };
 
@@ -1679,6 +1681,47 @@ function getExamObj(examId){
     if(EXAMS[i].id === examId) return EXAMS[i];
   }
   return EXAMS[0];
+}
+
+function extractOptions(raw){
+  if(Array.isArray(raw)){
+    return raw.map(function(o){ return String(o == null ? "" : o).trim(); });
+  }
+  if(raw && typeof raw === "object"){
+    var upperKeys = ["A", "B", "C", "D"];
+    if(upperKeys.every(function(k){ return raw[k] != null; })){
+      return upperKeys.map(function(k){ return String(raw[k]).trim(); });
+    }
+    var lowerKeys = ["a", "b", "c", "d"];
+    if(lowerKeys.every(function(k){ return raw[k] != null; })){
+      return lowerKeys.map(function(k){ return String(raw[k]).trim(); });
+    }
+  }
+  return [];
+}
+
+function parseAnswerIndex(q, options){
+  var rawAns = q.ans !== undefined ? q.ans : (q.answer !== undefined ? q.answer : q.correct);
+  if(typeof rawAns === "number" && !isNaN(rawAns) && rawAns >= 0 && rawAns <= 3){
+    return Math.floor(rawAns);
+  }
+  var s = String(rawAns == null ? "" : rawAns).trim();
+  if(/^[0-3]$/.test(s)) return parseInt(s, 10);
+  var letterMatch = s.toUpperCase().match(/^(?:OPTION\s+|विकल्प\s+)?[(\[]?([A-D])[)\].:\s]*$/);
+  if(letterMatch){
+    var letterMap = { A: 0, B: 1, C: 2, D: 3 };
+    return letterMap[letterMatch[1]];
+  }
+  var optIdx = options.indexOf(s);
+  if(optIdx !== -1) return optIdx;
+  return 0;
+}
+
+function cleanExplanation(raw){
+  return String(raw || "")
+    .trim()
+    .replace(/^(?:व्याख्या|स्पष्टीकरण|उत्तर\s*की\s*व्याख्या|Explanation|Reason)\s*[:\-–—]\s*/i, "")
+    .trim();
 }
 
 /* Helper to cleanly replay kinetic CSS animation on any element */
@@ -1993,6 +2036,7 @@ function stopLoadingTimers(){
 
 /* Generate test via Cloudflare Worker */
 async function generateAndStart(config){
+  if(state.isLoading) return;
   clearSetupError();
   if(!WORKER_URL || WORKER_URL.indexOf("YOUR-SUBDOMAIN") !== -1){
     showSetupError("अभी WORKER_URL सेट नहीं हुआ है। कृपया अपना असली Cloudflare Worker URL जोड़ें।");
@@ -2000,6 +2044,10 @@ async function generateAndStart(config){
     return;
   }
 
+  state.isLoading = true;
+  $("btnStart").disabled = true;
+  clearInterval(state.timerId);
+  state.inTest = false;
   state.lastConfig = config;
   $("loadingMeta").textContent = config.exam + " · " + config.subject + (config.topic ? " (" + config.topic + ")" : "") + " · " + config.count + " प्रश्न";
   showView("loading");
@@ -2023,28 +2071,46 @@ async function generateAndStart(config){
     $("loadingSec").textContent = sec + " सेकंड";
   }, 1000);
 
+  var controller = new AbortController();
+  var timeoutId = setTimeout(function(){ controller.abort(); }, 40000);
+
   try{
-    var controller = new AbortController();
-    var timeoutId = setTimeout(function(){ controller.abort(); }, 35000);
     var res = await fetch(WORKER_URL.replace(/\/+$/, ""), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(config),
       signal: controller.signal
     });
-    clearTimeout(timeoutId);
 
     var data = await res.json().catch(function(){ return null; });
     if(!res.ok){
       var errText = (data && data.error) ? data.error : ("सर्वर एरर (" + res.status + ")");
+      if(data && Array.isArray(data.details) && data.details.length){
+        errText += " — " + String(data.details[0]).slice(0, 140);
+      }
       throw new Error(errText);
     }
-    if(!data || !Array.isArray(data.questions) || !data.questions.length){
+
+    var rawList = data && (
+      Array.isArray(data.questions) ? data.questions :
+      Array.isArray(data.mcqs) ? data.mcqs :
+      Array.isArray(data.items) ? data.items : null
+    );
+    if(!rawList || !rawList.length){
       throw new Error("AI से प्रश्न सही फ़ॉर्मैट में नहीं मिले। कृपया दोबारा प्रयास करें।");
     }
 
+    if(data.provider && window.console && console.info){
+      console.info(
+        "AI Provider:",
+        data.provider,
+        data.model ? "(" + data.model + ")" : "",
+        data.geminiReason ? "| Fallback reason: " + data.geminiReason : ""
+      );
+    }
+
     stopLoadingTimers();
-    beginTest(data, config);
+    beginTest(Object.assign({}, data, { questions: rawList }), config);
   }catch(err){
     stopLoadingTimers();
     showView("setup");
@@ -2053,6 +2119,10 @@ async function generateAndStart(config){
     } else {
       showSetupError("टेस्ट लोड नहीं हो पाया: " + (err && err.message ? err.message : "कृपया इंटरनेट कनेक्शन या सर्वर सेटिंग जांचें।"));
     }
+  }finally{
+    clearTimeout(timeoutId);
+    state.isLoading = false;
+    $("btnStart").disabled = false;
   }
 }
 
@@ -2073,19 +2143,21 @@ $("btnStart").addEventListener("click", function(){
 /* Test engine */
 function beginTest(data, config){
   state.testTitle = data.testTitle || (config.exam + " — " + config.subject);
-  state.questions = data.questions.filter(function(q){
-    return q && typeof q.q === "string" && Array.isArray(q.options) && q.options.length === 4;
-  }).map(function(q){
-    var ansIdx = Number(q.ans);
-    if(!(ansIdx >= 0 && ansIdx <= 3)) ansIdx = 0;
+  state.questions = data.questions.map(function(q){
+    if(!q || typeof q !== "object") return null;
+    var qText = String(q.q || q.question || "").trim();
+    var opts = extractOptions(q.options);
+    if(!qText || opts.length !== 4 || opts.some(function(o){ return !o; })) return null;
+    var rawExp = q.exp || q.explanation || q.explain || q.reason || q.description || q.solution || q["व्याख्या"] || "";
+    var expText = cleanExplanation(rawExp);
     return {
-      q: q.q.trim(),
-      options: q.options.map(function(o){ return String(o).trim(); }),
-      ans: Math.floor(ansIdx),
+      q: qText,
+      options: opts,
+      ans: parseAnswerIndex(q, opts),
       topic: String(q.topic || config.topic || config.subject).trim(),
-      exp: String(q.exp || "सही विकल्प ऊपर दर्शाया गया है।").trim()
+      exp: expText || "सही विकल्प ऊपर दर्शाया गया है।"
     };
-  });
+  }).filter(Boolean);
 
   if(!state.questions.length){
     showView("setup");
@@ -2153,6 +2225,17 @@ function updateTopBar(){
   $("progFill").style.width = ((ans / n) * 100) + "%";
 }
 
+function syncQuestionDot(i){
+  var hasAns = state.answers[i] !== null;
+  var hasRev = Boolean(state.reviews[i]);
+  [$("palGrid").children[i], $("jumpStrip").children[i]].forEach(function(node){
+    if(!node) return;
+    node.classList.toggle("ans", hasAns);
+    node.classList.toggle("rev", hasRev);
+    node.classList.toggle("cur", i === state.curIdx);
+  });
+}
+
 function jumpToQuestion(idx){
   recordCurrentQuestionTime();
   state.curIdx = idx;
@@ -2183,7 +2266,7 @@ function renderQuestion(){
         o.classList.toggle("selected", idx === k);
       });
       $("btnClear").disabled = false;
-      renderPalette();
+      syncQuestionDot(i);
       updateTopBar();
     });
     optsWrap.appendChild(btn);
@@ -2251,11 +2334,16 @@ function goNext(){
 
 $("btnClear").addEventListener("click", function(){
   state.answers[state.curIdx] = null;
-  renderQuestion();
+  $("optsWrap").querySelectorAll(".opt").forEach(function(o){ o.classList.remove("selected"); });
+  $("btnClear").disabled = true;
+  syncQuestionDot(state.curIdx);
+  updateTopBar();
 });
 $("btnReview").addEventListener("click", function(){
   state.reviews[state.curIdx] = !state.reviews[state.curIdx];
-  renderQuestion();
+  $("btnReview").classList.toggle("marked", state.reviews[state.curIdx]);
+  $("btnReview").textContent = state.reviews[state.curIdx] ? "🔖 मार्क्ड" : "🔖 रिव्यू";
+  syncQuestionDot(state.curIdx);
 });
 $("btnPrev").addEventListener("click", goPrev);
 $("btnPrevDesk").addEventListener("click", goPrev);
@@ -2340,8 +2428,14 @@ function finishTest(){
     }
   });
 
-  var marks = correct - (wrong * state.negMark);
-  var marksStr = Number.isInteger(marks) ? String(marks) : marks.toFixed(2);
+  var effNeg = Math.abs(state.negMark - 0.3333) < 0.001 ? (1 / 3) : state.negMark;
+  var marks = correct - (wrong * effNeg);
+  if(Math.abs(marks) < 1e-9) marks = 0;
+  var roundedMarks = Math.round(marks * 100) / 100;
+  var marksStr = Math.abs(roundedMarks - Math.round(roundedMarks)) < 1e-9
+    ? String(Math.round(roundedMarks))
+    : roundedMarks.toFixed(2).replace(/\.?0+$/, "");
+
   var acc = (correct + wrong > 0) ? Math.round((correct / (correct + wrong)) * 100) : 0;
   var totalSec = Math.round((Date.now() - state.testStartedAt) / 1000);
 
@@ -2362,8 +2456,14 @@ function finishTest(){
   var pctScore = Math.max(0, Math.min(100, (marks / n) * 100));
   var ring = $("ringCircle");
   ring.setAttribute("stroke", acc >= 75 ? "#4ade80" : (acc >= 45 ? "#ffc83d" : "#f87171"));
-  ring.style.transition = "stroke-dashoffset .8s ease";
-  ring.style.strokeDashoffset = String(circ - (circ * pctScore / 100));
+  ring.style.transition = "none";
+  ring.style.strokeDashoffset = String(circ);
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      ring.style.transition = "stroke-dashoffset .8s ease";
+      ring.style.strokeDashoffset = String(circ - (circ * pctScore / 100));
+    });
+  });
 
   var tabLabels = { all: "सभी (" + n + ")", wrong: "गलत (" + wrong + ")", correct: "सही (" + correct + ")", skip: "छोड़े (" + skip + ")" };
   $("revTabs").querySelectorAll(".rev-tab").forEach(function(t){
@@ -2407,7 +2507,8 @@ function finishTest(){
       var b = el("button", "btn-weak", "🎯 " + wt + " — दोबारा टेस्ट (10 प्रश्न)");
       b.type = "button";
       b.addEventListener("click", function(){
-        var cfg = Object.assign({}, state.lastConfig, { topic: wt, count: 10, timeMin: 10 });
+        var retryTime = (state.lastConfig && state.lastConfig.timeMin === 0) ? 0 : 10;
+        var cfg = Object.assign({}, state.lastConfig, { topic: wt, count: 10, timeMin: retryTime });
         generateAndStart(cfg);
       });
       wBox.appendChild(b);
