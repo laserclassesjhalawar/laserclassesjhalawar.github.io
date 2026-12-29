@@ -1,0 +1,1088 @@
+{
+  "exam": "REET Level 1",
+  "subject": "General English",
+  "years": "2011-2022",
+  "total": 72,
+  "questions": [
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Tense",
+      "year": "REET 2022",
+      "q": "To free the slave, the chains ______.",
+      "options": [
+        "being removed",
+        "had been removed",
+        "is removed",
+        "was being removed"
+      ],
+      "ans": 1,
+      "exp": "'chains' is plural, so 'is/was' cannot be used; 'had been removed' (Past Perfect Passive) is grammatically correct."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Active-Passive",
+      "year": "REET 2022",
+      "q": "The convict ______ by the neck till death, was the verdict.",
+      "options": [
+        "is to hanged",
+        "is being hung",
+        "is to be hanged",
+        "is to being hang"
+      ],
+      "ans": 2,
+      "exp": "For execution, the past participle of 'hang' is 'hanged' (not hung). Passive infinitive 'is to be hanged' is correct."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Narration",
+      "year": "REET 2022",
+      "q": "She said to her son, \"What do you like?\" — The indirect speech of the sentence is:",
+      "options": [
+        "She asked her son to like.",
+        "She asked her son what will he like.",
+        "She ask her son what he liked.",
+        "She asked her son what he liked."
+      ],
+      "ans": 3,
+      "exp": "In indirect speech, 'said to' changes to 'asked', simple present 'do you like' changes to simple past 'he liked', and the clause becomes assertive."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Phonetics",
+      "year": "REET 2022",
+      "q": "Which is the correct phonetic transcription of 'question'?",
+      "options": [
+        "/kuːsfən/",
+        "/ˈkwestʃən/",
+        "/kwuːfn/",
+        "/kwuschn/"
+      ],
+      "ans": 1,
+      "exp": "The standard IPA phonetic transcription of 'question' is /ˈkwestʃən/."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Teaching Methods",
+      "year": "REET 2022",
+      "q": "'Priority of Reading' is a principle of:",
+      "options": [
+        "Translation cum Grammar Method",
+        "Dr. West's Method",
+        "Structural Approach",
+        "Communicative Approach"
+      ],
+      "ans": 1,
+      "exp": "Dr. Michael West's New Method gives priority to reading ability (especially silent reading) over speaking and writing."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Teaching Methods",
+      "year": "REET 2022",
+      "q": "The receptive skills comprise:",
+      "options": [
+        "Listening and Reading",
+        "Listening and Speaking",
+        "Reading and Writing",
+        "Reading and Speaking"
+      ],
+      "ans": 0,
+      "exp": "Listening and Reading are receptive (passive) skills, whereas Speaking and Writing are productive (active) skills."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Teaching Methods",
+      "year": "REET 2022",
+      "q": "Cloze Test Evaluation was described by:",
+      "options": [
+        "C.J. Dodson",
+        "Woods",
+        "W.L. Taylor",
+        "Roberts Paul"
+      ],
+      "ans": 2,
+      "exp": "The Cloze Test procedure for measuring readability and comprehension was introduced by Wilson L. Taylor in 1953."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Synonyms & Antonyms",
+      "year": "REET 2022",
+      "q": "The synonym of 'attack' is:",
+      "options": [
+        "war",
+        "dispute",
+        "invade",
+        "conflict"
+      ],
+      "ans": 2,
+      "exp": "'Invade' means to enter forcefully to attack, making it the closest synonym here."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Synonyms & Antonyms",
+      "year": "REET 2022",
+      "q": "The synonym of 'mad' is:",
+      "options": [
+        "sick",
+        "insane",
+        "nervous",
+        "sensible"
+      ],
+      "ans": 1,
+      "exp": "'Insane' means mentally deranged or mad."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Synonyms & Antonyms",
+      "year": "REET 2022",
+      "q": "The antonym of 'angry' is:",
+      "options": [
+        "sharp",
+        "infuriated",
+        "calm",
+        "peace"
+      ],
+      "ans": 2,
+      "exp": "'Calm' (adjective) is the direct antonym of 'angry' (adjective)."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Vocabulary & Spelling",
+      "year": "REET 2022",
+      "q": "The one word substitution for 'old and weak' is:",
+      "options": [
+        "infirm",
+        "sick",
+        "humble",
+        "polite"
+      ],
+      "ans": 0,
+      "exp": "'Infirm' means not physically or mentally strong, especially through age or illness."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Vocabulary & Spelling",
+      "year": "REET 2022",
+      "q": "The correct noun form of 'decide' is:",
+      "options": [
+        "decade",
+        "decided",
+        "decision",
+        "deceive"
+      ],
+      "ans": 2,
+      "exp": "'Decision' is the abstract noun derived from the verb 'decide'."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Vocabulary & Spelling",
+      "year": "REET 2022",
+      "q": "The correct spelling is:",
+      "options": [
+        "patiritism",
+        "partritism",
+        "patriotism",
+        "potriotism"
+      ],
+      "ans": 2,
+      "exp": "'Patriotism' (love for one's country) is the correctly spelt word."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Grammar & Parts of Speech",
+      "year": "REET 2022",
+      "q": "Which part of speech is 'Happiness'?",
+      "options": [
+        "Adjective",
+        "Noun",
+        "Verb",
+        "Adverb"
+      ],
+      "ans": 1,
+      "exp": "'Happiness' is an abstract noun denoting a state of feeling."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Articles & Determiners",
+      "year": "REET 2022",
+      "q": "'She gave me her hand to kiss.' In this sentence the determiner used is:",
+      "options": [
+        "she",
+        "her",
+        "to",
+        "me"
+      ],
+      "ans": 1,
+      "exp": "'Her' is a possessive determiner modifying the noun 'hand'."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Literary Terms",
+      "year": "REET 2022",
+      "q": "In the lines given below, the literary device 'Metaphor' is used in:",
+      "options": [
+        "Betty Botter bought some butter.",
+        "As cold as ice.",
+        "A host of golden daffodils.",
+        "It is the east, and Juliet, the sun."
+      ],
+      "ans": 3,
+      "exp": "'Juliet, the sun' directly equates Juliet with the sun without using 'like' or 'as', which is a Metaphor."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Literary Terms",
+      "year": "REET 2022",
+      "q": "A genre of drama based on human suffering and mainly terrible or sorrowful events that befall the main character is known as:",
+      "options": [
+        "Tragedy",
+        "Comedy",
+        "Irony",
+        "Autobiography"
+      ],
+      "ans": 0,
+      "exp": "Tragedy is a dramatic genre centered on serious human suffering and a sorrowful ending."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Grammar & Parts of Speech",
+      "year": "REET 2022",
+      "q": "My father ______ swim very fast when he was young.",
+      "options": [
+        "can",
+        "may",
+        "could",
+        "must"
+      ],
+      "ans": 2,
+      "exp": "'Could' is used to express past ability ('when he was young')."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Idioms & Phrases",
+      "year": "REET 2022",
+      "q": "'To avoid talking about what is important' — the idiom/phrase which best expresses this meaning is:",
+      "options": [
+        "Hit the sack",
+        "Up in arms",
+        "Beat around the bush",
+        "Sell like hot cakes"
+      ],
+      "ans": 2,
+      "exp": "'Beat around the bush' means to avoid coming to the main point."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Phonetics",
+      "year": "REET 2022",
+      "q": "Which of the following contains the same vowel sound?",
+      "options": [
+        "tell - bell - cell",
+        "know - now - bow",
+        "put - cut - cute",
+        "All of these"
+      ],
+      "ans": 0,
+      "exp": "'tell', 'bell', and 'cell' all share the same short vowel sound /e/."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Literary Terms",
+      "year": "REET 2022",
+      "q": "A mournful poem, typically a lament for the dead, is called:",
+      "options": [
+        "Drama",
+        "Comedy",
+        "Sonnet",
+        "Elegy"
+      ],
+      "ans": 3,
+      "exp": "An 'Elegy' is a poem of serious reflection, typically a lament for the dead."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Literary Terms",
+      "year": "REET 2022",
+      "q": "The literary term used for a poem of fourteen lines using a formal rhyme scheme is:",
+      "options": [
+        "Short story",
+        "Sonnet",
+        "Elegy",
+        "Allusion"
+      ],
+      "ans": 1,
+      "exp": "A 'Sonnet' is a 14-line lyric poem with a fixed rhyme scheme."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Vocabulary & Spelling",
+      "year": "REET 2021",
+      "q": "Which of the following words is correctly spelt?",
+      "options": [
+        "Vaccum",
+        "Vaccuum",
+        "Vaacum",
+        "Vacuum"
+      ],
+      "ans": 3,
+      "exp": "'Vacuum' (one 'c' and double 'u') is the correct spelling."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Teaching Methods",
+      "year": "REET 2021",
+      "q": "The two kinds of reading skills are:",
+      "options": [
+        "verbal and visual reading",
+        "slow and fast reading",
+        "silent reading and reading aloud",
+        "all of these"
+      ],
+      "ans": 2,
+      "exp": "Reading skill is primarily classified into two types: Reading Aloud and Silent Reading."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Teaching Methods",
+      "year": "REET 2021",
+      "q": "Who has given the concept of Transformational Generative Grammar?",
+      "options": [
+        "Edward Sapir",
+        "Roman Jakobson",
+        "Noam Chomsky",
+        "Ferdinand de Saussure"
+      ],
+      "ans": 2,
+      "exp": "Noam Chomsky introduced Transformational Generative Grammar (TGG) in his 1957 book 'Syntactic Structures'."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Synonyms & Antonyms",
+      "year": "REET 2021",
+      "q": "The antonym of 'busy' is:",
+      "options": [
+        "occupied",
+        "idle",
+        "tired",
+        "freedom"
+      ],
+      "ans": 1,
+      "exp": "'Idle' (not active or in use) is the direct antonym of 'busy'."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Grammar & Parts of Speech",
+      "year": "REET 2021",
+      "q": "Which one of the following sequences has the three degrees of the adjective in their correct form?",
+      "options": [
+        "Lively, more lively, most liveliest",
+        "Lively, livelier, liveliest",
+        "Lively, more livelier, most lively",
+        "Lively, more lively, liveliestly"
+      ],
+      "ans": 1,
+      "exp": "The correct positive, comparative, and superlative forms are: lively — livelier — liveliest."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Phonetics",
+      "year": "REET 2021",
+      "q": "The study of speech sounds is called:",
+      "options": [
+        "Morphology",
+        "Etymology",
+        "Phonology",
+        "Chronology"
+      ],
+      "ans": 2,
+      "exp": "Phonology (and Phonetics) deals with the study and system of speech sounds in a language."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Active-Passive",
+      "year": "REET 2021",
+      "q": "\"The peon opened the gate.\" The correct passive transformation of the sentence will be:",
+      "options": [
+        "The gate will be opened by the peon",
+        "The gate was opened by the peon",
+        "The gate is opened by the peon",
+        "The gate has been opened by the peon"
+      ],
+      "ans": 1,
+      "exp": "Simple past active ('opened') changes to 'was/were + V3' ('was opened') in passive voice."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Tense",
+      "year": "REET 2021",
+      "q": "Which question form is correct in its structure?",
+      "options": [
+        "Do you go to college yesterday?",
+        "Does you go to college yesterday?",
+        "Did you go to college yesterday?",
+        "Did you go yesterday college?"
+      ],
+      "ans": 2,
+      "exp": "'Yesterday' indicates Simple Past Tense, which uses 'Did + subject + V1': 'Did you go to college yesterday?'"
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Teaching Methods",
+      "year": "REET 2021",
+      "q": "Which method is also known as the natural method of teaching English as a second language?",
+      "options": [
+        "Substitution method",
+        "Bilingual method",
+        "Grammar-Translation method",
+        "Direct method"
+      ],
+      "ans": 3,
+      "exp": "The Direct Method is also known as the Natural Method because it teaches the target language directly without translation."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Literary Terms",
+      "year": "REET 2021",
+      "q": "'Petrarchan' is one of the categories of:",
+      "options": [
+        "Ode",
+        "Elegy",
+        "Sonnet",
+        "Drama"
+      ],
+      "ans": 2,
+      "exp": "The Petrarchan (Italian) Sonnet is one of the two major types of sonnets (octave + sestet)."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Phonetics",
+      "year": "REET 2021",
+      "q": "The number of pure vowels (monophthongs) in English RP is:",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "ans": 3,
+      "exp": "English RP has 20 vowel sounds in total: 12 pure vowels (monophthongs) and 8 diphthongs."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Literary Terms",
+      "year": "REET 2021",
+      "q": "\"As green as emerald\" is an example of:",
+      "options": [
+        "Allegory",
+        "Hyperbole",
+        "Satire",
+        "Simile"
+      ],
+      "ans": 3,
+      "exp": "A direct comparison using 'as...as' or 'like' is a Simile."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Idioms & Phrases",
+      "year": "REET 2021",
+      "q": "Choose the meaning of the underlined idiom: \"I met him after a long time, but he gave me the cold shoulder.\"",
+      "options": [
+        "Scolded me",
+        "Abused me",
+        "Insulted me",
+        "Ignored me"
+      ],
+      "ans": 3,
+      "exp": "'To give someone the cold shoulder' means to intentionally ignore or treat someone coldly."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Literary Terms",
+      "year": "REET 2021",
+      "q": "A form of drama that is intended to amuse and that ends happily is:",
+      "options": [
+        "Tragedy",
+        "Comedy",
+        "Biography",
+        "Irony"
+      ],
+      "ans": 1,
+      "exp": "Comedy is a dramatic work that is light and humorous in tone and usually has a happy ending."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Tense",
+      "year": "REET 2017",
+      "q": "Which question is correct in its structure?",
+      "options": [
+        "Why did she write the letter?",
+        "Why did she wrote the letter?",
+        "Why did she written the letter?",
+        "Why had she wrote the letter?"
+      ],
+      "ans": 0,
+      "exp": "After 'did', the base form of the verb (V1 = 'write') is always used."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Active-Passive",
+      "year": "REET 2017",
+      "q": "\"She speaks English fluently.\" The correct passive form of the sentence will be:",
+      "options": [
+        "English is being spoken by her fluently.",
+        "English has been spoken by her fluently.",
+        "English is spoken by her fluently.",
+        "English was spoken by her fluently."
+      ],
+      "ans": 2,
+      "exp": "Simple Present Active ('speaks') becomes 'is/am/are + V3' ('is spoken') in Passive Voice."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Phonetics",
+      "year": "REET 2017",
+      "q": "Which of the following contains the words beginning with the same consonant sound?",
+      "options": [
+        "Chicago - Chorus",
+        "Cherish - Charisma",
+        "China - Chrome",
+        "Check - Chain"
+      ],
+      "ans": 3,
+      "exp": "Both 'Check' and 'Chain' begin with the /tʃ/ sound."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Teaching Methods",
+      "year": "REET 2017",
+      "q": "What is the proper order of language learning?",
+      "options": [
+        "Listening, Speaking, Reading, Writing",
+        "Listening, Reading, Speaking, Writing",
+        "Reading, Writing, Listening, Speaking",
+        "Reading, Listening, Speaking, Writing"
+      ],
+      "ans": 0,
+      "exp": "The natural LSRW order of language learning is Listening, Speaking, Reading, and Writing."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Teaching Methods",
+      "year": "REET 2017",
+      "q": "Who developed the Bilingual Method?",
+      "options": [
+        "Dr. West",
+        "Prof. C.J. Dodson",
+        "Prof. A.S. Hornby",
+        "Prof. Jespersen"
+      ],
+      "ans": 1,
+      "exp": "Prof. C.J. Dodson of Wales developed the Bilingual Method of teaching foreign languages."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Teaching Methods",
+      "year": "REET 2017",
+      "q": "Which technique of reading is used to look for a specific piece of information?",
+      "options": [
+        "Library reading",
+        "Skimming",
+        "Oral Reading",
+        "Scanning"
+      ],
+      "ans": 3,
+      "exp": "'Scanning' is used to locate specific facts or details quickly, whereas 'Skimming' is used to get the general gist."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Idioms & Phrases",
+      "year": "REET 2017",
+      "q": "The battery has ______.",
+      "options": [
+        "came down",
+        "gone down",
+        "run down",
+        "ran down"
+      ],
+      "ans": 2,
+      "exp": "'Run down' is the correct phrasal verb meaning to lose power or stop working (has + V3 'run')."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Literary Terms",
+      "year": "REET 2017",
+      "q": "Curtal sonnet is a:",
+      "options": [
+        "fourteen line poem",
+        "ten and a half line poem",
+        "thirteen line poem",
+        "eighteen and a half line poem"
+      ],
+      "ans": 1,
+      "exp": "A Curtal sonnet (invented by G.M. Hopkins) is a shortened sonnet consisting of 10.5 lines."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Grammar & Parts of Speech",
+      "year": "REET 2017",
+      "q": "The captain as well as his soldiers ______ ready to march.",
+      "options": [
+        "is",
+        "are",
+        "were",
+        "has"
+      ],
+      "ans": 0,
+      "exp": "When two subjects are joined by 'as well as', the verb agrees with the first subject ('The captain' = singular → 'is')."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Literary Terms",
+      "year": "REET 2017",
+      "q": "The sentence 'The lazy lizard lounged near the lake' is an example of:",
+      "options": [
+        "Metaphor",
+        "Alliteration",
+        "Hyperbole",
+        "Paradox"
+      ],
+      "ans": 1,
+      "exp": "Repetition of the initial consonant sound /l/ ('lazy lizard lounged... lake') is Alliteration."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Teaching Methods",
+      "year": "REET 2015",
+      "q": "Unit Test is an expression of ______ evaluation.",
+      "options": [
+        "normative",
+        "effective",
+        "formative",
+        "cognitive"
+      ],
+      "ans": 2,
+      "exp": "Unit tests are conducted during the course of instruction to give ongoing feedback, hence they are Formative Evaluation."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Vocabulary & Spelling",
+      "year": "REET 2015",
+      "q": "Which of the following words is correctly spelt?",
+      "options": [
+        "Enthusiastic",
+        "Enthusastic",
+        "Enthuesistic",
+        "Enthesistic"
+      ],
+      "ans": 0,
+      "exp": "'Enthusiastic' (showing intense enjoyment or interest) is the correct spelling."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Active-Passive",
+      "year": "REET 2015",
+      "q": "\"I know him.\" The passive voice form of the sentence will be:",
+      "options": [
+        "He is known by me.",
+        "He knows me.",
+        "He is known to me.",
+        "None of the above"
+      ],
+      "ans": 2,
+      "exp": "In passive voice, the verb 'known' takes the preposition 'to' instead of 'by': 'He is known to me.'"
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Teaching Methods",
+      "year": "REET 2015",
+      "q": "The productive skills of a language are:",
+      "options": [
+        "listening and writing",
+        "reading and writing",
+        "speaking and listening",
+        "speaking and writing"
+      ],
+      "ans": 3,
+      "exp": "Speaking and Writing require producing language, so they are called productive skills."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Grammar & Parts of Speech",
+      "year": "REET 2015",
+      "q": "Everyone ______ follow the traffic rules.",
+      "options": [
+        "can",
+        "may",
+        "could",
+        "must"
+      ],
+      "ans": 3,
+      "exp": "'Must' expresses strong obligation or duty."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Idioms & Phrases",
+      "year": "REET 2015",
+      "q": "Terrorists are trying to ______ several bridges.",
+      "options": [
+        "blow up",
+        "breakdown",
+        "fallout",
+        "none"
+      ],
+      "ans": 0,
+      "exp": "'Blow up' is a phrasal verb meaning to destroy with explosives."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Literary Terms",
+      "year": "REET 2015",
+      "q": "The English (Shakespearean) sonnet has:",
+      "options": [
+        "Three quatrains and a couplet",
+        "Two quatrains and a couplet",
+        "Four quatrains and a couplet",
+        "None of above"
+      ],
+      "ans": 0,
+      "exp": "An English sonnet consists of 3 quatrains (12 lines) followed by 1 rhyming couplet (2 lines) = 14 lines."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Phonetics",
+      "year": "REET 2015",
+      "q": "What does the word 'diphthong' mean?",
+      "options": [
+        "One sound",
+        "Two sounds glide",
+        "Single word",
+        "Double words"
+      ],
+      "ans": 1,
+      "exp": "A diphthong is a gliding vowel sound that moves from one vowel position to another within the same syllable."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Teaching Methods",
+      "year": "RTET 2012",
+      "q": "Which one of the following is NOT a visual aid?",
+      "options": [
+        "Blackboard",
+        "Radio",
+        "Charts",
+        "Word cards"
+      ],
+      "ans": 1,
+      "exp": "Radio is an audio aid, not a visual aid."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Active-Passive",
+      "year": "RTET 2012",
+      "q": "\"They will invite all the children.\" The passive voice form of the above sentence will be:",
+      "options": [
+        "All the children will be invited.",
+        "The children will be invited by all.",
+        "All the children will have invited.",
+        "The children would be invited."
+      ],
+      "ans": 0,
+      "exp": "Simple Future Active ('will invite') becomes 'will be + V3' ('will be invited'). Vague agent 'by them' is omitted."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Synonyms & Antonyms",
+      "year": "RTET 2012",
+      "q": "Which of the following words is a synonym for 'brave'?",
+      "options": [
+        "hardworking",
+        "valiant",
+        "prosperous",
+        "enthusiastic"
+      ],
+      "ans": 1,
+      "exp": "'Valiant' means possessing or showing courage or determination (brave)."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Synonyms & Antonyms",
+      "year": "RTET 2012",
+      "q": "The antonym of 'bright' is:",
+      "options": [
+        "colourful",
+        "transparent",
+        "dull",
+        "dark"
+      ],
+      "ans": 2,
+      "exp": "'Dull' (lacking brightness or vividness) is the standard antonym of 'bright'."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Vocabulary & Spelling",
+      "year": "RTET 2012",
+      "q": "Which of the following words is correctly spelt?",
+      "options": [
+        "definition",
+        "defination",
+        "difination",
+        "definetion"
+      ],
+      "ans": 0,
+      "exp": "'Definition' (d-e-f-i-n-i-t-i-o-n) is the correct spelling."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Phonetics",
+      "year": "RTET 2012",
+      "q": "The total number of consonant sounds in English is:",
+      "options": [
+        "12",
+        "24",
+        "20",
+        "16"
+      ],
+      "ans": 1,
+      "exp": "English RP has 44 phonemes in total: 24 consonant sounds and 20 vowel sounds."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Idioms & Phrases",
+      "year": "RTET 2012",
+      "q": "The wedding has been 'put off' until December. The phrasal verb 'put off' here means:",
+      "options": [
+        "Postponed",
+        "Cancelled",
+        "Fixed up",
+        "Brought forward"
+      ],
+      "ans": 0,
+      "exp": "'Put off' means to postpone or delay an event to a later time."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Grammar & Parts of Speech",
+      "year": "RTET 2011",
+      "q": "Choose the correct order of words:",
+      "options": [
+        "Do you live where?",
+        "Do live you where?",
+        "Where do you live?",
+        "Where you live do?"
+      ],
+      "ans": 2,
+      "exp": "Wh-questions follow the structure: Wh-word + auxiliary verb + subject + main verb ('Where do you live?')."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Tense",
+      "year": "RTET 2011",
+      "q": "Fill in the correct form of the verb: The train had left before I ______ the station.",
+      "options": [
+        "reached",
+        "had reached",
+        "was reach",
+        "was reached"
+      ],
+      "ans": 0,
+      "exp": "When two past actions occur, the earlier takes Past Perfect ('had left') and the later takes Simple Past ('reached')."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Tense",
+      "year": "RTET 2011",
+      "q": "Complete the following sentence: If we ______ a lottery, we will buy a car.",
+      "options": [
+        "will win",
+        "have won",
+        "won",
+        "win"
+      ],
+      "ans": 3,
+      "exp": "First Conditional uses Simple Present in the 'if' clause and 'will + V1' in the main clause ('If we win...')."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Articles & Determiners",
+      "year": "RTET 2011",
+      "q": "Supply an appropriate determiner: My neighbour is ______ honest person.",
+      "options": [
+        "a",
+        "an",
+        "the",
+        "any"
+      ],
+      "ans": 1,
+      "exp": "In 'honest', 'h' is silent and it begins with a vowel sound /ɒ/, so 'an' is used."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Narration",
+      "year": "RTET 2011",
+      "q": "The father said to his daughter, \"When will you return?\" In Reported Speech, this will be: The father asked his daughter ______.",
+      "options": [
+        "when she would return?",
+        "when would she return?",
+        "when she will return.",
+        "when she would return."
+      ],
+      "ans": 3,
+      "exp": "In reported questions, 'will' becomes 'would', word order becomes subject + verb, and the question mark is replaced by a full stop."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Synonyms & Antonyms",
+      "year": "RTET 2011",
+      "q": "The word 'bliss' has a meaning similar to:",
+      "options": [
+        "happiness",
+        "anger",
+        "darkness",
+        "innocence"
+      ],
+      "ans": 0,
+      "exp": "'Bliss' means perfect happiness or great joy."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Synonyms & Antonyms",
+      "year": "RTET 2011",
+      "q": "The opposite of 'optimistic' is:",
+      "options": [
+        "pessimistic",
+        "hopeful",
+        "ideal",
+        "dull"
+      ],
+      "ans": 0,
+      "exp": "'Optimistic' (hopeful) is the exact opposite of 'pessimistic' (expecting the worst)."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Vocabulary & Spelling",
+      "year": "RTET 2011",
+      "q": "Pick out the word which is spelt correctly:",
+      "options": [
+        "sinceerly",
+        "sincierly",
+        "sincerly",
+        "sincerely"
+      ],
+      "ans": 3,
+      "exp": "'Sincerely' (sincere + ly) is the correct spelling."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Tense",
+      "year": "RTET 2011",
+      "q": "Fill in the correct form of the verb: When the phone rang, we ______ television.",
+      "options": [
+        "watched",
+        "are watching",
+        "were watch",
+        "were watching"
+      ],
+      "ans": 3,
+      "exp": "An ongoing past action interrupted by a shorter past action takes Past Continuous ('were watching')."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Articles & Determiners",
+      "year": "RTET 2011",
+      "q": "Fill in the appropriate determiner: The ring is made of ______ gold.",
+      "options": [
+        "the",
+        "a",
+        "× (no determiner)",
+        "any"
+      ],
+      "ans": 2,
+      "exp": "Material nouns used in a general sense ('gold') do not take any article."
+    },
+    {
+      "exam": "REET Level 1",
+      "subject": "General English",
+      "topic": "Phonetics",
+      "year": "RTET 2011",
+      "q": "Which letter of the word 'comb' is not spoken (silent)?",
+      "options": [
+        "c",
+        "o",
+        "m",
+        "b"
+      ],
+      "ans": 3,
+      "exp": "In 'comb' (/kəʊm/), the final letter 'b' is silent."
+    }
+  ]
+}
