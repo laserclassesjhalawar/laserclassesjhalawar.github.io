@@ -1,0 +1,428 @@
+{
+  "exam": "राजस्थान पटवारी",
+  "subject": "General English",
+  "years": "2015, 2021, 2025",
+  "total": 28,
+  "questions": [
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Vocabulary & Spelling",
+      "year": "Patwar 2025 (Shift 1)",
+      "q": "Fill in the blank with the most appropriate word: Kartik ______ a plan to get an unlimited supply of popcorn in the theatre.",
+      "options": [
+        "divided",
+        "divine",
+        "devised",
+        "diviced"
+      ],
+      "ans": 2,
+      "exp": "'Devised' means invented or planned carefully ('devised a plan')."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Synonyms & Antonyms",
+      "year": "Patwar 2025 (Shift 1)",
+      "q": "Choose the most appropriate antonym for the underlined word: The judge thought that the offence was deliberate.",
+      "options": [
+        "Casual",
+        "Unintentional",
+        "Legitimate",
+        "Negligible"
+      ],
+      "ans": 1,
+      "exp": "'Deliberate' means intentional/done on purpose; its direct antonym is 'unintentional'."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Idioms & Phrases",
+      "year": "Patwar 2025 (Shift 1)",
+      "q": "Fill in the blank with the most appropriate idiom: He was as anxious as ______ before his interview.",
+      "options": [
+        "a cool cucumber",
+        "a cat on a hot tin roof",
+        "a dare devil",
+        "a copy cat"
+      ],
+      "ans": 1,
+      "exp": "'Like a cat on a hot tin roof' means extremely nervous, restless, or anxious."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Grammar & Parts of Speech",
+      "year": "Patwar 2025 (Shift 1)",
+      "q": "Choose the grammatically correct statement:",
+      "options": [
+        "The Fodder scam was unearthed after a decade long investigation.",
+        "The Fodder scam was earthed after an decade long investigation.",
+        "The Fodder scam had unearthed before a decade long invigilation.",
+        "The Fodder scam were unearthed after a decade long investigation."
+      ],
+      "ans": 0,
+      "exp": "Singular subject 'The Fodder scam' takes singular passive verb 'was unearthed' with article 'a' before 'decade'."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Synonyms & Antonyms",
+      "year": "Patwar 2025 (Shift 1)",
+      "q": "Match List-I with synonyms in List-II: a. Heretic, b. Slander, c. Wilt, d. Rescind (i. Revoke, ii. Non-Conformist, iii. Defame, iv. Wither).",
+      "options": [
+        "a-ii, b-iii, c-iv, d-i",
+        "a-iii, b-i, c-ii, d-iv",
+        "a-iv, b-iii, c-i, d-ii",
+        "a-i, b-ii, c-iv, d-iii"
+      ],
+      "ans": 0,
+      "exp": "Heretic = Non-Conformist, Slander = Defame, Wilt = Wither, Rescind = Revoke."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Grammar & Parts of Speech",
+      "year": "Patwar 2025 (Shift 2)",
+      "q": "Choose the correct plural word from the list below:",
+      "options": [
+        "childrens",
+        "womans",
+        "mothers-in-law",
+        "sheeps"
+      ],
+      "ans": 2,
+      "exp": "Compound nouns pluralize the principal noun: 'mothers-in-law' is correct (children, women, sheep are standard plurals)."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Vocabulary & Spelling",
+      "year": "Patwar 2025 (Shift 2)",
+      "q": "Fill in the blank: We will not ______ gifts of any kind as a part of our organisational ethics.",
+      "options": [
+        "except",
+        "accept",
+        "accede",
+        "amass"
+      ],
+      "ans": 1,
+      "exp": "'Accept' means to consent to receive something."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Synonyms & Antonyms",
+      "year": "Patwar 2025 (Shift 2)",
+      "q": "Choose the word most similar in meaning to 'careless':",
+      "options": [
+        "Indifferent",
+        "Arrogant",
+        "Negligent",
+        "Vigilant"
+      ],
+      "ans": 2,
+      "exp": "'Negligent' means failing to take proper care, making it the closest synonym of 'careless'."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Synonyms & Antonyms",
+      "year": "Patwar 2025 (Shift 2)",
+      "q": "Choose the word opposite in meaning to 'lawful':",
+      "options": [
+        "Illegal",
+        "Authorised",
+        "Errant",
+        "Encroach"
+      ],
+      "ans": 0,
+      "exp": "'Illegal' (contrary to law) is the direct antonym of 'lawful'."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Idioms & Phrases",
+      "year": "Patwar 2025 (Shift 2)",
+      "q": "Complete the sentence: It was well past midnight when the guests finally decided ______.",
+      "options": [
+        "to land on his/her feet.",
+        "to face the music.",
+        "to end in a fiasco.",
+        "to call it a day."
+      ],
+      "ans": 3,
+      "exp": "'To call it a day' means to decide to stop an activity or end the day."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Grammar & Parts of Speech",
+      "year": "Patwar 2021 (104A)",
+      "q": "Find out which part of the sentence has an error: My lawn, / which is overgrown, / needs weeding. / No error",
+      "options": [
+        "My lawn",
+        "which is overgrown",
+        "needs weeding",
+        "No error"
+      ],
+      "ans": 3,
+      "exp": "The sentence is grammatically correct with a proper non-defining relative clause."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Grammar & Parts of Speech",
+      "year": "Patwar 2021 (104A)",
+      "q": "Find out which part of the sentence has an error: No sooner did he see his teacher / when he / stopped copying. / No error",
+      "options": [
+        "No sooner did he see his teacher",
+        "when he",
+        "stopped copying",
+        "No error"
+      ],
+      "ans": 1,
+      "exp": "'No sooner' is always followed by 'than', not 'when'."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Synonyms & Antonyms",
+      "year": "Patwar 2021 (104A)",
+      "q": "Give Synonym of: Perspicacious",
+      "options": [
+        "Bad",
+        "Clear",
+        "Hazy",
+        "Shrewd"
+      ],
+      "ans": 3,
+      "exp": "'Perspicacious' means having keen mental insight and understanding (shrewd)."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Synonyms & Antonyms",
+      "year": "Patwar 2021 (104A)",
+      "q": "Give Antonym of: Dilettante",
+      "options": [
+        "Professional",
+        "Tidy",
+        "Stupid",
+        "Rapid"
+      ],
+      "ans": 0,
+      "exp": "'Dilettante' is an amateur with superficial interest; its opposite is 'Professional'."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Idioms & Phrases",
+      "year": "Patwar 2021 (104A)",
+      "q": "Give meaning of the idiom: 'A man of straw'",
+      "options": [
+        "A very active person",
+        "A worthy fellow",
+        "A reasonable person",
+        "A man of no substance"
+      ],
+      "ans": 3,
+      "exp": "'A man of straw' refers to a weak person of no substance or character."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Grammar & Parts of Speech",
+      "year": "Patwar 2021 (104B)",
+      "q": "Find which part has an error: Last month, the Taliban / capture 69 district / from the Afghan government. / No Error",
+      "options": [
+        "Last month, the Taliban",
+        "capture 69 district",
+        "from the Afghan government.",
+        "No Error"
+      ],
+      "ans": 1,
+      "exp": "'Last month' requires past tense 'captured' and plural '69 districts'."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Synonyms & Antonyms",
+      "year": "Patwar 2021 (104B)",
+      "q": "Give Synonym of: Baleful",
+      "options": [
+        "Uncovered",
+        "Ruinous",
+        "Gentle",
+        "Trial"
+      ],
+      "ans": 1,
+      "exp": "'Baleful' means threatening harm or ruin (ruinous)."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Synonyms & Antonyms",
+      "year": "Patwar 2021 (104B)",
+      "q": "Give Antonym of: Quell",
+      "options": [
+        "Contract",
+        "Incite",
+        "Recommend",
+        "Praise"
+      ],
+      "ans": 1,
+      "exp": "'Quell' means to suppress or calm; its antonym is 'Incite' (stir up)."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Idioms & Phrases",
+      "year": "Patwar 2021 (104B)",
+      "q": "Give meaning of Idiom: 'Cry Wolf'",
+      "options": [
+        "To refer to",
+        "To emphasise",
+        "To have no result",
+        "To give false alarm"
+      ],
+      "ans": 3,
+      "exp": "'Cry wolf' means to raise a false alarm."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Grammar & Parts of Speech",
+      "year": "Patwar 2021 (104C)",
+      "q": "Which part has an error? He was not considered for promotion / because his performance was not / as good as the other members of the organizations. / No error",
+      "options": [
+        "He was not considered for promotion",
+        "because his performance was not",
+        "as good as the other members of the organizations.",
+        "No error"
+      ],
+      "ans": 2,
+      "exp": "Incorrect comparison: it should be 'as good as that of the other members of the organization'."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Synonyms & Antonyms",
+      "year": "Patwar 2021 (104C)",
+      "q": "Give Synonym of: Vituperate",
+      "options": [
+        "Abuse",
+        "Appreciate",
+        "Copy",
+        "Encourage"
+      ],
+      "ans": 0,
+      "exp": "'Vituperate' means to blame or insult someone in strong or violent language (abuse)."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Synonyms & Antonyms",
+      "year": "Patwar 2021 (104C)",
+      "q": "Give Antonym of: Reprobate",
+      "options": [
+        "Elevated",
+        "Virtuous",
+        "Clumsy",
+        "Lavish"
+      ],
+      "ans": 1,
+      "exp": "'Reprobate' means an unprincipled/immoral person; its antonym is 'Virtuous'."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Idioms & Phrases",
+      "year": "Patwar 2021 (104C)",
+      "q": "Give meaning of Idiom: 'At loggerheads'",
+      "options": [
+        "in difficulty",
+        "to be at strife",
+        "None of these",
+        "very happy together"
+      ],
+      "ans": 1,
+      "exp": "'At loggerheads' means in fierce dispute or disagreement (at strife)."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Articles & Determiners",
+      "year": "Patwar 2021 (104D)",
+      "q": "Which part has an error? I live on a top floor / of an old house. / When the wind blows / all the windows rattle.",
+      "options": [
+        "I live on a top floor",
+        "of an old house.",
+        "When the wind blows",
+        "all the windows rattle"
+      ],
+      "ans": 0,
+      "exp": "'the top floor' is specific and takes definite article 'the', not 'a'."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Grammar & Parts of Speech",
+      "year": "Patwar 2021 (104D)",
+      "q": "Which part has an error? With a total of 45 matches, / the T20 World Cup / will composition of two rounds. / No error",
+      "options": [
+        "With a total of 45 matches,",
+        "the T20 World Cup",
+        "will composition of two rounds.",
+        "No error"
+      ],
+      "ans": 2,
+      "exp": "After modal 'will', a base verb ('consist of' / 'comprise') is needed, not the noun 'composition'."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Synonyms & Antonyms",
+      "year": "Patwar 2021 (104D)",
+      "q": "Give synonym of: EMBEZZLE",
+      "options": [
+        "Remunerate",
+        "Clear",
+        "Balance",
+        "Misappropriate"
+      ],
+      "ans": 3,
+      "exp": "'Embezzle' means to steal or misappropriate money placed in one's trust."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Synonyms & Antonyms",
+      "year": "Patwar 2021 (104D)",
+      "q": "Give antonym of: Grumpy",
+      "options": [
+        "good natured",
+        "obstinate",
+        "ill-tempered",
+        "amiable"
+      ],
+      "ans": 0,
+      "exp": "'Grumpy' means bad-tempered/irritable; its direct opposite is 'good-natured'."
+    },
+    {
+      "exam": "राजस्थान पटवारी",
+      "subject": "General English",
+      "topic": "Idioms & Phrases",
+      "year": "Patwar 2021 (104D)",
+      "q": "Give meaning of idiom: 'At one's wit's end'",
+      "options": [
+        "Perplexed",
+        "Clear up",
+        "Explain",
+        "Enlighten"
+      ],
+      "ans": 0,
+      "exp": "'At one's wit's end' means completely puzzled or perplexed and not knowing what to do."
+    }
+  ]
+}
