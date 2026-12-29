@@ -1042,6 +1042,13 @@ footer a:hover{text-decoration:underline}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* PYQ Mode & Year Badge */
+.q-year-pill{font:700 .72rem var(--head);padding:.2rem .58rem;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;white-space:nowrap}
+.mode-status{display:inline-flex;align-items:center;gap:.3rem;margin-top:.42rem;padding:.24rem .62rem;border-radius:999px;font:600 .72rem var(--sans);background:var(--muted-bg);color:var(--txt-soft);border:1px solid var(--line)}
+.mode-status.ready{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.mode-status.warn{background:#fffbeb;color:#b45309;border-color:#fde68a}
+
 </style>
 </head>
 <body>
@@ -1133,6 +1140,15 @@ footer a:hover{text-decoration:underline}
           <div class="step-title-wrap"><span class="step-num">⚙</span><span class="step-title">टेस्ट नियम व सेटिंग्स</span></div>
           <span class="step-pill muted">अधिकतम 15 प्रश्न</span>
         </div>
+                <div class="field" style="margin-bottom:.85rem">
+          <label>टेस्ट मोड (प्रश्न स्रोत)</label>
+          <div class="seg-track" data-group="mode">
+            <button type="button" class="seg-btn" data-val="ai" aria-pressed="true">🤖 AI नए प्रश्न</button>
+            <button type="button" class="seg-btn" data-val="pyq" aria-pressed="false">📜 असली PYQ</button>
+            <button type="button" class="seg-btn" data-val="hybrid" aria-pressed="false">⚡ मिक्स</button>
+          </div>
+          <div class="mode-status" id="pyqStatusBadge">🤖 AI मोड तैयार</div>
+        </div>
         <div class="settings-grid">
           <div>
             <div class="field" style="margin-bottom:.8rem">
@@ -1197,7 +1213,7 @@ footer a:hover{text-decoration:underline}
 
     <div class="info-strip">
       <span>ℹ️</span>
-      <span>यह प्रश्न AI द्वारा अभ्यास के लिए बनाए जाते हैं (हूबहू पुराने शिफ्ट PYQ नहीं)। आधिकारिक जानकारी के लिए हमारे फ्री नोट्स देखें।</span>
+      <span id="infoStripText">यह प्रश्न AI द्वारा अभ्यास के लिए बनाए जाते हैं। असली पुराने पेपर के लिए ऊपर 'असली PYQ' मोड चुनें।</span>
     </div>
 
     <div class="start-dock">
@@ -1252,6 +1268,7 @@ footer a:hover{text-decoration:underline}
           <div class="q-head-left">
             <span class="q-num-pill" id="qNum">Q1 / 15</span>
             <span class="q-topic-pill" id="qTopic">टॉपिक</span>
+            <span class="q-year-pill" id="qYear" hidden></span>
           </div>
           <button type="button" id="btnReview" class="q-mark-btn">🔖 रिव्यू</button>
         </div>
@@ -1397,6 +1414,17 @@ footer a:hover{text-decoration:underline}
 <script>
 // Live Cloudflare Worker URL
 var WORKER_URL = "https://laser-ai-test.laserclassesjhalawar.workers.dev";
+
+/* ================================================================
+   STATIC PYQ JSON SOURCES (GitHub repo: pyq/ folder ya root)
+   Naye subject ki JSON upload karke bas yahan 1 line jod dein
+   ================================================================ */
+var PYQ_SOURCES = {
+  "REET Level 1": {
+    "पर्यावरण अध्ययन (EVS)": "pyq/reet-l1-evs.json"
+  }
+};
+var pyqCache = {};
 
 /* ================================================================
    EXAM-WISE REAL SYLLABUS MAPPING (Exact Worker EXAM_LEVEL_GUIDE IDs)
@@ -1623,7 +1651,7 @@ var TOPIC_SUGGESTIONS = {
   "General English": ["Tense", "Prepositions", "Articles", "Active-Passive", "Narration", "Synonyms & Antonyms"],
   "संस्कृत व्याकरण": ["संधि प्रकरण", "समास प्रकरण", "प्रत्यय", "कारक व विभक्ति", "शब्द रूप व धातु रूप", "अव्यय व उपसर्ग"],
   "गणित (Maths)": ["प्रतिशत", "लाभ-हानि", "अनुपात-समानुपात", "साधारण व चक्रवृद्धि ब्याज", "समय व कार्य", "क्षेत्रमिति"],
-  "पर्यावरण अध्ययन (EVS)": ["परिवार व समाज", "जल व वायु", "रोग व स्वास्थ्य", "ऊर्जा संसाधन", "आवास व वस्त्र", "राजस्थान के मेले व पर्यटन"],
+  "पर्यावरण अध्ययन (EVS)": ["परिवार व समाज", "जल व वायु", "रोग व स्वास्थ्य", "ऊर्जा संसाधन", "आवास व वस्त्र", "राजस्थान के मेले व पर्यटन", "पर्यावरण संरक्षण व जैव विविधता", "व्यवसाय, कृषि व उद्योग", "अंतरिक्ष, परिवहन व विज्ञान", "शिक्षण विधियाँ व मूल्यांकन"],
   "सामाजिक अध्ययन (SST)": ["सिंधु घाटी व वैदिक सभ्यता", "मौर्य व गुप्त काल", "भारतीय संविधान", "सौरमंडल व पृथ्वी", "राजस्थान इतिहास", "बैंकिंग व सहकारिता"],
   "राजस्थान इतिहास": ["प्राचीन सभ्यताएँ", "मेवाड़ राजवंश", "मारवाड़ राजवंश", "1857 की क्रांति", "प्रजामंडल आंदोलन", "राजस्थान का एकीकरण"],
   "राजस्थान कला व संस्कृति": ["लोकदेवता व लोकदेवियाँ", "प्रमुख दुर्ग", "मेले व त्योहार", "लोकनृत्य व लोकगीत", "चित्रकला", "हस्तकला व आभूषण"],
@@ -1647,6 +1675,7 @@ var $ = function(id){ return document.getElementById(id); };
 var state = {
   exam: EXAMS[0].id,
   subject: EXAMS[0].subjects[0],
+  mode: "ai",
   language: "hindi",
   difficulty: "medium",
   count: 15,
@@ -1681,6 +1710,115 @@ function getExamObj(examId){
     if(EXAMS[i].id === examId) return EXAMS[i];
   }
   return EXAMS[0];
+}
+
+function getPyqPath(examId, subject){
+  if(PYQ_SOURCES[examId] && PYQ_SOURCES[examId][subject]){
+    return PYQ_SOURCES[examId][subject];
+  }
+  return null;
+}
+
+function normSearchText(s){
+  return String(s || "").toLowerCase().replace(/[\s\-–—.,:;()'"?!।]+/g, " ").trim();
+}
+
+function shuffleArray(arr){
+  var copy = arr.slice();
+  for(var i = copy.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
+async function fetchPyqQuestions(examId, subject){
+  var primaryPath = getPyqPath(examId, subject);
+  if(!primaryPath) return null;
+  if(pyqCache[primaryPath]) return pyqCache[primaryPath];
+
+  // Pehle pyq/ folder check karega, na mile to root folder bhi check karega
+  var candidates = [primaryPath];
+  var baseName = primaryPath.split("/").pop();
+  if(baseName && baseName !== primaryPath) candidates.push(baseName);
+
+  var lastErr = null;
+  for(var i = 0; i < candidates.length; i++){
+    try{
+      var res = await fetch(candidates[i], { cache: "no-cache" });
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      var json = await res.json();
+      var list = Array.isArray(json) ? json : (Array.isArray(json && json.questions) ? json.questions : []);
+      if(list.length){
+        pyqCache[primaryPath] = list;
+        return list;
+      }
+    }catch(e){
+      lastErr = e;
+    }
+  }
+  throw lastErr || new Error("PYQ फाइल लोड नहीं हो पाई।");
+}
+
+function filterPyqByTopic(list, topic){
+  var tp = normSearchText(topic);
+  if(!tp) return list.slice();
+  var exact = list.filter(function(item){
+    var itTopic = normSearchText(item.topic);
+    return itTopic === tp || itTopic.indexOf(tp) !== -1 || tp.indexOf(itTopic) !== -1;
+  });
+  if(exact.length) return exact;
+  // Agar custom keyword dala ho to question/explanation me bhi search karega
+  var words = tp.split(" ").filter(function(w){ return w.length > 1; });
+  return list.filter(function(item){
+    var hay = normSearchText((item.topic || "") + " " + (item.q || "") + " " + (item.exp || ""));
+    return words.some(function(w){ return hay.indexOf(w) !== -1; });
+  });
+}
+
+function updateModeUI(){
+  var hasPyq = Boolean(getPyqPath(state.exam, state.subject));
+  var badge = $("pyqStatusBadge");
+  var infoTxt = $("infoStripText");
+  var btnStart = $("btnStart");
+
+  if(hasPyq){
+    badge.className = "mode-status ready";
+    if(state.mode === "pyq"){
+      badge.textContent = "✅ असली PYQ उपलब्ध — बिना देरी के सीधे पुराने पेपर से टेस्ट";
+    } else if(state.mode === "hybrid"){
+      badge.textContent = "⚡ असली PYQ + AI मिक्स मोड सक्रिय";
+    } else {
+      badge.textContent = "✅ इस विषय के असली PYQ उपलब्ध हैं (ऊपर 'असली PYQ' चुन सकते हैं)";
+    }
+  } else {
+    badge.className = "mode-status" + (state.mode === "pyq" ? " warn" : "");
+    if(state.mode === "pyq"){
+      badge.textContent = "⏳ इस विषय के PYQ जल्द जुड़ेंगे — अभी 'AI नए प्रश्न' या REET L1 EVS चुनें";
+    } else if(state.mode === "hybrid"){
+      badge.textContent = "🤖 इस विषय के PYQ अभी नहीं हैं — सभी प्रश्न AI से बनेंगे";
+    } else {
+      badge.textContent = "🤖 AI मोड सक्रिय (असली PYQ अभी REET Level 1 · EVS में उपलब्ध)";
+    }
+  }
+
+  if(infoTxt){
+    if(state.mode === "pyq"){
+      infoTxt.textContent = "इस मोड में विगत परीक्षाओं (2011–2022) के असली PYQ प्रश्न और उनकी व्याख्या सीधे आपकी लाइब्रेरी से 1 सेकंड में लोड होती है।";
+    } else if(state.mode === "hybrid"){
+      infoTxt.textContent = "मिक्स मोड में पहले असली PYQ लिए जाते हैं और शेष नए प्रश्न AI द्वारा बिना दोहराव के जोड़े जाते हैं।";
+    } else {
+      infoTxt.textContent = "यह प्रश्न AI द्वारा अभ्यास के लिए बनाए जाते हैं। असली पुराने पेपर के लिए ऊपर 'असली PYQ' मोड चुनें।";
+    }
+  }
+
+  if(btnStart && !state.isLoading){
+    if(state.mode === "pyq") btnStart.textContent = "📜 असली PYQ टेस्ट शुरू करें";
+    else if(state.mode === "hybrid") btnStart.textContent = "⚡ PYQ + AI मिक्स टेस्ट शुरू करें";
+    else btnStart.textContent = "🚀 AI टेस्ट बनाएँ और शुरू करें";
+  }
 }
 
 function extractOptions(raw){
@@ -1869,10 +2007,12 @@ function renderSubjectGrid(){
 function updateDockSummary(){
   var ex = getExamObj(state.exam);
   var tp = $("inpTopic").value.trim();
+  var modeLabel = state.mode === "pyq" ? "📜 PYQ" : (state.mode === "hybrid" ? "⚡ मिक्स" : "🤖 AI");
   var box = $("dockSummary");
   box.innerHTML = "";
-  box.appendChild(el("b", "", ex.label));
+  box.appendChild(el("b", "", modeLabel + " · " + ex.label));
   box.appendChild(document.createTextNode(" · " + state.subject + (tp ? " (" + tp + ")" : "") + " · " + state.count + " प्रश्न"));
+  updateModeUI();
 }
 
 /* Topic suggestions */
@@ -1978,6 +2118,9 @@ document.querySelectorAll("[data-group]").forEach(function(group){
       state.language = val;
     } else if(gName === "difficulty"){
       state.difficulty = val;
+    } else if(gName === "mode"){
+      state.mode = val;
+      updateDockSummary();
     }
   });
 });
@@ -2034,12 +2177,56 @@ function stopLoadingTimers(){
   clearInterval(state.loadingSecId);
 }
 
-/* Generate test via Cloudflare Worker */
+async function fetchAiQuestions(config, signal){
+  if(!WORKER_URL || WORKER_URL.indexOf("YOUR-SUBDOMAIN") !== -1){
+    throw new Error("अभी WORKER_URL सेट नहीं हुआ है। कृपया अपना असली Cloudflare Worker URL जोड़ें।");
+  }
+  var res = await fetch(WORKER_URL.replace(/\/+$/, ""), {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(config),
+    signal: signal
+  });
+
+  var data = await res.json().catch(function(){ return null; });
+  if(!res.ok){
+    var errText = (data && data.error) ? data.error : ("सर्वर एरर (" + res.status + ")");
+    if(data && Array.isArray(data.details) && data.details.length){
+      errText += " — " + String(data.details[0]).slice(0, 140);
+    }
+    throw new Error(errText);
+  }
+
+  var rawList = data && (
+    Array.isArray(data.questions) ? data.questions :
+    Array.isArray(data.mcqs) ? data.mcqs :
+    Array.isArray(data.items) ? data.items : null
+  );
+  if(!rawList || !rawList.length){
+    throw new Error("AI से प्रश्न सही फ़ॉर्मैट में नहीं मिले। कृपया दोबारा प्रयास करें।");
+  }
+
+  if(data.provider && window.console && console.info){
+    console.info(
+      "AI Provider:",
+      data.provider,
+      data.model ? "(" + data.model + ")" : "",
+      data.geminiReason ? "| Fallback reason: " + data.geminiReason : ""
+    );
+  }
+  return { data: data, list: rawList };
+}
+
+/* Generate test via Static PYQ JSON and/or Cloudflare Worker */
 async function generateAndStart(config){
   if(state.isLoading) return;
   clearSetupError();
-  if(!WORKER_URL || WORKER_URL.indexOf("YOUR-SUBDOMAIN") !== -1){
-    showSetupError("अभी WORKER_URL सेट नहीं हुआ है। कृपया अपना असली Cloudflare Worker URL जोड़ें।");
+
+  var mode = config.mode || "ai";
+  var hasPyq = Boolean(getPyqPath(config.exam, config.subject));
+
+  if(mode === "pyq" && !hasPyq){
+    showSetupError("इस विषय के असली PYQ अभी अपलोड हो रहे हैं। अभी 'REET Level 1 → पर्यावरण अध्ययन (EVS)' में PYQ उपलब्ध हैं, या अन्य विषयों के लिए '🤖 AI नए प्रश्न' चुनें।");
     showView("setup");
     return;
   }
@@ -2049,15 +2236,18 @@ async function generateAndStart(config){
   clearInterval(state.timerId);
   state.inTest = false;
   state.lastConfig = config;
-  $("loadingMeta").textContent = config.exam + " · " + config.subject + (config.topic ? " (" + config.topic + ")" : "") + " · " + config.count + " प्रश्न";
+  var modeTag = mode === "pyq" ? "📜 PYQ · " : (mode === "hybrid" ? "⚡ मिक्स · " : "");
+  $("loadingMeta").textContent = modeTag + config.exam + " · " + config.subject + (config.topic ? " (" + config.topic + ")" : "") + " · " + config.count + " प्रश्न";
   showView("loading");
 
-  var steps = [
-    "परीक्षा के स्तर अनुसार प्रश्न बन रहे हैं...",
-    "4 विकल्प और सही उत्तर तैयार हो रहे हैं...",
-    "हर प्रश्न की व्याख्या जोड़ी जा रही है...",
-    "बस कुछ ही सेकंड में टेस्ट खुल जाएगा..."
-  ];
+  var steps = mode === "pyq"
+    ? ["असली PYQ लाइब्रेरी लोड हो रही है...", "आपका टेस्ट पेपर तैयार हो रहा है..."]
+    : [
+        "परीक्षा के स्तर अनुसार प्रश्न बन रहे हैं...",
+        "4 विकल्प और सही उत्तर तैयार हो रहे हैं...",
+        "हर प्रश्न की व्याख्या जोड़ी जा रही है...",
+        "बस कुछ ही सेकंड में टेस्ट खुल जाएगा..."
+      ];
   var si = 0, sec = 0;
   $("loadingStep").textContent = steps[0];
   $("loadingSec").textContent = "0 सेकंड";
@@ -2075,42 +2265,72 @@ async function generateAndStart(config){
   var timeoutId = setTimeout(function(){ controller.abort(); }, 40000);
 
   try{
-    var res = await fetch(WORKER_URL.replace(/\/+$/, ""), {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(config),
-      signal: controller.signal
-    });
-
-    var data = await res.json().catch(function(){ return null; });
-    if(!res.ok){
-      var errText = (data && data.error) ? data.error : ("सर्वर एरर (" + res.status + ")");
-      if(data && Array.isArray(data.details) && data.details.length){
-        errText += " — " + String(data.details[0]).slice(0, 140);
+    // 1. ONLY PYQ MODE (Instant load from GitHub JSON)
+    if(mode === "pyq"){
+      var allPyq = await fetchPyqQuestions(config.exam, config.subject);
+      var filtered = filterPyqByTopic(allPyq || [], config.topic);
+      if(!filtered.length){
+        throw new Error("चुने गए टॉपिक '" + config.topic + "' के PYQ इस फाइल में नहीं मिले। कृपया टॉपिक खाली छोड़ें या नीचे दिए चिप्स में से चुनें।");
       }
-      throw new Error(errText);
+      var pickedPyq = shuffleArray(filtered).slice(0, config.count);
+      stopLoadingTimers();
+      beginTest({
+        testTitle: "📜 PYQ: " + config.exam + " — " + config.subject,
+        questions: pickedPyq
+      }, config);
+      return;
     }
 
-    var rawList = data && (
-      Array.isArray(data.questions) ? data.questions :
-      Array.isArray(data.mcqs) ? data.mcqs :
-      Array.isArray(data.items) ? data.items : null
-    );
-    if(!rawList || !rawList.length){
-      throw new Error("AI से प्रश्न सही फ़ॉर्मैट में नहीं मिले। कृपया दोबारा प्रयास करें।");
+    // 2. HYBRID MODE (Real PYQ + AI remaining questions without duplicates)
+    if(mode === "hybrid" && hasPyq){
+      var hybridPyq = [];
+      try{
+        var pyqPool = await fetchPyqQuestions(config.exam, config.subject);
+        var pyqMatches = filterPyqByTopic(pyqPool || [], config.topic);
+        var wantPyq = Math.min(Math.ceil(config.count / 2), pyqMatches.length);
+        hybridPyq = shuffleArray(pyqMatches).slice(0, wantPyq);
+      }catch(pyqErr){
+        hybridPyq = [];
+      }
+
+      var remaining = config.count - hybridPyq.length;
+      if(remaining <= 0){
+        stopLoadingTimers();
+        beginTest({
+          testTitle: "⚡ मिक्स: " + config.exam + " — " + config.subject,
+          questions: hybridPyq
+        }, config);
+        return;
+      }
+
+      var aiCfg = Object.assign({}, config, { count: remaining });
+      var aiRes = await fetchAiQuestions(aiCfg, controller.signal);
+
+      // Duplicate filter: AI question jo PYQ jaisa ho use hata dega
+      var seenSet = {};
+      hybridPyq.forEach(function(item){
+        seenSet[normSearchText(item.q || item.question)] = true;
+      });
+      var uniqueAi = aiRes.list.filter(function(item){
+        var key = normSearchText(item && (item.q || item.question));
+        if(!key || seenSet[key]) return false;
+        seenSet[key] = true;
+        return true;
+      });
+
+      var combined = shuffleArray(hybridPyq.concat(uniqueAi)).slice(0, config.count);
+      stopLoadingTimers();
+      beginTest({
+        testTitle: "⚡ PYQ + AI: " + config.exam + " — " + config.subject,
+        questions: combined
+      }, config);
+      return;
     }
 
-    if(data.provider && window.console && console.info){
-      console.info(
-        "AI Provider:",
-        data.provider,
-        data.model ? "(" + data.model + ")" : "",
-        data.geminiReason ? "| Fallback reason: " + data.geminiReason : ""
-      );
-    }
-
+    // 3. STANDARD AI MODE
+    var stdRes = await fetchAiQuestions(config, controller.signal);
     stopLoadingTimers();
-    beginTest(Object.assign({}, data, { questions: rawList }), config);
+    beginTest(Object.assign({}, stdRes.data, { questions: stdRes.list }), config);
   }catch(err){
     stopLoadingTimers();
     showView("setup");
@@ -2123,11 +2343,13 @@ async function generateAndStart(config){
     clearTimeout(timeoutId);
     state.isLoading = false;
     $("btnStart").disabled = false;
+    updateModeUI();
   }
 }
 
 $("btnStart").addEventListener("click", function(){
   var cfg = {
+    mode: state.mode,
     exam: state.exam,
     subject: state.subject,
     topic: $("inpTopic").value.trim(),
@@ -2155,6 +2377,7 @@ function beginTest(data, config){
       options: opts,
       ans: parseAnswerIndex(q, opts),
       topic: String(q.topic || config.topic || config.subject).trim(),
+      year: String(q.year || "").trim(),
       exp: expText || "सही विकल्प ऊपर दर्शाया गया है।"
     };
   }).filter(Boolean);
@@ -2251,6 +2474,14 @@ function renderQuestion(){
   replayAnimClass(document.querySelector(".q-card"), "q-swap");
   $("qNum").textContent = "Q" + (i + 1) + " / " + n;
   $("qTopic").textContent = qObj.topic;
+  var yrPill = $("qYear");
+  if(qObj.year){
+    yrPill.textContent = "📜 " + qObj.year;
+    yrPill.hidden = false;
+  } else {
+    yrPill.textContent = "";
+    yrPill.hidden = true;
+  }
   $("qText").textContent = qObj.q;
 
   var optsWrap = $("optsWrap");
@@ -2553,7 +2784,7 @@ function renderReview(filter){
     var card = el("div", "rev-card " + (status === "correct" ? "ok" : (status === "wrong" ? "bad" : "")));
     var meta = el("div", "rev-meta");
     var stLabel = (status === "correct") ? "✅ सही" : (status === "wrong" ? "❌ गलत" : "⚪ छोड़ा गया");
-    meta.appendChild(el("strong", "", "Q" + (i + 1) + " · " + stLabel + " · " + q.topic));
+    meta.appendChild(el("strong", "", "Q" + (i + 1) + " · " + stLabel + " · " + q.topic + (q.year ? " · 📜 " + q.year : "")));
     meta.appendChild(el("span", "", Math.round(state.qTimes[i] || 0) + " सेकंड"));
     card.appendChild(meta);
     card.appendChild(el("div", "rev-q", q.q));
@@ -2615,6 +2846,16 @@ function applyUrlParams(){
       if(foundSub) state.subject = foundSub;
     }
     if(tp) $("inpTopic").value = tp;
+    var md = (p.get("mode") || "").toLowerCase();
+    if(["ai", "pyq", "hybrid"].indexOf(md) !== -1){
+      state.mode = md;
+      var mg = document.querySelector('[data-group="mode"]');
+      if(mg){
+        mg.querySelectorAll("button[data-val]").forEach(function(b){
+          b.setAttribute("aria-pressed", b.getAttribute("data-val") === md ? "true" : "false");
+        });
+      }
+    }
   }catch(e){}
 }
 
