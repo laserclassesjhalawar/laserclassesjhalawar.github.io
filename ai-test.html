@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI प्रैक्टिस टेस्ट (Emerald Glass) | Laser Classes Jhalawar</title>
-<meta name="description" content="Laser Classes Jhalawar का फ्री AI प्रैक्टिस टेस्ट ऐप — REET, BSTC, CET, पटवारी, VDO, पुलिस, LDC, PTET व 4th Grade के असली सिलेबस अनुसार कस्टम मॉक टेस्ट।">
-<meta name="theme-color" content="#047857">
+<title>प्रैक्टिस टेस्ट | Laser Classes Jhalawar</title>
+<meta name="description" content="Laser Classes Jhalawar का फ्री प्रैक्टिस टेस्ट ऐप — REET, BSTC, CET, पटवारी, VDO, पुलिस, LDC, PTET व 4th Grade के असली सिलेबस अनुसार कस्टम मॉक टेस्ट।">
+<meta name="theme-color" content="#7c3aed">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,149 +15,164 @@
 :root{
   --head:"Plus Jakarta Sans","Noto Sans Devanagari",sans-serif;
   --sans:"Noto Sans Devanagari","Plus Jakarta Sans",system-ui,sans-serif;
-  --card-radius:22px;
+  --card-radius:18px;
   --picker-radius:18px;
-  --logo-radius:12px;
+  --logo-radius:14px;
 
-  --bg-solid:#edf6f3;
-  --bg-grad:linear-gradient(160deg,#e4f4ef 0%,#f2f8f7 52%,#e7f1fa 100%);
-  --orb-1:radial-gradient(circle,rgba(16,185,129,0.28),rgba(20,184,166,0.08) 50%,transparent 72%);
-  --orb-2:radial-gradient(circle,rgba(14,165,233,0.24),rgba(56,189,248,0.08) 50%,transparent 72%);
-  --orb-3:radial-gradient(circle,rgba(245,158,11,0.16),transparent 68%);
-  --dot-color:rgba(15,118,110,0.08);
+  --bg-solid:#f5f6fb;
+  --bg-grad:#f5f6fb;
+  --orb-1:transparent;
+  --orb-2:transparent;
+  --orb-3:transparent;
+  --dot-color:transparent;
 
-  --txt:#0f172a;
+  --txt:#1e293b;
   --txt-soft:#334155;
   --txt-muted:#64748b;
-  --heading-txt:#065f46;
+  --heading-txt:#7c2d12;
 
-  --accent:#059669;
-  --accent-txt:#047857;
-  --accent-grad:linear-gradient(135deg,#10b981,#047857);
-  --accent-soft:rgba(16,185,129,0.13);
-  --accent-border:rgba(16,185,129,0.38);
-  --accent-active-border:#6ee7b7;
-  --accent-glow:rgba(5,150,105,0.28);
+  --accent:#f97316;
+  --accent-txt:#c2410c;
+  --accent-grad:#f97316;
+  --accent-soft:#fff1e0;
+  --accent-border:#fdba74;
+  --accent-active-border:#fdba74;
+  --accent-glow:rgba(249,115,22,0.25);
   --on-accent:#ffffff;
-  --on-accent-sub:#d1fae5;
-  --on-accent-ico-bg:rgba(255,255,255,0.22);
-  --on-accent-ico-border:rgba(255,255,255,0.34);
+  --on-accent-sub:#fff1e0;
+  --on-accent-ico-bg:rgba(255,255,255,0.3);
+  --on-accent-ico-border:rgba(255,255,255,0.4);
 
-  --cta-grad:linear-gradient(135deg,#059669 0%,#0d9488 55%,#0284c7 100%);
+  --cta-grad:linear-gradient(120deg,#f43f5e,#fb923c);
   --on-cta:#ffffff;
-  --cta-glow:rgba(5,150,105,0.38);
+  --cta-glow:rgba(244,63,94,0.4);
 
-  --line:rgba(15,23,42,0.1);
-  --line-strong:rgba(15,23,42,0.18);
-  --muted-bg:rgba(15,23,42,0.06);
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+  --muted-bg:#f1f5f9;
 
-  --topbar-bg:rgba(255,255,255,0.95);
-  --topbar-border:rgba(16,185,129,0.22);
-  --topbar-shadow:inset 0 -1px 0 rgba(255,255,255,0.9),0 6px 20px rgba(15,23,42,0.06);
-  --nav-bg:rgba(255,255,255,0.85);
-  --nav-border:rgba(16,185,129,0.28);
-  --nav-txt:#065f46;
-  --nav-hover:rgba(16,185,129,0.14);
+  --topbar-bg:#ffffff;
+  --topbar-border:#fde68a;
+  --topbar-shadow:0 2px 0 #fde68a;
+  --nav-bg:#fff7ed;
+  --nav-border:#fdba74;
+  --nav-txt:#c2410c;
+  --nav-hover:#ffedd5;
 
-  --hero-bg:linear-gradient(135deg,#065f46 0%,#0f766e 55%,#0369a1 100%);
-  --hero-border:rgba(255,255,255,0.28);
-  --hero-top-border:1px solid rgba(255,255,255,0.45);
-  --hero-shadow:inset 0 1.5px 0 rgba(255,255,255,0.38),0 16px 34px -10px rgba(6,95,70,0.42);
+  --hero-bg:linear-gradient(120deg,#7c3aed 0%,#6366f1 55%,#2563eb 100%);
+  --hero-border:#4f46e5;
+  --hero-top-border:1px solid #a5b4fc;
+  --hero-shadow:0 6px 0 #4338ca;
   --hero-txt:#ffffff;
   --hero-h1:#ffffff;
-  --hero-sub:#d1fae5;
-  --hero-tag-bg:rgba(255,255,255,0.18);
-  --hero-tag-txt:#ffffff;
-  --hero-tag-border:rgba(255,255,255,0.3);
-  --sheen-tint:rgba(110,231,183,0.28);
+  --hero-sub:#e0e7ff;
+  --hero-tag-bg:#facc15;
+  --hero-tag-txt:#78350f;
+  --hero-tag-border:#eab308;
+  --sheen-tint:transparent;
 
-  --card-bg:linear-gradient(155deg,rgba(255,255,255,0.96) 0%,rgba(244,251,249,0.90) 100%);
-  --card-border:rgba(255,255,255,0.9);
-  --card-shadow:inset 0 1.5px 0 #ffffff,0 10px 28px -8px rgba(15,23,42,0.1);
+  --card-bg:#ffffff;
+  --card-border:#fde68a;
+  --card-shadow:0 4px 0 #fde68a;
 
-  --picker-bg:linear-gradient(150deg,rgba(255,255,255,0.94),rgba(236,253,245,0.74));
-  --picker-border:rgba(16,185,129,0.36);
-  --picker-hover:rgba(236,253,245,0.95);
-  --picker-shadow:inset 0 1.5px 0 #ffffff,0 8px 20px -6px rgba(5,150,105,0.16);
-  --ico-box-bg:linear-gradient(145deg,#d1fae5,#ecfdf5);
-  --ico-box-border:rgba(16,185,129,0.35);
-  --ico-box-shadow:inset 0 1px 0 #ffffff;
+  --picker-bg:#fffdf5;
+  --picker-border:#fbbf24;
+  --picker-hover:#fff7e0;
+  --picker-shadow:0 3px 0 #fbbf24;
+  --ico-box-bg:#dcfce7;
+  --ico-box-border:#86efac;
+  --ico-box-shadow:none;
 
-  /* Light Frosted Liquid Glass Popup Sheet */
-  --backdrop-bg:rgba(15,23,42,0.46);
-  --sheet-bg:radial-gradient(ellipse 85% 46% at 15% 0%,rgba(16,185,129,0.18),transparent 62%),radial-gradient(ellipse 75% 50% at 88% 100%,rgba(14,165,233,0.15),transparent 64%),linear-gradient(168deg,rgba(255,255,255,0.98) 0%,rgba(240,253,249,0.96) 100%);
-  --sheet-rim-top:#ffffff;
-  --sheet-rim-side:rgba(255,255,255,0.85);
-  --sheet-shadow:inset 0 2px 0 #ffffff,0 -18px 48px rgba(15,23,42,0.24);
-  --sheet-title:#065f46;
-  --sheet-txt:#0f172a;
-  --sheet-sub:#475569;
-  --sheet-divider:rgba(15,23,42,0.1);
-  --handle-bg:linear-gradient(90deg,rgba(15,23,42,0.1),rgba(5,150,105,0.45),rgba(15,23,42,0.1));
-  --close-bg:rgba(255,255,255,0.85);
-  --close-border:rgba(15,23,42,0.14);
+  /* Simple flat popup sheet */
+  --backdrop-bg:rgba(30,41,59,0.5);
+  --sheet-bg:#ffffff;
+  --sheet-rim-top:#fde68a;
+  --sheet-rim-side:#fde68a;
+  --sheet-shadow:0 -4px 0 #fde68a;
+  --sheet-title:#c2410c;
+  --sheet-txt:#1e293b;
+  --sheet-sub:#64748b;
+  --sheet-divider:#f1f5f9;
+  --handle-bg:#fcd34d;
+  --close-bg:#fff1e0;
+  --close-border:#fdba74;
 
-  --tile-bg:linear-gradient(150deg,rgba(255,255,255,0.95),rgba(241,248,246,0.82));
-  --tile-border:rgba(15,23,42,0.11);
-  --tile-hover:rgba(209,250,229,0.8);
-  --tile-shadow:inset 0 1px 0 #ffffff,0 4px 12px rgba(15,23,42,0.06);
+  --tile-bg:#ffffff;
+  --tile-border:#e2e8f0;
+  --tile-hover:#fff1e0;
+  --tile-shadow:none;
   --tile-ico-bg:#ecfdf5;
-  --tile-ico-border:rgba(16,185,129,0.24);
+  --tile-ico-border:#86efac;
 
-  --input-bg:rgba(241,247,245,0.9);
-  --input-border:rgba(15,23,42,0.14);
+  --input-bg:#f8fafc;
+  --input-border:#cbd5e1;
   --option-bg:#ffffff;
   --option-txt:#0f172a;
-  --chip-bg:rgba(255,255,255,0.88);
-  --chip-border:rgba(15,23,42,0.13);
+  --chip-bg:#ffffff;
+  --chip-border:#e2e8f0;
   --chip-txt:#334155;
 
-  --info-bg:rgba(254,243,199,0.65);
-  --info-border:rgba(245,158,11,0.38);
-  --err-bg:#fff1f2;
-  --err-border:#fda4af;
-  --err-txt:#be123c;
+  --info-bg:#fef9c3;
+  --info-border:#facc15;
+  --err-bg:#fef2f2;
+  --err-border:#fca5a5;
+  --err-txt:#b91c1c;
 
-  --dock-bg:rgba(255,255,255,0.96);
-  --dock-border:rgba(16,185,129,0.24);
-  --dock-shadow:inset 0 1px 0 #ffffff,0 -10px 26px rgba(15,23,42,0.08);
+  --dock-bg:#ffffff;
+  --dock-border:#fde68a;
+  --dock-shadow:0 -2px 0 #fde68a;
 
-  --ring-track:rgba(255,255,255,0.22);
-  --stat-bg:rgba(255,255,255,0.15);
-  --stat-border:rgba(255,255,255,0.24);
+  --ring-track:rgba(255,255,255,0.25);
+  --stat-bg:rgba(255,255,255,0.18);
+  --stat-border:rgba(255,255,255,0.3);
 
   --paper-bg:#ffffff;
-  --paper-ink:#0f172a;
+  --paper-ink:#1e293b;
   --paper-soft:#475569;
-  --paper-border:rgba(16,185,129,0.22);
+  --paper-border:#fde68a;
   --paper-line:#e2e8f0;
-  --paper-shadow:0 12px 30px -10px rgba(15,23,42,0.12);
-  --paper-badge-bg:#065f46;
-  --paper-topic-bg:#ecfdf5;
-  --paper-topic-txt:#047857;
+  --paper-shadow:0 3px 0 #e2e8f0;
+  --paper-badge-bg:#2563eb;
+  --paper-topic-bg:#eff6ff;
+  --paper-topic-txt:#1d4ed8;
   --paper-opt-bg:#f8fafc;
   --paper-opt-border:#e2e8f0;
   --paper-key-bg:#ffffff;
-  --paper-key-txt:#065f46;
-  --paper-key-border:#a7f3d0;
-  --paper-sel-bg:#ecfdf5;
-  --paper-sel-border:#059669;
-  --paper-sel-glow:rgba(5,150,105,0.16);
-  --footer-bg:rgba(255,255,255,0.88);
+  --paper-key-txt:#16a34a;
+  --paper-key-border:#86efac;
+  --paper-sel-bg:#fff7ed;
+  --paper-sel-border:#f97316;
+  --paper-sel-glow:rgba(249,115,22,0.18);
+  --footer-bg:#ffffff;
 }
 /* UI 2 Unique Bento Layout: Compact Side-by-Side Exam & Subject Cards */
 .bento-pickers{
-  display:grid;grid-template-columns:minmax(0,1fr);gap:.72rem;width:100%;
-}
-@media(min-width:38rem){
-  .bento-pickers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;width:100%;
 }
 .bento-mini-card{
-  min-width:0;width:100%;background:var(--card-bg);border:1px solid var(--card-border);
-  border-radius:20px;padding:.82rem .8rem;
+  min-width:0;width:100%;background:var(--card-bg);border:2px solid var(--card-border);
+  border-radius:16px;padding:.6rem .55rem;
   contain:layout style;
   box-shadow:var(--card-shadow);
 }
+.bento-mini-head{flex-wrap:wrap;margin-bottom:.4rem!important}
+.bento-mini-lbl{font-size:.74rem!important}
+@media(max-width:26rem){
+  .bento-mini-head .step-pill{display:none}
+}
+.step-flow{display:flex;align-items:flex-start;width:100%;margin:0 0 1rem}
+.step-flow-item{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:.3rem;min-width:0}
+.step-flow-item::before{
+  content:"";position:absolute;top:1.05rem;left:-50%;width:100%;height:3px;background:#99e3e0;z-index:0;
+}
+.step-flow-item:first-child::before{display:none}
+.step-flow-num{
+  position:relative;z-index:1;width:2.1rem;height:2.1rem;border-radius:50%;
+  background:linear-gradient(135deg,#0ea5e9,#0d9488);color:#ffffff;border:2px solid #ffffff;
+  display:grid;place-items:center;font:800 .92rem var(--head);
+  box-shadow:0 3px 0 #0c6e8e;
+}
+.step-flow-lbl{font:700 .68rem var(--sans);color:#0f766e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .bento-mini-head{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-bottom:.52rem}
 .bento-mini-lbl{font:800 .8rem var(--head);color:var(--heading-txt);display:flex;align-items:center;gap:.35rem}
 .hero-card.compact-hero{padding:.92rem 1rem;display:flex;flex-direction:column;gap:.18rem}
@@ -188,9 +203,9 @@ button,a{touch-action:manipulation}
 .bg{
   position:fixed;inset:0;z-index:-1;overflow:hidden;
   background:
-    radial-gradient(circle at 92% 4%,rgba(16,185,129,0.20) 0%,rgba(20,184,166,0.06) 36%,transparent 62%),
-    radial-gradient(circle at 8% 92%,rgba(14,165,233,0.18) 0%,rgba(56,189,248,0.05) 38%,transparent 64%),
-    radial-gradient(circle at 52% 38%,rgba(245,158,11,0.10) 0%,transparent 52%),
+    radial-gradient(circle at 92% 4%,rgba(124,58,237,0.12) 0%,rgba(99,102,241,0.04) 36%,transparent 62%),
+    radial-gradient(circle at 8% 92%,rgba(249,115,22,0.12) 0%,rgba(251,146,60,0.04) 38%,transparent 64%),
+    radial-gradient(circle at 52% 38%,rgba(59,130,246,0.07) 0%,transparent 52%),
     var(--bg-grad);
   pointer-events:none;
 }
@@ -262,12 +277,7 @@ button,a{touch-action:manipulation}
   box-shadow:var(--hero-shadow);
   color:var(--hero-txt);
 }
-.hero-card::before{
-  content:"";position:absolute;inset:-40% -20%;pointer-events:none;
-  background:linear-gradient(115deg,transparent 34%,rgba(255,255,255,0.16) 49%,var(--sheen-tint) 54%,transparent 68%);
-  transform:translateX(-95%);
-  animation:glassSheen 9.5s ease-in-out infinite;
-}
+.hero-card::before{display:none}
 .hero-tag{
   display:inline-flex;align-items:center;gap:.28rem;
   padding:.22rem .72rem;border-radius:999px;margin-bottom:.46rem;
@@ -319,8 +329,8 @@ button,a{touch-action:manipulation}
 .exam-picker-btn{
   position:relative;overflow:hidden;
   width:100%;max-width:100%;min-width:0;cursor:pointer;text-align:left;
-  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
-  padding:.74rem .8rem;border-radius:var(--picker-radius,16px);
+  display:flex;align-items:center;justify-content:space-between;gap:.35rem;
+  padding:.5rem .5rem;border-radius:var(--picker-radius,14px);
   background:var(--picker-bg);
 
   border:1.5px solid var(--picker-border);
@@ -328,39 +338,36 @@ button,a{touch-action:manipulation}
   box-shadow:var(--picker-shadow);
   transition:border-color .22s ease,background .22s ease,transform .22s cubic-bezier(.22,1.16,.36,1),box-shadow .22s ease;
 }
-.exam-picker-btn::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(110deg,transparent 26%,rgba(255,255,255,0.24) 48%,var(--sheen-tint) 54%,transparent 74%);
-  transform:translateX(-125%);opacity:0;
-}
+.exam-picker-btn::after{display:none}
 .exam-picker-btn:hover{border-color:var(--accent);background:var(--picker-hover)}
 .exam-picker-btn:active{transform:scale(.98)}
 .exam-picker-btn.pop-flash{animation:triggerFlipPop .82s cubic-bezier(.16,1,.3,1)}
 .exam-picker-btn.pop-flash::after{opacity:1;animation:liquidSweep 1.05s ease-out forwards}
 
-.ep-left{display:flex;align-items:center;gap:.6rem;min-width:0;flex:1}
+.ep-left{display:flex;align-items:center;gap:.4rem;min-width:0;flex:1}
 .ep-ico{
-  width:2.35rem;height:2.35rem;border-radius:12px;flex:none;
-  display:grid;place-items:center;font-size:1.18rem;
+  width:1.9rem;height:1.9rem;border-radius:10px;flex:none;
+  display:grid;place-items:center;font-size:1rem;
   background:var(--ico-box-bg);border:1px solid var(--ico-box-border);
   box-shadow:var(--ico-box-shadow);
 }
-.ep-txt{min-width:0;flex:1;line-height:1.24}
+.ep-txt{min-width:0;flex:1;line-height:1.2}
 .ep-name{
-  display:block;font:700 .95rem var(--head);color:var(--txt);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font:700 .78rem/1.22 var(--head);color:var(--txt);
 }
 .ep-sub{
-  display:block;font-size:.73rem;color:var(--txt-soft);margin-top:.06rem;
+  display:block;font-size:.62rem;color:var(--txt-soft);margin-top:.04rem;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .ep-change{
-  flex:none;display:inline-flex;align-items:center;gap:.22rem;
-  padding:.35rem .68rem;border-radius:999px;
+  flex:none;display:inline-flex;align-items:center;gap:.14rem;
+  padding:.24rem .46rem;border-radius:999px;
   background:var(--accent-grad);color:var(--on-accent);
-  font:700 .74rem var(--sans);white-space:nowrap;
-  box-shadow:0 4px 12px var(--accent-glow);
+  font:700 .64rem var(--sans);white-space:nowrap;
+  box-shadow:0 3px 8px var(--accent-glow);
 }
+@media(max-width:26rem){.ep-sub{display:none}.ep-change span{display:none}}
 
 /* =========================================================
    BUTTERY-SMOOTH 60FPS LIQUID GLASS POPUPS (MOBILE OPTIMIZED)
@@ -403,11 +410,9 @@ button,a{touch-action:manipulation}
   .exam-sheet{
     left:50%;right:auto;bottom:auto;top:50%;
     width:min(92vw,39rem);max-height:84dvh;
-    border:1.5px solid var(--sheet-rim-side);
-    border-top:2px solid var(--sheet-rim-top);
+    border:2px solid var(--sheet-rim-side);
     border-radius:26px;padding:1.22rem 1.28rem 1.35rem;
-    -webkit-backdrop-filter:blur(16px) saturate(150%);
-    backdrop-filter:blur(16px) saturate(150%);
+    box-shadow:0 6px 0 #fde68a,0 20px 48px rgba(30,41,59,0.22);
     transform:translate3d(-50%,-44%,0) scale(0.92);
   }
   .exam-sheet.open{
@@ -440,15 +445,14 @@ button,a{touch-action:manipulation}
 .sheet-close:active{transform:scale(.92)}
 
 .exam-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.52rem;width:100%;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;width:100%;
 }
-@media(min-width:34rem){.exam-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .exam-tile,.subj-btn{
   min-width:0;width:100%;cursor:pointer;text-align:left;
-  display:flex;align-items:center;gap:.48rem;
-  padding:.62rem .64rem;border-radius:15px;
-  border:1px solid var(--tile-border);
+  display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;
+  padding:.7rem .62rem;border-radius:16px;
+  border:2px solid var(--tile-border);
   background:var(--tile-bg);
   box-shadow:var(--tile-shadow);
   color:var(--sheet-txt);
@@ -469,8 +473,8 @@ button,a{touch-action:manipulation}
 }
 
 .ex-ico,.subj-ico{
-  width:1.9rem;height:1.9rem;border-radius:10px;flex:none;
-  display:grid;place-items:center;font-size:1.02rem;line-height:1;
+  width:2.15rem;height:2.15rem;border-radius:11px;flex:none;
+  display:grid;place-items:center;font-size:1.1rem;line-height:1;
   background:var(--tile-ico-bg);border:1px solid var(--tile-ico-border);
   backface-visibility:hidden;
 }
@@ -479,20 +483,19 @@ button,a{touch-action:manipulation}
   animation:iconSwirlIn .72s cubic-bezier(.16,1,.3,1) both;
   animation-delay:calc(120ms + var(--i,0) * 42ms);
 }
-.ex-txt{min-width:0;flex:1;line-height:1.2}
-.ex-name{display:block;font:700 .81rem var(--sans);color:var(--sheet-txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ex-sub{display:block;font-size:.66rem;color:var(--sheet-sub);margin-top:.06rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-txt{min-width:0;width:100%;line-height:1.22}
+.ex-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:700 .82rem var(--sans);color:var(--sheet-txt)}
+.ex-sub{display:block;font-size:.64rem;color:var(--sheet-sub);margin-top:.14rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .subj-grid{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;width:100%;
 }
-@media(min-width:44rem){.subj-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.subj-btn{font:600 .82rem/1.28 var(--sans)}
-.subj-lbl{flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.subj-btn{font:700 .8rem/1.28 var(--sans)}
+.subj-lbl{width:100%;min-width:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
 .exam-tile[aria-pressed="true"],.subj-btn[aria-pressed="true"]{
-  background:var(--accent-grad);border-color:var(--accent-active-border);color:var(--on-accent);
-  font-weight:700;box-shadow:0 8px 22px var(--accent-glow);
+  background:linear-gradient(135deg,#0ea5e9,#0d9488);border-color:#5eead4;color:#ffffff;
+  font-weight:700;box-shadow:0 6px 16px rgba(13,148,136,0.35);
 }
 .exam-tile[aria-pressed="true"] .ex-ico,.subj-btn[aria-pressed="true"] .subj-ico{
   background:var(--on-accent-ico-bg);border-color:var(--on-accent-ico-border);
@@ -526,7 +529,40 @@ button,a{touch-action:manipulation}
   background:var(--muted-bg);color:var(--txt);cursor:pointer;
   display:grid;place-items:center;font-size:.95rem;line-height:1;
 }
-.suggest-row{display:flex;flex-wrap:wrap;gap:.36rem;margin-top:.54rem;width:100%}
+.suggest-row{display:flex;flex-wrap:wrap;gap:.36rem;margin-top:.56rem;width:100%}
+
+.topic-card{
+  background:#f5f3ff;border:2px solid #c4b5fd;
+  box-shadow:0 4px 0 #c4b5fd;
+}
+.topic-card .step-num{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+.topic-card .step-title{color:#5b21b6}
+.topic-card .step-pill.muted{background:#ede9fe;color:#6d28d9;border-color:#c4b5fd}
+.topic-card .input-box input{
+  background:#ffffff;border-color:#c4b5fd;
+}
+.topic-card .input-box input:focus{outline:none;border-color:#8b5cf6;box-shadow:0 0 0 3px #ede9fe}
+.topic-card .s-chip{background:#ffffff;border:1.5px solid #ddd6fe;color:#5b21b6;font-weight:600}
+.topic-card .s-chip:hover{border-color:#8b5cf6;background:#ede9fe}
+.topic-card .s-chip.active{background:linear-gradient(135deg,#8b5cf6,#6d28d9);border-color:#6d28d9;color:#ffffff}
+
+/* Mix-color cards: har section ka apna alag rang, bachon ko samajhne mein aasani */
+.card-blue{background:#eff6ff;border:2px solid #93c5fd;box-shadow:0 4px 0 #93c5fd}
+.card-blue .bento-mini-lbl{color:#1d4ed8}
+.card-blue .exam-picker-btn{background:#ffffff;border-color:#bfdbfe}
+.card-blue .ep-ico{background:#dbeafe;border-color:#93c5fd}
+.card-blue .ep-change{background:linear-gradient(135deg,#3b82f6,#1d4ed8);box-shadow:0 3px 8px rgba(37,99,235,.3)}
+
+.card-green{background:#f0fdf4;border:2px solid #86efac;box-shadow:0 4px 0 #86efac}
+.card-green .bento-mini-lbl{color:#15803d}
+.card-green .exam-picker-btn{background:#ffffff;border-color:#bbf7d0}
+.card-green .ep-ico{background:#dcfce7;border-color:#86efac}
+.card-green .ep-change{background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 3px 8px rgba(21,128,61,.3)}
+
+.card-orange{background:#fff7ed;border:2px solid #fdba74;box-shadow:0 4px 0 #fdba74}
+.card-orange .step-num{background:linear-gradient(135deg,#f97316,#c2410c)}
+.card-orange .step-title{color:#9a3412}
+.card-orange .step-pill.muted{background:#ffedd5;color:#c2410c;border-color:#fdba74}
 .s-chip{
   cursor:pointer;border:1px solid var(--chip-border);
   background:var(--chip-bg);color:var(--chip-txt);
@@ -541,8 +577,7 @@ button,a{touch-action:manipulation}
 }
 
 /* Settings Controls */
-.settings-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:.85rem;width:100%}
-@media(min-width:44rem){.settings-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}}
+.settings-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.1rem;width:100%}
 .field{min-width:0;width:100%;max-width:100%}
 .field label{display:block;font:700 .8rem var(--sans);color:var(--heading-txt);margin-bottom:.34rem}
 
@@ -553,9 +588,9 @@ button,a{touch-action:manipulation}
 }
 .seg-btn{
   min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  cursor:pointer;border:0;border-radius:10px;padding:.48rem .25rem;
+  cursor:pointer;border:0;border-radius:11px;padding:.66rem .25rem;
   background:transparent;color:var(--txt-soft);
-  font:600 .83rem var(--sans);text-align:center;transition:all .2s ease;
+  font:700 .88rem var(--sans);text-align:center;transition:all .2s ease;
 }
 .seg-btn[aria-pressed="true"]{
   background:var(--accent-grad);color:var(--on-accent);font-weight:700;
@@ -566,9 +601,9 @@ button,a{touch-action:manipulation}
 @media(max-width:22rem){.diff-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .diff-btn{
   min-width:0;overflow:hidden;white-space:nowrap;
-  cursor:pointer;border:1.5px solid var(--input-border);border-radius:11px;
-  padding:.48rem .14rem;background:var(--input-bg);color:var(--txt-soft);
-  font:600 .76rem var(--sans);display:flex;align-items:center;justify-content:center;gap:.2rem;
+  cursor:pointer;border:2px solid var(--input-border);border-radius:12px;
+  padding:.62rem .14rem;background:var(--input-bg);color:var(--txt-soft);
+  font:700 .82rem var(--sans);display:flex;align-items:center;justify-content:center;gap:.25rem;
   transition:all .18s ease;
 }
 .diff-dot{width:7px;height:7px;border-radius:50%;flex:none}
@@ -582,12 +617,12 @@ button,a{touch-action:manipulation}
 
 .count-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.44rem;width:100%}
 .cnt-btn{
-  min-width:0;cursor:pointer;border:1.5px solid var(--input-border);border-radius:13px;
-  padding:.52rem .3rem;background:var(--input-bg);color:var(--txt);
+  min-width:0;cursor:pointer;border:2px solid var(--input-border);border-radius:14px;
+  padding:.7rem .3rem;background:var(--input-bg);color:var(--txt);
   display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;
   transition:all .18s ease;
 }
-.cnt-btn b{font:800 1.18rem var(--head)}
+.cnt-btn b{font:800 1.3rem var(--head)}
 .cnt-btn span{font-size:.67rem;color:var(--txt-muted);font-weight:600;margin-top:.1rem}
 .cnt-btn[aria-pressed="true"]{
   background:var(--accent-grad);border-color:var(--accent);color:var(--on-accent);
@@ -651,11 +686,7 @@ button,a{touch-action:manipulation}
   box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.55),0 10px 28px var(--cta-glow);
   transition:transform .2s cubic-bezier(.22,1.2,.36,1),filter .18s ease;
 }
-.btn-start::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,0.4) 50%,transparent 70%);
-  transform:translateX(-115%);animation:glassSheen 6.5s ease-in-out infinite;
-}
+.btn-start::after{display:none}
 .btn-start:hover{filter:brightness(1.04);transform:translateY(-1px)}
 .btn-start:active{transform:scale(.98)}
 .btn-start:disabled{opacity:.65;cursor:not-allowed;transform:none}
@@ -1062,7 +1093,7 @@ footer a:hover{text-decoration:underline}
     </span>
     <span class="brand-txt">
       <span class="brand-name">Laser Classes</span>
-      <span class="brand-sub">AI टेस्ट · Emerald Daylight</span>
+      <span class="brand-sub">प्रैक्टिस टेस्ट · झालावाड़</span>
     </span>
   </a>
   <div class="top-actions">
@@ -1081,14 +1112,21 @@ footer a:hover{text-decoration:underline}
   <!-- VIEW 1: SETUP -->
   <section id="viewSetup">
     <div class="hero-card compact-hero">
-      <span class="hero-tag">🌿 फ्रेश डेलाइट मोड · 100% फ्री</span>
-      <h1>अपना स्मार्ट AI टेस्ट बनाएँ</h1>
+      <span class="hero-tag">✨ स्मार्ट प्रैक्टिस मोड · 100% फ्री</span>
+      <h1>अपना स्मार्ट टेस्ट बनाएँ</h1>
       <p>पहले परीक्षा और विषय चुनें — केवल उसी पेपर के असली टॉपिक और प्रश्न आएँगे।</p>
+    </div>
+
+    <div class="step-flow" aria-hidden="true">
+      <div class="step-flow-item"><span class="step-flow-num">1</span><span class="step-flow-lbl">परीक्षा</span></div>
+      <div class="step-flow-item"><span class="step-flow-num">2</span><span class="step-flow-lbl">विषय</span></div>
+      <div class="step-flow-item"><span class="step-flow-num">3</span><span class="step-flow-lbl">टॉपिक</span></div>
+      <div class="step-flow-item"><span class="step-flow-num">4</span><span class="step-flow-lbl">सेटिंग</span></div>
     </div>
 
     <div class="step-stack">
       <div class="bento-pickers">
-        <div class="bento-mini-card">
+        <div class="bento-mini-card card-blue">
           <div class="bento-mini-head">
             <span class="bento-mini-lbl">🎯 1. परीक्षा</span>
             <span class="step-pill muted">11 परीक्षाएँ</span>
@@ -1105,7 +1143,7 @@ footer a:hover{text-decoration:underline}
           </button>
         </div>
 
-        <div class="bento-mini-card">
+        <div class="bento-mini-card card-green">
           <div class="bento-mini-head">
             <span class="bento-mini-lbl">📚 2. विषय</span>
             <span class="step-pill" id="subjectCountBadge">सिलेबस के 6 विषय</span>
@@ -1123,7 +1161,7 @@ footer a:hover{text-decoration:underline}
         </div>
       </div>
 
-      <div class="step-card">
+      <div class="step-card topic-card">
         <div class="step-head">
           <div class="step-title-wrap"><span class="step-num">📌</span><span class="step-title">खास टॉपिक (वैकल्पिक)</span></div>
           <span class="step-pill muted">खाली = मिक्स्ड टेस्ट</span>
@@ -1135,7 +1173,7 @@ footer a:hover{text-decoration:underline}
         <div class="suggest-row" id="topicSuggest"></div>
       </div>
 
-      <div class="step-card">
+      <div class="step-card card-orange">
         <div class="step-head">
           <div class="step-title-wrap"><span class="step-num">⚙</span><span class="step-title">टेस्ट नियम व सेटिंग्स</span></div>
           <span class="step-pill muted">अधिकतम 15 प्रश्न</span>
@@ -1143,11 +1181,11 @@ footer a:hover{text-decoration:underline}
                 <div class="field" style="margin-bottom:.85rem">
           <label>टेस्ट मोड (प्रश्न स्रोत)</label>
           <div class="seg-track" data-group="mode">
-            <button type="button" class="seg-btn" data-val="ai" aria-pressed="true">🤖 AI नए प्रश्न</button>
+            <button type="button" class="seg-btn" data-val="ai" aria-pressed="true">🤖 नए प्रश्न</button>
             <button type="button" class="seg-btn" data-val="pyq" aria-pressed="false">📜 असली PYQ</button>
             <button type="button" class="seg-btn" data-val="hybrid" aria-pressed="false">⚡ मिक्स</button>
           </div>
-          <div class="mode-status" id="pyqStatusBadge">🤖 AI मोड तैयार</div>
+          <div class="mode-status" id="pyqStatusBadge">✨ नए प्रश्न मोड तैयार</div>
         </div>
         <div class="settings-grid">
           <div>
@@ -1213,13 +1251,13 @@ footer a:hover{text-decoration:underline}
 
     <div class="info-strip">
       <span>ℹ️</span>
-      <span id="infoStripText">यह प्रश्न AI द्वारा अभ्यास के लिए बनाए जाते हैं। असली पुराने पेपर के लिए ऊपर 'असली PYQ' मोड चुनें।</span>
+      <span id="infoStripText">ये नवीनतम प्रश्न आपके अभ्यास के लिए बनाए जाते हैं। असली पुराने पेपर के लिए ऊपर 'असली PYQ' मोड चुनें।</span>
     </div>
 
     <div class="start-dock">
       <div class="dock-inner">
         <div class="dock-summary" id="dockSummary"><b>REET Level 1</b> · बाल विकास एवं शिक्षाशास्त्र · 15 प्रश्न</div>
-        <button type="button" id="btnStart" class="btn-start">🚀 AI टेस्ट बनाएँ और शुरू करें</button>
+        <button type="button" id="btnStart" class="btn-start">🚀 टेस्ट बनाएँ और शुरू करें</button>
       </div>
     </div>
 
@@ -1236,7 +1274,7 @@ footer a:hover{text-decoration:underline}
   <section id="viewLoading" hidden>
     <div class="loader-card">
       <div class="loader-orb" aria-hidden="true">🤖</div>
-      <h2>AI आपका टेस्ट पेपर बना रहा है...</h2>
+      <h2>आपका टेस्ट पेपर तैयार हो रहा है...</h2>
       <div class="loader-meta" id="loadingMeta">REET Level 1 · 15 प्रश्न</div>
       <div class="shimmer-bar" aria-hidden="true"><i></i></div>
       <div class="loader-step" id="loadingStep">परीक्षा के स्तर अनुसार प्रश्न बन रहे हैं...</div>
@@ -1249,7 +1287,7 @@ footer a:hover{text-decoration:underline}
     <div class="test-bar">
       <div class="tb-row">
         <div class="tb-left">
-          <div class="tb-title" id="testTitle">AI टेस्ट</div>
+          <div class="tb-title" id="testTitle">प्रैक्टिस टेस्ट</div>
           <div class="tb-sub" id="testProgressText">प्रश्न 1 / 15 · हल किए: 0</div>
         </div>
         <div class="tb-right">
@@ -1421,14 +1459,133 @@ var WORKER_URL = "https://laser-ai-test.laserclassesjhalawar.workers.dev";
    ================================================================ */
 var PYQ_SOURCES = {
   "REET Level 1": {
-    "पर्यावरण अध्ययन (EVS)": "pyq/reet-l1-evs.json",
-    "हिन्दी व्याकरण": "pyq/reet-l1-hindi.json",
-    "गणित (Maths)": "pyq/reet-l1-maths.json",
-    "संस्कृत व्याकरण": "pyq/reet-l1-sanskrit.json",
-    "General English": "pyq/reet-l1-english.json"
+    "बाल विकास एवं शिक्षाशास्त्र (CDP)": "pyq/reet-l1/reet-l1-cdp.json",
+    "हिन्दी व्याकरण": "pyq/reet-l1/reet-l1-hindi.json",
+    "General English": "pyq/reet-l1/reet-l1-english.json",
+    "संस्कृत व्याकरण": "pyq/reet-l1/reet-l1-sanskrit.json",
+    "गणित (Maths)": "pyq/reet-l1/reet-l1-maths.json",
+    "पर्यावरण अध्ययन (EVS)": "pyq/reet-l1/reet-l1-evs.json"
+  },
+  "REET Level 2": {
+    "बाल विकास एवं शिक्षाशास्त्र (CDP)": "pyq/reet-l2/reet-l2-cdp.json",
+    "हिन्दी व्याकरण": "pyq/reet-l2/reet-l2-hindi.json",
+    "General English": "pyq/reet-l2/reet-l2-english.json",
+    "संस्कृत व्याकरण": "pyq/reet-l2/reet-l2-sanskrit.json",
+    "सामाजिक अध्ययन (SST)": "pyq/reet-l2/reet-l2-sst.json",
+    "राजस्थान इतिहास व कला-संस्कृति": "pyq/reet-l2/reet-l2-raj-hist-art.json",
+    "गणित (Maths)": "pyq/reet-l2/reet-l2-maths.json",
+    "सामान्य विज्ञान (Science)": "pyq/reet-l2/reet-l2-science.json"
+  },
+  "BSTC": {
+    "मानसिक योग्यता (Reasoning)": "pyq/bstc/bstc-reasoning.json",
+    "शिक्षण अभिरुचि": "pyq/bstc/bstc-teaching-aptitude.json",
+    "राजस्थान इतिहास": "pyq/bstc/bstc-raj-history.json",
+    "राजस्थान कला व संस्कृति": "pyq/bstc/bstc-raj-art-culture.json",
+    "राजस्थान भूगोल": "pyq/bstc/bstc-raj-geography.json",
+    "राजस्थान पॉलिटी व करंट अफेयर": "pyq/bstc/bstc-raj-polity-current.json",
+    "हिन्दी व्याकरण": "pyq/bstc/bstc-hindi.json",
+    "General English": "pyq/bstc/bstc-english.json",
+    "संस्कृत व्याकरण": "pyq/bstc/bstc-sanskrit.json"
+  },
+  "CET 12+ Level": {
+    "राजस्थान इतिहास": "pyq/cet-12/cet-12-raj-history.json",
+    "राजस्थान कला व संस्कृति": "pyq/cet-12/cet-12-raj-art-culture.json",
+    "राजस्थान भूगोल": "pyq/cet-12/cet-12-raj-geography.json",
+    "भारतीय संविधान व राजस्थान पॉलिटी": "pyq/cet-12/cet-12-polity.json",
+    "दैनिक विज्ञान (Science)": "pyq/cet-12/cet-12-science.json",
+    "हिन्दी व्याकरण": "pyq/cet-12/cet-12-hindi.json",
+    "General English": "pyq/cet-12/cet-12-english.json",
+    "कंप्यूटर सामान्य ज्ञान": "pyq/cet-12/cet-12-computer.json",
+    "गणित (Maths)": "pyq/cet-12/cet-12-maths.json",
+    "मानसिक योग्यता (Reasoning)": "pyq/cet-12/cet-12-reasoning.json",
+    "राजस्थान करंट अफेयर": "pyq/cet-12/cet-12-current.json"
+  },
+  "CET Graduation Level": {
+    "राजस्थान इतिहास": "pyq/cet-grad/cet-grad-raj-history.json",
+    "राजस्थान कला व संस्कृति": "pyq/cet-grad/cet-grad-raj-art-culture.json",
+    "राजस्थान भूगोल": "pyq/cet-grad/cet-grad-raj-geography.json",
+    "भारत का इतिहास व भूगोल": "pyq/cet-grad/cet-grad-india-gk.json",
+    "भारतीय संविधान व राजस्थान पॉलिटी": "pyq/cet-grad/cet-grad-polity.json",
+    "सामान्य विज्ञान (Science)": "pyq/cet-grad/cet-grad-science.json",
+    "हिन्दी व्याकरण": "pyq/cet-grad/cet-grad-hindi.json",
+    "General English": "pyq/cet-grad/cet-grad-english.json",
+    "कंप्यूटर सामान्य ज्ञान": "pyq/cet-grad/cet-grad-computer.json",
+    "गणित (Maths)": "pyq/cet-grad/cet-grad-maths.json",
+    "मानसिक योग्यता (Reasoning)": "pyq/cet-grad/cet-grad-reasoning.json",
+    "राजस्थान करंट अफेयर": "pyq/cet-grad/cet-grad-current.json"
+  },
+  "राजस्थान पटवारी": {
+    "राजस्थान इतिहास": "pyq/patwari/patwari-raj-history.json",
+    "राजस्थान कला व संस्कृति": "pyq/patwari/patwari-raj-art-culture.json",
+    "राजस्थान भूगोल": "pyq/patwari/patwari-raj-geography.json",
+    "भारत का इतिहास व भूगोल": "pyq/patwari/patwari-india-gk.json",
+    "भारतीय संविधान व राजस्थान पॉलिटी": "pyq/patwari/patwari-polity.json",
+    "सामान्य विज्ञान (Science)": "pyq/patwari/patwari-science.json",
+    "हिन्दी व्याकरण": "pyq/patwari/patwari-hindi.json",
+    "General English": "pyq/patwari/patwari-english.json",
+    "कंप्यूटर सामान्य ज्ञान": "pyq/patwari/patwari-computer.json",
+    "गणित (Maths)": "pyq/patwari/patwari-maths.json",
+    "मानसिक योग्यता (Reasoning)": "pyq/patwari/patwari-reasoning.json",
+    "राजस्थान करंट अफेयर": "pyq/patwari/patwari-current.json"
+  },
+  "VDO": {
+    "राजस्थान इतिहास": "pyq/vdo/vdo-raj-history.json",
+    "राजस्थान कला व संस्कृति": "pyq/vdo/vdo-raj-art-culture.json",
+    "राजस्थान भूगोल": "pyq/vdo/vdo-raj-geography.json",
+    "भारतीय संविधान व राजस्थान पॉलिटी": "pyq/vdo/vdo-polity.json",
+    "हिन्दी व्याकरण": "pyq/vdo/vdo-hindi.json",
+    "General English": "pyq/vdo/vdo-english.json",
+    "गणित (Maths)": "pyq/vdo/vdo-maths.json",
+    "मानसिक योग्यता (Reasoning)": "pyq/vdo/vdo-reasoning.json",
+    "कंप्यूटर सामान्य ज्ञान": "pyq/vdo/vdo-computer.json",
+    "सामान्य विज्ञान (Science)": "pyq/vdo/vdo-science.json",
+    "राजस्थान करंट अफेयर": "pyq/vdo/vdo-current.json"
+  },
+  "राजस्थान पुलिस कांस्टेबल": {
+    "मानसिक योग्यता (Reasoning)": "pyq/police/police-reasoning.json",
+    "कंप्यूटर सामान्य ज्ञान": "pyq/police/police-computer.json",
+    "राजस्थान इतिहास": "pyq/police/police-raj-history.json",
+    "राजस्थान कला व संस्कृति": "pyq/police/police-raj-art-culture.json",
+    "राजस्थान भूगोल": "pyq/police/police-raj-geography.json",
+    "भारतीय संविधान व राजस्थान पॉलिटी": "pyq/police/police-polity.json",
+    "भारत का इतिहास व भूगोल": "pyq/police/police-india-gk.json",
+    "सामान्य विज्ञान (Science)": "pyq/police/police-science.json",
+    "राजस्थान करंट अफेयर": "pyq/police/police-current.json"
+  },
+  "राजस्थान LDC": {
+    "हिन्दी व्याकरण": "pyq/ldc/ldc-hindi.json",
+    "General English": "pyq/ldc/ldc-english.json",
+    "गणित (Maths)": "pyq/ldc/ldc-maths.json",
+    "दैनिक विज्ञान (Science)": "pyq/ldc/ldc-science.json",
+    "राजस्थान इतिहास व कला-संस्कृति": "pyq/ldc/ldc-raj-hist-art.json",
+    "राजस्थान भूगोल": "pyq/ldc/ldc-raj-geography.json",
+    "राजस्थान करंट अफेयर": "pyq/ldc/ldc-current.json"
+  },
+  "PTET": {
+    "मानसिक योग्यता (Reasoning)": "pyq/ptet/ptet-reasoning.json",
+    "शिक्षण अभिरुचि": "pyq/ptet/ptet-teaching-aptitude.json",
+    "राजस्थान इतिहास व कला-संस्कृति": "pyq/ptet/ptet-raj-hist-art.json",
+    "राजस्थान भूगोल": "pyq/ptet/ptet-raj-geography.json",
+    "भारत का इतिहास व भूगोल": "pyq/ptet/ptet-india-gk.json",
+    "सामान्य विज्ञान (Science)": "pyq/ptet/ptet-science.json",
+    "हिन्दी व्याकरण": "pyq/ptet/ptet-hindi.json",
+    "General English": "pyq/ptet/ptet-english.json",
+    "राजस्थान करंट अफेयर": "pyq/ptet/ptet-current.json"
+  },
+  "4th Grade": {
+    "हिन्दी व्याकरण": "pyq/4th-grade/4th-grade-hindi.json",
+    "General English": "pyq/4th-grade/4th-grade-english.json",
+    "गणित (Maths)": "pyq/4th-grade/4th-grade-maths.json",
+    "राजस्थान इतिहास व कला-संस्कृति": "pyq/4th-grade/4th-grade-raj-hist-art.json",
+    "राजस्थान भूगोल": "pyq/4th-grade/4th-grade-raj-geography.json",
+    "भारतीय संविधान व राजस्थान पॉलिटी": "pyq/4th-grade/4th-grade-polity.json",
+    "सामान्य विज्ञान (Science)": "pyq/4th-grade/4th-grade-science.json",
+    "राजस्थान करंट अफेयर": "pyq/4th-grade/4th-grade-current.json"
   }
 };
 var pyqCache = {};
+var pyqAvailCache = {}; // path -> true | false (live auto-detection cache)
+var pyqPendingChecks = {};
 
 /* ================================================================
    EXAM-WISE REAL SYLLABUS MAPPING (Exact Worker EXAM_LEVEL_GUIDE IDs)
@@ -1738,16 +1895,57 @@ function shuffleArray(arr){
   return copy;
 }
 
+function getPyqCandidates(primaryPath){
+  var list = [primaryPath];
+  var baseName = primaryPath.split("/").pop();
+  if(baseName){
+    var flatPyq = "pyq/" + baseName;
+    if(list.indexOf(flatPyq) === -1) list.push(flatPyq);
+    if(list.indexOf(baseName) === -1) list.push(baseName);
+  }
+  return list;
+}
+
+async function checkPyqAvailability(examId, subject){
+  var primaryPath = getPyqPath(examId, subject);
+  if(!primaryPath) return false;
+  if(pyqCache[primaryPath]) return true;
+  if(typeof pyqAvailCache[primaryPath] === "boolean") return pyqAvailCache[primaryPath];
+  if(pyqPendingChecks[primaryPath]) return pyqPendingChecks[primaryPath];
+
+  pyqPendingChecks[primaryPath] = (async function(){
+    var candidates = getPyqCandidates(primaryPath);
+    for(var i = 0; i < candidates.length; i++){
+      try{
+        var res = await fetch(candidates[i], { method: "HEAD", cache: "no-cache" });
+        if(res.ok){
+          pyqAvailCache[primaryPath] = true;
+          return true;
+        }
+        if(res.status === 405){
+          var getRes = await fetch(candidates[i], { cache: "no-cache" });
+          if(getRes.ok){
+            pyqAvailCache[primaryPath] = true;
+            return true;
+          }
+        }
+      }catch(e){}
+    }
+    pyqAvailCache[primaryPath] = false;
+    return false;
+  })();
+
+  var result = await pyqPendingChecks[primaryPath];
+  delete pyqPendingChecks[primaryPath];
+  return result;
+}
+
 async function fetchPyqQuestions(examId, subject){
   var primaryPath = getPyqPath(examId, subject);
   if(!primaryPath) return null;
   if(pyqCache[primaryPath]) return pyqCache[primaryPath];
 
-  // Pehle pyq/ folder check karega, na mile to root folder bhi check karega
-  var candidates = [primaryPath];
-  var baseName = primaryPath.split("/").pop();
-  if(baseName && baseName !== primaryPath) candidates.push(baseName);
-
+  var candidates = getPyqCandidates(primaryPath);
   var lastErr = null;
   for(var i = 0; i < candidates.length; i++){
     try{
@@ -1757,13 +1955,15 @@ async function fetchPyqQuestions(examId, subject){
       var list = Array.isArray(json) ? json : (Array.isArray(json && json.questions) ? json.questions : []);
       if(list.length){
         pyqCache[primaryPath] = list;
+        pyqAvailCache[primaryPath] = true;
         return list;
       }
     }catch(e){
       lastErr = e;
     }
   }
-  throw lastErr || new Error("PYQ फाइल लोड नहीं हो पाई।");
+  pyqAvailCache[primaryPath] = false;
+  throw lastErr || new Error("इस विषय के असली PYQ अभी अपलोड नहीं हुए हैं। तब तक 'नए प्रश्न' मोड चुनें।");
 }
 
 function filterPyqByTopic(list, topic){
@@ -1782,47 +1982,76 @@ function filterPyqByTopic(list, topic){
   });
 }
 
-function updateModeUI(){
-  var hasPyq = Boolean(getPyqPath(state.exam, state.subject));
+function applyModeBadge(avail){
   var badge = $("pyqStatusBadge");
   var infoTxt = $("infoStripText");
   var btnStart = $("btnStart");
 
-  if(hasPyq){
+  if(avail === true){
     badge.className = "mode-status ready";
     if(state.mode === "pyq"){
       badge.textContent = "✅ असली PYQ उपलब्ध — बिना देरी के सीधे पुराने पेपर से टेस्ट";
     } else if(state.mode === "hybrid"){
-      badge.textContent = "⚡ असली PYQ + AI मिक्स मोड सक्रिय";
+      badge.textContent = "⚡ असली PYQ + नए प्रश्न (मिक्स मोड) सक्रिय";
     } else {
       badge.textContent = "✅ इस विषय के असली PYQ उपलब्ध हैं (ऊपर 'असली PYQ' चुन सकते हैं)";
     }
+  } else if(avail === null){
+    badge.className = "mode-status";
+    badge.textContent = "🔍 इस विषय के PYQ जाँचे जा रहे हैं...";
   } else {
     badge.className = "mode-status" + (state.mode === "pyq" ? " warn" : "");
     if(state.mode === "pyq"){
-      badge.textContent = "⏳ इस विषय के PYQ जल्द जुड़ेंगे — अभी 'AI नए प्रश्न' या REET L1 विषय चुनें";
+      badge.textContent = "⏳ इस विषय के PYQ अभी अपलोड नहीं हुए — तब तक 'नए प्रश्न' चुनें";
     } else if(state.mode === "hybrid"){
-      badge.textContent = "🤖 इस विषय के PYQ अभी नहीं हैं — सभी प्रश्न AI से बनेंगे";
+      badge.textContent = "✨ इस विषय के PYQ जल्द जुड़ेंगे — अभी सभी प्रश्न नए बनेंगे";
     } else {
-      badge.textContent = "🤖 AI मोड सक्रिय (असली PYQ अभी REET Level 1 के 5 विषयों में उपलब्ध)";
+      badge.textContent = "✨ नए प्रश्न मोड सक्रिय (असली PYQ अपलोड होते ही अपने आप जुड़ जाएँगे)";
     }
   }
 
   if(infoTxt){
     if(state.mode === "pyq"){
-      infoTxt.textContent = "इस मोड में विगत परीक्षाओं (2011–2022) के असली PYQ प्रश्न और उनकी व्याख्या सीधे आपकी लाइब्रेरी से 1 सेकंड में लोड होती है।";
+      infoTxt.textContent = "इस मोड में विगत परीक्षाओं के असली PYQ प्रश्न और उनकी व्याख्या सीधे आपकी लाइब्रेरी से 1 सेकंड में लोड होती है।";
     } else if(state.mode === "hybrid"){
-      infoTxt.textContent = "मिक्स मोड में पहले असली PYQ लिए जाते हैं और शेष नए प्रश्न AI द्वारा बिना दोहराव के जोड़े जाते हैं।";
+      infoTxt.textContent = "मिक्स मोड में पहले असली PYQ लिए जाते हैं और शेष नए प्रश्न बिना दोहराव के जोड़े जाते हैं।";
     } else {
-      infoTxt.textContent = "यह प्रश्न AI द्वारा अभ्यास के लिए बनाए जाते हैं। असली पुराने पेपर के लिए ऊपर 'असली PYQ' मोड चुनें।";
+      infoTxt.textContent = "ये नवीनतम प्रश्न आपके अभ्यास के लिए बनाए जाते हैं। असली पुराने पेपर के लिए ऊपर 'असली PYQ' मोड चुनें।";
     }
   }
 
   if(btnStart && !state.isLoading){
     if(state.mode === "pyq") btnStart.textContent = "📜 असली PYQ टेस्ट शुरू करें";
-    else if(state.mode === "hybrid") btnStart.textContent = "⚡ PYQ + AI मिक्स टेस्ट शुरू करें";
-    else btnStart.textContent = "🚀 AI टेस्ट बनाएँ और शुरू करें";
+    else if(state.mode === "hybrid") btnStart.textContent = "⚡ PYQ + मिक्स टेस्ट शुरू करें";
+    else btnStart.textContent = "🚀 टेस्ट बनाएँ और शुरू करें";
   }
+}
+
+function updateModeUI(){
+  var examId = state.exam;
+  var subj = state.subject;
+  var primaryPath = getPyqPath(examId, subj);
+
+  if(!primaryPath){
+    applyModeBadge(false);
+    return;
+  }
+  if(pyqCache[primaryPath] || pyqAvailCache[primaryPath] === true){
+    applyModeBadge(true);
+    return;
+  }
+  if(pyqAvailCache[primaryPath] === false){
+    applyModeBadge(false);
+    return;
+  }
+
+  // Live check on GitHub Pages (zero code edits needed when new JSON is uploaded!)
+  applyModeBadge(null);
+  checkPyqAvailability(examId, subj).then(function(isAvail){
+    if(state.exam === examId && state.subject === subj){
+      applyModeBadge(isAvail);
+    }
+  });
 }
 
 function extractOptions(raw){
@@ -2011,7 +2240,7 @@ function renderSubjectGrid(){
 function updateDockSummary(){
   var ex = getExamObj(state.exam);
   var tp = $("inpTopic").value.trim();
-  var modeLabel = state.mode === "pyq" ? "📜 PYQ" : (state.mode === "hybrid" ? "⚡ मिक्स" : "🤖 AI");
+  var modeLabel = state.mode === "pyq" ? "📜 PYQ" : (state.mode === "hybrid" ? "⚡ मिक्स" : "✨ नए प्रश्न");
   var box = $("dockSummary");
   box.innerHTML = "";
   box.appendChild(el("b", "", modeLabel + " · " + ex.label));
@@ -2227,10 +2456,11 @@ async function generateAndStart(config){
   clearSetupError();
 
   var mode = config.mode || "ai";
-  var hasPyq = Boolean(getPyqPath(config.exam, config.subject));
+  var primaryPath = getPyqPath(config.exam, config.subject);
+  var hasPyq = Boolean(primaryPath);
 
-  if(mode === "pyq" && !hasPyq){
-    showSetupError("इस विषय के असली PYQ अभी अपलोड हो रहे हैं। अभी REET Level 1 (EVS, हिन्दी, गणित, संस्कृत, English) में PYQ उपलब्ध हैं, या अन्य विषयों के लिए '🤖 AI नए प्रश्न' चुनें।");
+  if(mode === "pyq" && (!hasPyq || pyqAvailCache[primaryPath] === false)){
+    showSetupError("इस विषय के असली PYQ अभी अपलोड नहीं हुए हैं। तब तक ऊपर '🤖 नए प्रश्न' मोड से अभ्यास करें।");
     showView("setup");
     return;
   }
@@ -2271,7 +2501,12 @@ async function generateAndStart(config){
   try{
     // 1. ONLY PYQ MODE (Instant load from GitHub JSON)
     if(mode === "pyq"){
-      var allPyq = await fetchPyqQuestions(config.exam, config.subject);
+      var allPyq;
+      try{
+        allPyq = await fetchPyqQuestions(config.exam, config.subject);
+      }catch(pyqLoadErr){
+        throw new Error("इस विषय के असली PYQ अभी अपलोड नहीं हुए हैं। तब तक '🤖 नए प्रश्न' मोड से अभ्यास करें।");
+      }
       var filtered = filterPyqByTopic(allPyq || [], config.topic);
       if(!filtered.length){
         throw new Error("चुने गए टॉपिक '" + config.topic + "' के PYQ इस फाइल में नहीं मिले। कृपया टॉपिक खाली छोड़ें या नीचे दिए चिप्स में से चुनें।");
@@ -2325,7 +2560,7 @@ async function generateAndStart(config){
       var combined = shuffleArray(hybridPyq.concat(uniqueAi)).slice(0, config.count);
       stopLoadingTimers();
       beginTest({
-        testTitle: "⚡ PYQ + AI: " + config.exam + " — " + config.subject,
+        testTitle: "⚡ PYQ + मिक्स: " + config.exam + " — " + config.subject,
         questions: combined
       }, config);
       return;
@@ -2820,11 +3055,11 @@ $("btnRetrySame").addEventListener("click", function(){
 $("btnNewSetup").addEventListener("click", function(){ showView("setup"); });
 $("btnShareWa").addEventListener("click", function(){
   if(!lastResultSummary) return;
-  var msg = "🤖 Laser Classes Jhalawar — AI टेस्ट स्कोर!\n"
+  var msg = "🏆 Laser Classes Jhalawar — प्रैक्टिस टेस्ट स्कोर!\n"
     + "📚 टेस्ट: " + lastResultSummary.title + "\n"
-    + "🏆 स्कोर: " + lastResultSummary.scoreText + "\n"
-    + "🎯 Accuracy: " + lastResultSummary.acc + "%\n\n"
-    + "आप भी बिल्कुल फ्री AI प्रैक्टिस टेस्ट लगाएँ:\nhttps://laserclassesjhalawar.github.io/ai-test.html";
+    + "🎯 स्कोर: " + lastResultSummary.scoreText + "\n"
+    + "✅ Accuracy: " + lastResultSummary.acc + "%\n\n"
+    + "आप भी बिल्कुल फ्री ऑनलाइन प्रैक्टिस टेस्ट लगाएँ:\nhttps://laserclassesjhalawar.github.io/ai-test.html";
   window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
 });
 
