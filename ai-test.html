@@ -1453,9 +1453,28 @@ footer a:hover{text-decoration:underline}
 // Live Cloudflare Worker URL
 var WORKER_URL = "https://laser-ai-test.laserclassesjhalawar.workers.dev";
 
+/* मोड के अनुसार प्रश्न संख्या की लिमिट */
+var MODE_LIMITS = {
+  ai: [
+    { val: 5, label: "तेज़" },
+    { val: 10, label: "सही" },
+    { val: 15, label: "बेस्ट" }
+  ],
+  pyq: [
+    { val: 20, label: "मिनी" },
+    { val: 35, label: "फुल" },
+    { val: 50, label: "मेगा" }
+  ],
+  hybrid: [
+    { val: 25, label: "तेज़" },
+    { val: 40, label: "सही" },
+    { val: 60, label: "सुपर" }
+  ]
+};
+
 /* ================================================================
-   STATIC PYQ JSON SOURCES (GitHub repo: pyq/ folder ya root)
-   Naye subject ki JSON upload karke bas yahan 1 line jod dein
+   STATIC PYQ JSON SOURCES (GitHub repo: pyq/ folder)
+   Current Affairs sab jagah se hata diya gaya hai
    ================================================================ */
 var PYQ_SOURCES = {
   "REET Level 1": {
@@ -1482,7 +1501,7 @@ var PYQ_SOURCES = {
     "राजस्थान इतिहास": "pyq/bstc/bstc-raj-history.json",
     "राजस्थान कला व संस्कृति": "pyq/bstc/bstc-raj-art-culture.json",
     "राजस्थान भूगोल": "pyq/bstc/bstc-raj-geography.json",
-    "राजस्थान पॉलिटी व करंट अफेयर": "pyq/bstc/bstc-raj-polity-current.json",
+    "राजस्थान पॉलिटी": "pyq/bstc/bstc-raj-polity-current.json",
     "हिन्दी व्याकरण": "pyq/bstc/bstc-hindi.json",
     "General English": "pyq/bstc/bstc-english.json",
     "संस्कृत व्याकरण": "pyq/bstc/bstc-sanskrit.json"
@@ -1497,8 +1516,7 @@ var PYQ_SOURCES = {
     "General English": "pyq/cet-12/cet-12-english.json",
     "कंप्यूटर सामान्य ज्ञान": "pyq/cet-12/cet-12-computer.json",
     "गणित (Maths)": "pyq/cet-12/cet-12-maths.json",
-    "मानसिक योग्यता (Reasoning)": "pyq/cet-12/cet-12-reasoning.json",
-    "राजस्थान करंट अफेयर": "pyq/cet-12/cet-12-current.json"
+    "मानसिक योग्यता (Reasoning)": "pyq/cet-12/cet-12-reasoning.json"
   },
   "CET Graduation Level": {
     "राजस्थान इतिहास": "pyq/cet-grad/cet-grad-raj-history.json",
@@ -1511,8 +1529,7 @@ var PYQ_SOURCES = {
     "General English": "pyq/cet-grad/cet-grad-english.json",
     "कंप्यूटर सामान्य ज्ञान": "pyq/cet-grad/cet-grad-computer.json",
     "गणित (Maths)": "pyq/cet-grad/cet-grad-maths.json",
-    "मानसिक योग्यता (Reasoning)": "pyq/cet-grad/cet-grad-reasoning.json",
-    "राजस्थान करंट अफेयर": "pyq/cet-grad/cet-grad-current.json"
+    "मानसिक योग्यता (Reasoning)": "pyq/cet-grad/cet-grad-reasoning.json"
   },
   "राजस्थान पटवारी": {
     "राजस्थान इतिहास": "pyq/patwari/patwari-raj-history.json",
@@ -1525,8 +1542,7 @@ var PYQ_SOURCES = {
     "General English": "pyq/patwari/patwari-english.json",
     "कंप्यूटर सामान्य ज्ञान": "pyq/patwari/patwari-computer.json",
     "गणित (Maths)": "pyq/patwari/patwari-maths.json",
-    "मानसिक योग्यता (Reasoning)": "pyq/patwari/patwari-reasoning.json",
-    "राजस्थान करंट अफेयर": "pyq/patwari/patwari-current.json"
+    "मानसिक योग्यता (Reasoning)": "pyq/patwari/patwari-reasoning.json"
   },
   "VDO": {
     "राजस्थान इतिहास": "pyq/vdo/vdo-raj-history.json",
@@ -1538,11 +1554,10 @@ var PYQ_SOURCES = {
     "गणित (Maths)": "pyq/vdo/vdo-maths.json",
     "मानसिक योग्यता (Reasoning)": "pyq/vdo/vdo-reasoning.json",
     "कंप्यूटर सामान्य ज्ञान": "pyq/vdo/vdo-computer.json",
-    "सामान्य विज्ञान (Science)": "pyq/vdo/vdo-science.json",
-    "राजस्थान करंट अफेयर": "pyq/vdo/vdo-current.json"
+    "सामान्य विज्ञान (Science)": "pyq/vdo/vdo-science.json"
   },
   "राजस्थान पुलिस कांस्टेबल": {
-    "मानसिक योग्यता (Reasoning)": "pyq/police/police-reasoning.json",
+    "मानसिक योग्यता व गणित": "pyq/police/police-reasoning-maths.json",
     "कंप्यूटर सामान्य ज्ञान": "pyq/police/police-computer.json",
     "राजस्थान इतिहास": "pyq/police/police-raj-history.json",
     "राजस्थान कला व संस्कृति": "pyq/police/police-raj-art-culture.json",
@@ -1550,7 +1565,7 @@ var PYQ_SOURCES = {
     "भारतीय संविधान व राजस्थान पॉलिटी": "pyq/police/police-polity.json",
     "भारत का इतिहास व भूगोल": "pyq/police/police-india-gk.json",
     "सामान्य विज्ञान (Science)": "pyq/police/police-science.json",
-    "राजस्थान करंट अफेयर": "pyq/police/police-current.json"
+    "महिला व बाल अपराध / कानून": "pyq/police/police-law-women-child.json"
   },
   "राजस्थान LDC": {
     "हिन्दी व्याकरण": "pyq/ldc/ldc-hindi.json",
@@ -1558,8 +1573,7 @@ var PYQ_SOURCES = {
     "गणित (Maths)": "pyq/ldc/ldc-maths.json",
     "दैनिक विज्ञान (Science)": "pyq/ldc/ldc-science.json",
     "राजस्थान इतिहास व कला-संस्कृति": "pyq/ldc/ldc-raj-hist-art.json",
-    "राजस्थान भूगोल": "pyq/ldc/ldc-raj-geography.json",
-    "राजस्थान करंट अफेयर": "pyq/ldc/ldc-current.json"
+    "राजस्थान भूगोल": "pyq/ldc/ldc-raj-geography.json"
   },
   "PTET": {
     "मानसिक योग्यता (Reasoning)": "pyq/ptet/ptet-reasoning.json",
@@ -1569,8 +1583,7 @@ var PYQ_SOURCES = {
     "भारत का इतिहास व भूगोल": "pyq/ptet/ptet-india-gk.json",
     "सामान्य विज्ञान (Science)": "pyq/ptet/ptet-science.json",
     "हिन्दी व्याकरण": "pyq/ptet/ptet-hindi.json",
-    "General English": "pyq/ptet/ptet-english.json",
-    "राजस्थान करंट अफेयर": "pyq/ptet/ptet-current.json"
+    "General English": "pyq/ptet/ptet-english.json"
   },
   "4th Grade": {
     "हिन्दी व्याकरण": "pyq/4th-grade/4th-grade-hindi.json",
@@ -1579,207 +1592,58 @@ var PYQ_SOURCES = {
     "राजस्थान इतिहास व कला-संस्कृति": "pyq/4th-grade/4th-grade-raj-hist-art.json",
     "राजस्थान भूगोल": "pyq/4th-grade/4th-grade-raj-geography.json",
     "भारतीय संविधान व राजस्थान पॉलिटी": "pyq/4th-grade/4th-grade-polity.json",
-    "सामान्य विज्ञान (Science)": "pyq/4th-grade/4th-grade-science.json",
-    "राजस्थान करंट अफेयर": "pyq/4th-grade/4th-grade-current.json"
+    "सामान्य विज्ञान (Science)": "pyq/4th-grade/4th-grade-science.json"
   }
 };
 var pyqCache = {};
-var pyqAvailCache = {}; // path -> true | false (live auto-detection cache)
+var pyqAvailCache = {};
 var pyqPendingChecks = {};
 
-/* ================================================================
-   EXAM-WISE REAL SYLLABUS MAPPING (Exact Worker EXAM_LEVEL_GUIDE IDs)
-   ================================================================ */
+/* EXAM-WISE REAL SYLLABUS MAPPING */
 var EXAMS = [
   {
-    id: "REET Level 1",
-    label: "REET Level 1",
-    sub: "कक्षा 1 से 5",
-    ico: "👩‍🏫",
-    subjects: [
-      "बाल विकास एवं शिक्षाशास्त्र (CDP)",
-      "हिन्दी व्याकरण",
-      "General English",
-      "संस्कृत व्याकरण",
-      "गणित (Maths)",
-      "पर्यावरण अध्ययन (EVS)"
-    ]
+    id: "REET Level 1", label: "REET Level 1", sub: "कक्षा 1 से 5", ico: "👩‍🏫",
+    subjects: ["बाल विकास एवं शिक्षाशास्त्र (CDP)", "हिन्दी व्याकरण", "General English", "संस्कृत व्याकरण", "गणित (Maths)", "पर्यावरण अध्ययन (EVS)"]
   },
   {
-    id: "REET Level 2",
-    label: "REET Level 2",
-    sub: "कक्षा 6 से 8",
-    ico: "🎓",
-    subjects: [
-      "बाल विकास एवं शिक्षाशास्त्र (CDP)",
-      "हिन्दी व्याकरण",
-      "General English",
-      "संस्कृत व्याकरण",
-      "सामाजिक अध्ययन (SST)",
-      "राजस्थान इतिहास व कला-संस्कृति",
-      "गणित (Maths)",
-      "सामान्य विज्ञान (Science)"
-    ]
+    id: "REET Level 2", label: "REET Level 2", sub: "कक्षा 6 से 8", ico: "🎓",
+    subjects: ["बाल विकास एवं शिक्षाशास्त्र (CDP)", "हिन्दी व्याकरण", "General English", "संस्कृत व्याकरण", "सामाजिक अध्ययन (SST)", "राजस्थान इतिहास व कला-संस्कृति", "गणित (Maths)", "सामान्य विज्ञान (Science)"]
   },
   {
-    id: "BSTC",
-    label: "BSTC (Pre D.El.Ed)",
-    sub: "प्रवेश परीक्षा",
-    ico: "📘",
-    subjects: [
-      "मानसिक योग्यता (Reasoning)",
-      "शिक्षण अभिरुचि",
-      "राजस्थान इतिहास",
-      "राजस्थान कला व संस्कृति",
-      "राजस्थान भूगोल",
-      "राजस्थान पॉलिटी व करंट अफेयर",
-      "हिन्दी व्याकरण",
-      "General English",
-      "संस्कृत व्याकरण"
-    ]
+    id: "BSTC", label: "BSTC (Pre D.El.Ed)", sub: "प्रवेश परीक्षा", ico: "📘",
+    subjects: ["मानसिक योग्यता (Reasoning)", "शिक्षण अभिरुचि", "राजस्थान इतिहास", "राजस्थान कला व संस्कृति", "राजस्थान भूगोल", "राजस्थान पॉलिटी", "हिन्दी व्याकरण", "General English", "संस्कृत व्याकरण"]
   },
   {
-    id: "CET 12+ Level",
-    label: "CET (12+ Level)",
-    sub: "सीनियर सेकेंडरी",
-    ico: "📋",
-    subjects: [
-      "राजस्थान इतिहास",
-      "राजस्थान कला व संस्कृति",
-      "राजस्थान भूगोल",
-      "भारतीय संविधान व राजस्थान पॉलिटी",
-      "दैनिक विज्ञान (Science)",
-      "हिन्दी व्याकरण",
-      "General English",
-      "कंप्यूटर सामान्य ज्ञान",
-      "गणित (Maths)",
-      "मानसिक योग्यता (Reasoning)",
-      "राजस्थान करंट अफेयर"
-    ]
+    id: "CET 12+ Level", label: "CET (12+ Level)", sub: "सीनियर सेकेंडरी", ico: "📋",
+    subjects: ["राजस्थान इतिहास", "राजस्थान कला व संस्कृति", "राजस्थान भूगोल", "भारतीय संविधान व राजस्थान पॉलिटी", "दैनिक विज्ञान (Science)", "हिन्दी व्याकरण", "General English", "कंप्यूटर सामान्य ज्ञान", "गणित (Maths)", "मानसिक योग्यता (Reasoning)"]
   },
   {
-    id: "CET Graduation Level",
-    label: "CET (Graduation)",
-    sub: "स्नातक स्तर",
-    ico: "🏛️",
-    subjects: [
-      "राजस्थान इतिहास",
-      "राजस्थान कला व संस्कृति",
-      "राजस्थान भूगोल",
-      "भारत का इतिहास व भूगोल",
-      "भारतीय संविधान व राजस्थान पॉलिटी",
-      "सामान्य विज्ञान (Science)",
-      "हिन्दी व्याकरण",
-      "General English",
-      "कंप्यूटर सामान्य ज्ञान",
-      "गणित (Maths)",
-      "मानसिक योग्यता (Reasoning)",
-      "राजस्थान करंट अफेयर"
-    ]
+    id: "CET Graduation Level", label: "CET (Graduation)", sub: "स्नातक स्तर", ico: "🏛️",
+    subjects: ["राजस्थान इतिहास", "राजस्थान कला व संस्कृति", "राजस्थान भूगोल", "भारत का इतिहास व भूगोल", "भारतीय संविधान व राजस्थान पॉलिटी", "सामान्य विज्ञान (Science)", "हिन्दी व्याकरण", "General English", "कंप्यूटर सामान्य ज्ञान", "गणित (Maths)", "मानसिक योग्यता (Reasoning)"]
   },
   {
-    id: "राजस्थान पटवारी",
-    label: "राजस्थान पटवारी",
-    sub: "RSSB पटवार",
-    ico: "🗺️",
-    subjects: [
-      "राजस्थान इतिहास",
-      "राजस्थान कला व संस्कृति",
-      "राजस्थान भूगोल",
-      "भारत का इतिहास व भूगोल",
-      "भारतीय संविधान व राजस्थान पॉलिटी",
-      "सामान्य विज्ञान (Science)",
-      "हिन्दी व्याकरण",
-      "General English",
-      "कंप्यूटर सामान्य ज्ञान",
-      "गणित (Maths)",
-      "मानसिक योग्यता (Reasoning)",
-      "राजस्थान करंट अफेयर"
-    ]
+    id: "राजस्थान पटवारी", label: "राजस्थान पटवारी", sub: "RSSB पटवार", ico: "🗺️",
+    subjects: ["राजस्थान इतिहास", "राजस्थान कला व संस्कृति", "राजस्थान भूगोल", "भारत का इतिहास व भूगोल", "भारतीय संविधान व राजस्थान पॉलिटी", "सामान्य विज्ञान (Science)", "हिन्दी व्याकरण", "General English", "कंप्यूटर सामान्य ज्ञान", "गणित (Maths)", "मानसिक योग्यता (Reasoning)"]
   },
   {
-    id: "VDO",
-    label: "VDO (ग्राम विकास)",
-    sub: "RSSB स्नातक",
-    ico: "🏡",
-    subjects: [
-      "राजस्थान इतिहास",
-      "राजस्थान कला व संस्कृति",
-      "राजस्थान भूगोल",
-      "भारतीय संविधान व राजस्थान पॉलिटी",
-      "हिन्दी व्याकरण",
-      "General English",
-      "गणित (Maths)",
-      "मानसिक योग्यता (Reasoning)",
-      "कंप्यूटर सामान्य ज्ञान",
-      "सामान्य विज्ञान (Science)",
-      "राजस्थान करंट अफेयर"
-    ]
+    id: "VDO", label: "VDO (ग्राम विकास)", sub: "RSSB स्नातक", ico: "🏡",
+    subjects: ["राजस्थान इतिहास", "राजस्थान कला व संस्कृति", "राजस्थान भूगोल", "भारतीय संविधान व राजस्थान पॉलिटी", "हिन्दी व्याकरण", "General English", "गणित (Maths)", "मानसिक योग्यता (Reasoning)", "कंप्यूटर सामान्य ज्ञान", "सामान्य विज्ञान (Science)"]
   },
   {
-    id: "राजस्थान पुलिस कांस्टेबल",
-    label: "राजस्थान पुलिस",
-    sub: "कांस्टेबल भर्ती",
-    ico: "👮",
-    subjects: [
-      "मानसिक योग्यता (Reasoning)",
-      "कंप्यूटर सामान्य ज्ञान",
-      "राजस्थान इतिहास",
-      "राजस्थान कला व संस्कृति",
-      "राजस्थान भूगोल",
-      "भारतीय संविधान व राजस्थान पॉलिटी",
-      "भारत का इतिहास व भूगोल",
-      "सामान्य विज्ञान (Science)",
-      "राजस्थान करंट अफेयर"
-    ]
+    id: "राजस्थान पुलिस कांस्टेबल", label: "राजस्थान पुलिस", sub: "कांस्टेबल भर्ती", ico: "👮",
+    subjects: ["मानसिक योग्यता व गणित", "कंप्यूटर सामान्य ज्ञान", "राजस्थान इतिहास", "राजस्थान कला व संस्कृति", "राजस्थान भूगोल", "भारतीय संविधान व राजस्थान पॉलिटी", "भारत का इतिहास व भूगोल", "सामान्य विज्ञान (Science)", "महिला व बाल अपराध / कानून"]
   },
   {
-    id: "राजस्थान LDC",
-    label: "राजस्थान LDC",
-    sub: "लिपिक ग्रेड-II",
-    ico: "⌨️",
-    subjects: [
-      "हिन्दी व्याकरण",
-      "General English",
-      "गणित (Maths)",
-      "दैनिक विज्ञान (Science)",
-      "राजस्थान इतिहास व कला-संस्कृति",
-      "राजस्थान भूगोल",
-      "राजस्थान करंट अफेयर"
-    ]
+    id: "राजस्थान LDC", label: "राजस्थान LDC", sub: "लिपिक ग्रेड-II", ico: "⌨️",
+    subjects: ["हिन्दी व्याकरण", "General English", "गणित (Maths)", "दैनिक विज्ञान (Science)", "राजस्थान इतिहास व कला-संस्कृति", "राजस्थान भूगोल"]
   },
   {
-    id: "PTET",
-    label: "PTET (B.Ed)",
-    sub: "प्रवेश परीक्षा",
-    ico: "🎯",
-    subjects: [
-      "मानसिक योग्यता (Reasoning)",
-      "शिक्षण अभिरुचि",
-      "राजस्थान इतिहास व कला-संस्कृति",
-      "राजस्थान भूगोल",
-      "भारत का इतिहास व भूगोल",
-      "सामान्य विज्ञान (Science)",
-      "हिन्दी व्याकरण",
-      "General English",
-      "राजस्थान करंट अफेयर"
-    ]
+    id: "PTET", label: "PTET (B.Ed)", sub: "प्रवेश परीक्षा", ico: "🎯",
+    subjects: ["मानसिक योग्यता (Reasoning)", "शिक्षण अभिरुचि", "राजस्थान इतिहास व कला-संस्कृति", "राजस्थान भूगोल", "भारत का इतिहास व भूगोल", "सामान्य विज्ञान (Science)", "हिन्दी व्याकरण", "General English"]
   },
   {
-    id: "4th Grade",
-    label: "4th Grade",
-    sub: "चतुर्थ श्रेणी",
-    ico: "📝",
-    subjects: [
-      "हिन्दी व्याकरण",
-      "General English",
-      "गणित (Maths)",
-      "राजस्थान इतिहास व कला-संस्कृति",
-      "राजस्थान भूगोल",
-      "भारतीय संविधान व राजस्थान पॉलिटी",
-      "सामान्य विज्ञान (Science)",
-      "राजस्थान करंट अफेयर"
-    ]
+    id: "4th Grade", label: "4th Grade", sub: "चतुर्थ श्रेणी", ico: "📝",
+    subjects: ["हिन्दी व्याकरण", "General English", "गणित (Maths)", "राजस्थान इतिहास व कला-संस्कृति", "राजस्थान भूगोल", "भारतीय संविधान व राजस्थान पॉलिटी", "सामान्य विज्ञान (Science)"]
   }
 ];
 
@@ -1795,15 +1659,16 @@ var SUBJECT_ICONS = {
   "राजस्थान कला व संस्कृति": "🎨",
   "राजस्थान इतिहास व कला-संस्कृति": "🏰",
   "राजस्थान भूगोल": "⛰️",
-  "राजस्थान पॉलिटी व करंट अफेयर": "⚖️",
+  "राजस्थान पॉलिटी": "⚖️",
   "भारतीय संविधान व राजस्थान पॉलिटी": "⚖️",
   "भारत का इतिहास व भूगोल": "🇮🇳",
   "मानसिक योग्यता (Reasoning)": "🧩",
+  "मानसिक योग्यता व गणित": "🧩",
   "शिक्षण अभिरुचि": "👨‍🏫",
   "कंप्यूटर सामान्य ज्ञान": "💻",
   "सामान्य विज्ञान (Science)": "🔬",
   "दैनिक विज्ञान (Science)": "🧪",
-  "राजस्थान करंट अफेयर": "📰"
+  "महिला व बाल अपराध / कानून": "🛡️"
 };
 
 var TOPIC_SUGGESTIONS = {
@@ -1818,15 +1683,16 @@ var TOPIC_SUGGESTIONS = {
   "राजस्थान कला व संस्कृति": ["लोकदेवता व लोकदेवियाँ", "प्रमुख दुर्ग", "मेले व त्योहार", "लोकनृत्य व लोकगीत", "चित्रकला", "हस्तकला व आभूषण"],
   "राजस्थान इतिहास व कला-संस्कृति": ["सभ्यताएँ व राजवंश", "1857 की क्रांति", "लोकदेवता व संत", "प्रमुख दुर्ग व महल", "मेले व त्योहार", "चित्रकला व लोकनृत्य"],
   "राजस्थान भूगोल": ["भौतिक प्रदेश", "नदियाँ व झीलें", "जलवायु व मानसून", "मृदा व वनस्पति", "खनिज संसाधन", "अभयारण्य व राष्ट्रीय उद्यान"],
-  "राजस्थान पॉलिटी व करंट अफेयर": ["राज्यपाल व मुख्यमंत्री", "विधानसभा", "पंचायती राज", "प्रमुख योजनाएँ", "खेल व पुरस्कार", "नवीनतम नियुक्तियाँ"],
+  "राजस्थान पॉलिटी": ["राज्यपाल व मुख्यमंत्री", "विधानसभा", "पंचायती राज", "मानवाधिकार व लोकायुक्त", "निर्वाचन आयोग"],
   "भारतीय संविधान व राजस्थान पॉलिटी": ["मौलिक अधिकार", "अनुच्छेद 1–395", "राष्ट्रपति व संसद", "राज्यपाल व मुख्यमंत्री", "पंचायती राज", "विधानसभा"],
   "भारत का इतिहास व भूगोल": ["सिंधु सभ्यता व वैदिक काल", "1857 व राष्ट्रीय आंदोलन", "हिमालय व नदियाँ", "जलवायु व मानसून", "राष्ट्रीय उद्यान", "खनिज व उद्योग"],
   "मानसिक योग्यता (Reasoning)": ["कोडिंग-डिकोडिंग", "नंबर सीरीज़", "रक्त संबंध", "दिशा ज्ञान", "कैलेंडर व घड़ी", "कथन व निष्कर्ष"],
+  "मानसिक योग्यता व गणित": ["संख्या श्रृंखला", "कोडिंग-डिकोडिंग", "रक्त संबंध", "दिशा परीक्षण", "प्रतिशत", "अनुपात व समानुपात", "लाभ-हानि", "औसत"],
   "शिक्षण अभिरुचि": ["शिक्षण अधिगम", "नेतृत्व गुण", "सामाजिक परिपक्वता", "संप्रेषण", "सृजनात्मकता", "व्यावसायिक प्रतिबद्धता"],
   "कंप्यूटर सामान्य ज्ञान": ["Input-Output Devices", "MS Word", "MS Excel", "इंटरनेट व नेटवर्किंग", "साइबर सुरक्षा", "Shortcut Keys"],
   "सामान्य विज्ञान (Science)": ["मानव शरीर व रोग", "विटामिन व पोषण", "अम्ल, क्षार व लवण", "प्रकाश व ध्वनि", "विद्युत व चुंबकत्व", "कोशिका व आनुवंशिकी"],
   "दैनिक विज्ञान (Science)": ["मानव रोग व पोषण", "भौतिक व रासायनिक परिवर्तन", "धातु व अधातु", "प्रकाश व लेंस", "विद्युत धारा", "पर्यावरण व पारिस्थितिकी"],
-  "राजस्थान करंट अफेयर": ["प्रमुख सरकारी योजनाएँ", "खेल व पुरस्कार", "नियुक्तियाँ व व्यक्तित्व", "राजस्थान बजट", "नवीनतम अभियान"]
+  "महिला व बाल अपराध / कानून": ["POCSO अधिनियम, 2012", "घरेलू हिंसा अधिनियम, 2005", "दहेज प्रतिषेध अधिनियम, 1961", "बाल विवाह निषेध अधिनियम, 2006", "किशोर न्याय अधिनियम, 2015", "POSH अधिनियम, 2013", "IPC की प्रमुख धाराएँ"]
 };
 
 var HISTORY_KEY = "lc_ai_test_history_v1";
@@ -1906,6 +1772,45 @@ function getPyqCandidates(primaryPath){
   return list;
 }
 
+/* मोड बदलने पर प्रश्न संख्या बटन (5/10/15, 20/35/50, 25/40/60) अपने-आप बदलें */
+function syncCountButtons(){
+  var group = document.querySelector('[data-group="count"]');
+  if(!group) return;
+  var opts = MODE_LIMITS[state.mode] || MODE_LIMITS.ai;
+  var allowed = opts.map(function(o){ return o.val; });
+
+  if(allowed.indexOf(state.count) === -1){
+    state.count = opts[opts.length - 1].val; // डिफ़ॉल्ट सबसे उपयुक्त/बड़ा विकल्प
+  }
+
+  group.innerHTML = "";
+  opts.forEach(function(o){
+    var b = el("button", "cnt-btn");
+    b.type = "button";
+    b.setAttribute("data-val", String(o.val));
+    b.setAttribute("aria-pressed", o.val === state.count ? "true" : "false");
+    b.appendChild(el("b", "", String(o.val)));
+    b.appendChild(el("span", "", o.label));
+    group.appendChild(b);
+  });
+
+  // समय dropdown को भी सिंक रखें
+  var tSel = $("selTime");
+  if(tSel && tSel.value !== "0"){
+    var targetVal = String(state.count);
+    var exists = Array.from(tSel.options).some(function(op){ return op.value === targetVal; });
+    if(!exists && state.count >= 20){
+      var dynOpt = document.createElement("option");
+      dynOpt.value = targetVal;
+      dynOpt.textContent = targetVal + " मिनट";
+      tSel.insertBefore(dynOpt, tSel.lastElementChild);
+    }
+    if(Array.from(tSel.options).some(function(op){ return op.value === targetVal; })){
+      tSel.value = targetVal;
+    }
+  }
+}
+
 async function checkPyqAvailability(examId, subject){
   var primaryPath = getPyqPath(examId, subject);
   if(!primaryPath) return false;
@@ -1918,16 +1823,10 @@ async function checkPyqAvailability(examId, subject){
     for(var i = 0; i < candidates.length; i++){
       try{
         var res = await fetch(candidates[i], { method: "HEAD", cache: "no-cache" });
-        if(res.ok){
-          pyqAvailCache[primaryPath] = true;
-          return true;
-        }
+        if(res.ok){ pyqAvailCache[primaryPath] = true; return true; }
         if(res.status === 405){
           var getRes = await fetch(candidates[i], { cache: "no-cache" });
-          if(getRes.ok){
-            pyqAvailCache[primaryPath] = true;
-            return true;
-          }
+          if(getRes.ok){ pyqAvailCache[primaryPath] = true; return true; }
         }
       }catch(e){}
     }
@@ -1974,7 +1873,6 @@ function filterPyqByTopic(list, topic){
     return itTopic === tp || itTopic.indexOf(tp) !== -1 || tp.indexOf(itTopic) !== -1;
   });
   if(exact.length) return exact;
-  // Agar custom keyword dala ho to question/explanation me bhi search karega
   var words = tp.split(" ").filter(function(w){ return w.length > 1; });
   return list.filter(function(item){
     var hay = normSearchText((item.topic || "") + " " + (item.q || "") + " " + (item.exp || ""));
@@ -1986,11 +1884,14 @@ function applyModeBadge(avail){
   var badge = $("pyqStatusBadge");
   var infoTxt = $("infoStripText");
   var btnStart = $("btnStart");
+  var hasTopic = Boolean($("inpTopic").value.trim());
 
   if(avail === true){
     badge.className = "mode-status ready";
     if(state.mode === "pyq"){
-      badge.textContent = "✅ असली PYQ उपलब्ध — बिना देरी के सीधे पुराने पेपर से टेस्ट";
+      badge.textContent = hasTopic
+        ? "✅ असली PYQ उपलब्ध — इस खास टॉपिक के सभी अधिकतम प्रश्न आएँगे"
+        : "✅ असली PYQ उपलब्ध — सीधे पुराने पेपर से टेस्ट";
     } else if(state.mode === "hybrid"){
       badge.textContent = "⚡ असली PYQ + नए प्रश्न (मिक्स मोड) सक्रिय";
     } else {
@@ -2006,17 +1907,19 @@ function applyModeBadge(avail){
     } else if(state.mode === "hybrid"){
       badge.textContent = "✨ इस विषय के PYQ जल्द जुड़ेंगे — अभी सभी प्रश्न नए बनेंगे";
     } else {
-      badge.textContent = "✨ नए प्रश्न मोड सक्रिय (असली PYQ अपलोड होते ही अपने आप जुड़ जाएँगे)";
+      badge.textContent = "✨ नए प्रश्न मोड सक्रिय (अधिकतम 15 प्रश्न · सख़्त गुणवत्ता जाँच चालू)";
     }
   }
 
   if(infoTxt){
     if(state.mode === "pyq"){
-      infoTxt.textContent = "इस मोड में विगत परीक्षाओं के असली PYQ प्रश्न और उनकी व्याख्या सीधे आपकी लाइब्रेरी से 1 सेकंड में लोड होती है।";
+      infoTxt.textContent = hasTopic
+        ? "खास टॉपिक चुनने पर इस विषय की PYQ फ़ाइल में उस टॉपिक के जितने भी अधिकतम प्रश्न हैं, सभी शामिल होंगे।"
+        : "इस मोड में विगत परीक्षाओं के असली PYQ प्रश्न और उनकी व्याख्या सीधे आपकी लाइब्रेरी से लोड होती है।";
     } else if(state.mode === "hybrid"){
-      infoTxt.textContent = "मिक्स मोड में पहले असली PYQ लिए जाते हैं और शेष नए प्रश्न बिना दोहराव के जोड़े जाते हैं।";
+      infoTxt.textContent = "मिक्स मोड में पहले असली PYQ लिए जाते हैं और शेष नए प्रश्न बिना दोहराव व सख़्त जाँच के साथ जोड़े जाते हैं।";
     } else {
-      infoTxt.textContent = "ये नवीनतम प्रश्न आपके अभ्यास के लिए बनाए जाते हैं। असली पुराने पेपर के लिए ऊपर 'असली PYQ' मोड चुनें।";
+      infoTxt.textContent = "AI मोड में 5, 10 या 15 प्रश्न ही बनते हैं और ग़लत/अधूरे प्रश्नों को अपने-आप फ़िल्टर किया जाता है।";
     }
   }
 
@@ -2032,20 +1935,10 @@ function updateModeUI(){
   var subj = state.subject;
   var primaryPath = getPyqPath(examId, subj);
 
-  if(!primaryPath){
-    applyModeBadge(false);
-    return;
-  }
-  if(pyqCache[primaryPath] || pyqAvailCache[primaryPath] === true){
-    applyModeBadge(true);
-    return;
-  }
-  if(pyqAvailCache[primaryPath] === false){
-    applyModeBadge(false);
-    return;
-  }
+  if(!primaryPath){ applyModeBadge(false); return; }
+  if(pyqCache[primaryPath] || pyqAvailCache[primaryPath] === true){ applyModeBadge(true); return; }
+  if(pyqAvailCache[primaryPath] === false){ applyModeBadge(false); return; }
 
-  // Live check on GitHub Pages (zero code edits needed when new JSON is uploaded!)
   applyModeBadge(null);
   checkPyqAvailability(examId, subj).then(function(isAvail){
     if(state.exam === examId && state.subject === subj){
@@ -2071,10 +1964,10 @@ function extractOptions(raw){
   return [];
 }
 
-function parseAnswerIndex(q, options){
+function parseAnswerIndexStrict(q, options){
   var rawAns = q.ans !== undefined ? q.ans : (q.answer !== undefined ? q.answer : q.correct);
-  if(typeof rawAns === "number" && !isNaN(rawAns) && rawAns >= 0 && rawAns <= 3){
-    return Math.floor(rawAns);
+  if(typeof rawAns === "number" && !isNaN(rawAns) && Number.isInteger(rawAns) && rawAns >= 0 && rawAns <= 3){
+    return rawAns;
   }
   var s = String(rawAns == null ? "" : rawAns).trim();
   if(/^[0-3]$/.test(s)) return parseInt(s, 10);
@@ -2085,7 +1978,7 @@ function parseAnswerIndex(q, options){
   }
   var optIdx = options.indexOf(s);
   if(optIdx !== -1) return optIdx;
-  return 0;
+  return -1; // अमान्य उत्तर होने पर प्रश्न को हटा दिया जाएगा (गलत 0 डिफ़ॉल्ट नहीं!)
 }
 
 function cleanExplanation(raw){
@@ -2095,7 +1988,6 @@ function cleanExplanation(raw){
     .trim();
 }
 
-/* Helper to cleanly replay kinetic CSS animation on any element */
 function replayAnimClass(node, cls){
   if(!node) return;
   node.classList.remove(cls);
@@ -2103,7 +1995,7 @@ function replayAnimClass(node, cls){
   node.classList.add(cls);
 }
 
-/* Exam Picker Liquid Glass Sheet */
+/* Exam & Subject Pickers */
 function openExamSheet(){
   closeSubjectSheet();
   var sheet = $("examSheet");
@@ -2128,7 +2020,6 @@ $("btnOpenExamPicker").addEventListener("click", openExamSheet);
 $("btnCloseExamSheet").addEventListener("click", closeExamSheet);
 $("examBackdrop").addEventListener("click", closeExamSheet);
 
-/* Subject Picker Liquid Glass Sheet */
 function openSubjectSheet(){
   closeExamSheet();
   var sheet = $("subjectSheet");
@@ -2203,7 +2094,6 @@ function renderExamGrid(){
   });
 }
 
-/* Render Step 2: Only Selected Exam's Real Subjects (inside Subject Popup Sheet) */
 function renderSubjectGrid(){
   var ex = getExamObj(state.exam);
   var grid = $("subjectGrid");
@@ -2241,14 +2131,14 @@ function updateDockSummary(){
   var ex = getExamObj(state.exam);
   var tp = $("inpTopic").value.trim();
   var modeLabel = state.mode === "pyq" ? "📜 PYQ" : (state.mode === "hybrid" ? "⚡ मिक्स" : "✨ नए प्रश्न");
+  var countTxt = (state.mode === "pyq" && tp) ? "सभी उपलब्ध प्रश्न" : (state.count + " प्रश्न");
   var box = $("dockSummary");
   box.innerHTML = "";
   box.appendChild(el("b", "", modeLabel + " · " + ex.label));
-  box.appendChild(document.createTextNode(" · " + state.subject + (tp ? " (" + tp + ")" : "") + " · " + state.count + " प्रश्न"));
+  box.appendChild(document.createTextNode(" · " + state.subject + (tp ? " (" + tp + ")" : "") + " · " + countTxt));
   updateModeUI();
 }
 
-/* Topic suggestions */
 function syncTopicClear(){
   $("btnTopicClear").hidden = !$("inpTopic").value.trim();
 }
@@ -2288,7 +2178,6 @@ $("btnTopicClear").addEventListener("click", function(){
   $("inpTopic").focus();
 });
 
-/* Palette sheet controls */
 function openPaletteSheet(){
   $("paletteSheet").classList.add("open");
   $("sheetBackdrop").classList.add("show");
@@ -2340,9 +2229,11 @@ document.querySelectorAll("[data-group]").forEach(function(group){
     btn.setAttribute("aria-pressed", "true");
     var val = btn.getAttribute("data-val");
     if(gName === "count"){
-      state.count = Math.min(15, Math.max(5, parseInt(val, 10) || 15));
+      var parsed = parseInt(val, 10) || 15;
+      var maxCap = state.mode === "ai" ? 15 : (state.mode === "pyq" ? 50 : 60);
+      state.count = Math.min(maxCap, Math.max(5, parsed));
       var tSel = $("selTime");
-      if(tSel.value !== "0"){
+      if(tSel && tSel.value !== "0"){
         var matchOpt = Array.from(tSel.options).find(function(o){ return o.value === String(state.count); });
         if(matchOpt) tSel.value = matchOpt.value;
       }
@@ -2353,6 +2244,7 @@ document.querySelectorAll("[data-group]").forEach(function(group){
       state.difficulty = val;
     } else if(gName === "mode"){
       state.mode = val;
+      syncCountButtons();
       updateDockSummary();
     }
   });
@@ -2410,14 +2302,19 @@ function stopLoadingTimers(){
   clearInterval(state.loadingSecId);
 }
 
+/* AI प्रश्न अनुरोध: सख़्त गुणवत्ता निर्देशों के साथ */
 async function fetchAiQuestions(config, signal){
   if(!WORKER_URL || WORKER_URL.indexOf("YOUR-SUBDOMAIN") !== -1){
     throw new Error("अभी WORKER_URL सेट नहीं हुआ है। कृपया अपना असली Cloudflare Worker URL जोड़ें।");
   }
+  var safePayload = Object.assign({}, config, {
+    qualityCheck: true,
+    strictRules: "Only verified standalone factual MCQs with exactly 4 distinct options. Decide correct answer inside explanation first, then match ans index (0-3) accurately. Never generate ambiguous, outdated current affairs, image-based, or unverified section-number questions."
+  });
   var res = await fetch(WORKER_URL.replace(/\/+$/, ""), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(config),
+    body: JSON.stringify(safePayload),
     signal: signal
   });
 
@@ -2437,15 +2334,6 @@ async function fetchAiQuestions(config, signal){
   );
   if(!rawList || !rawList.length){
     throw new Error("AI से प्रश्न सही फ़ॉर्मैट में नहीं मिले। कृपया दोबारा प्रयास करें।");
-  }
-
-  if(data.provider && window.console && console.info){
-    console.info(
-      "AI Provider:",
-      data.provider,
-      data.model ? "(" + data.model + ")" : "",
-      data.geminiReason ? "| Fallback reason: " + data.geminiReason : ""
-    );
   }
   return { data: data, list: rawList };
 }
@@ -2471,14 +2359,15 @@ async function generateAndStart(config){
   state.inTest = false;
   state.lastConfig = config;
   var modeTag = mode === "pyq" ? "📜 PYQ · " : (mode === "hybrid" ? "⚡ मिक्स · " : "");
-  $("loadingMeta").textContent = modeTag + config.exam + " · " + config.subject + (config.topic ? " (" + config.topic + ")" : "") + " · " + config.count + " प्रश्न";
+  var countDisplay = (mode === "pyq" && config.topic) ? "सभी उपलब्ध" : (config.count + " प्रश्न");
+  $("loadingMeta").textContent = modeTag + config.exam + " · " + config.subject + (config.topic ? " (" + config.topic + ")" : "") + " · " + countDisplay;
   showView("loading");
 
   var steps = mode === "pyq"
     ? ["असली PYQ लाइब्रेरी लोड हो रही है...", "आपका टेस्ट पेपर तैयार हो रहा है..."]
     : [
         "परीक्षा के स्तर अनुसार प्रश्न बन रहे हैं...",
-        "4 विकल्प और सही उत्तर तैयार हो रहे हैं...",
+        "4 विकल्प और सही उत्तर की जाँच हो रही है...",
         "हर प्रश्न की व्याख्या जोड़ी जा रही है...",
         "बस कुछ ही सेकंड में टेस्ट खुल जाएगा..."
       ];
@@ -2496,37 +2385,36 @@ async function generateAndStart(config){
   }, 1000);
 
   var controller = new AbortController();
-  var timeoutId = setTimeout(function(){ controller.abort(); }, 40000);
+  var timeoutId = setTimeout(function(){ controller.abort(); }, 45000);
 
   try{
-    // 1. ONLY PYQ MODE (Instant load from GitHub JSON)
+    // 1. ONLY PYQ MODE (खास टॉपिक चुना हो तो उस टॉपिक के सभी अधिकतम प्रश्न!)
     if(mode === "pyq"){
-      var allPyq;
-      try{
-        allPyq = await fetchPyqQuestions(config.exam, config.subject);
-      }catch(pyqLoadErr){
-        throw new Error("इस विषय के असली PYQ अभी अपलोड नहीं हुए हैं। तब तक '🤖 नए प्रश्न' मोड से अभ्यास करें।");
-      }
+      var allPyq = await fetchPyqQuestions(config.exam, config.subject);
       var filtered = filterPyqByTopic(allPyq || [], config.topic);
       if(!filtered.length){
-        throw new Error("चुने गए टॉपिक '" + config.topic + "' के PYQ इस फाइल में नहीं मिले। कृपया टॉपिक खाली छोड़ें या नीचे दिए चिप्स में से चुनें।");
+        throw new Error("चुने गए टॉपिक '" + config.topic + "' के PYQ इस फ़ाइल में नहीं मिले। कृपया टॉपिक खाली छोड़ें या नीचे दिए चिप्स में से चुनें।");
       }
-      var pickedPyq = shuffleArray(filtered).slice(0, config.count);
+      var pickedPyq = config.topic
+        ? shuffleArray(filtered) // टॉपिक चुनने पर अधिकतम सभी उपलब्ध प्रश्न
+        : shuffleArray(filtered).slice(0, config.count);
+
       stopLoadingTimers();
       beginTest({
-        testTitle: "📜 PYQ: " + config.exam + " — " + config.subject,
+        testTitle: "📜 PYQ: " + config.exam + " — " + config.subject + (config.topic ? " (" + config.topic + ")" : ""),
         questions: pickedPyq
       }, config);
       return;
     }
 
-    // 2. HYBRID MODE (Real PYQ + AI remaining questions without duplicates)
+    // 2. HYBRID MODE (Real PYQ + AI remaining up to 15 max AI call for quota safety)
     if(mode === "hybrid" && hasPyq){
       var hybridPyq = [];
       try{
         var pyqPool = await fetchPyqQuestions(config.exam, config.subject);
         var pyqMatches = filterPyqByTopic(pyqPool || [], config.topic);
-        var wantPyq = Math.min(Math.ceil(config.count / 2), pyqMatches.length);
+        // मिक्स मोड में ज़्यादा से ज़्यादा PYQ उठाएँगे ताकि AI पर लोड कम पड़े
+        var wantPyq = Math.min(Math.max(config.count - 15, Math.ceil(config.count * 0.65)), pyqMatches.length);
         hybridPyq = shuffleArray(pyqMatches).slice(0, wantPyq);
       }catch(pyqErr){
         hybridPyq = [];
@@ -2537,15 +2425,15 @@ async function generateAndStart(config){
         stopLoadingTimers();
         beginTest({
           testTitle: "⚡ मिक्स: " + config.exam + " — " + config.subject,
-          questions: hybridPyq
+          questions: hybridPyq.slice(0, config.count)
         }, config);
         return;
       }
 
-      var aiCfg = Object.assign({}, config, { count: remaining });
+      var aiCap = Math.min(15, remaining);
+      var aiCfg = Object.assign({}, config, { count: aiCap });
       var aiRes = await fetchAiQuestions(aiCfg, controller.signal);
 
-      // Duplicate filter: AI question jo PYQ jaisa ho use hata dega
       var seenSet = {};
       hybridPyq.forEach(function(item){
         seenSet[normSearchText(item.q || item.question)] = true;
@@ -2566,15 +2454,16 @@ async function generateAndStart(config){
       return;
     }
 
-    // 3. STANDARD AI MODE
-    var stdRes = await fetchAiQuestions(config, controller.signal);
+    // 3. STANDARD AI MODE (Strict 5/10/15 limit)
+    var stdCfg = Object.assign({}, config, { count: Math.min(15, Math.max(5, config.count)) });
+    var stdRes = await fetchAiQuestions(stdCfg, controller.signal);
     stopLoadingTimers();
-    beginTest(Object.assign({}, stdRes.data, { questions: stdRes.list }), config);
+    beginTest(Object.assign({}, stdRes.data, { questions: stdRes.list }), stdCfg);
   }catch(err){
     stopLoadingTimers();
     showView("setup");
     if(err && err.name === "AbortError"){
-      showSetupError("सर्वर पर लोड ज़्यादा है या एक साथ कई रिक्वेस्ट आ रही हैं। कृपया 10–15 सेकंड रुककर 5 या 10 प्रश्नों से दोबारा कोशिश करें।");
+      showSetupError("सर्वर पर लोड ज़्यादा है या एक साथ कई रिक्वेस्ट आ रही हैं। कृपया 10–15 सेकंड रुककर दोबारा कोशिश करें।");
     } else {
       showSetupError("टेस्ट लोड नहीं हो पाया: " + (err && err.message ? err.message : "कृपया इंटरनेट कनेक्शन या सर्वर सेटिंग जांचें।"));
     }
@@ -2587,6 +2476,7 @@ async function generateAndStart(config){
 }
 
 $("btnStart").addEventListener("click", function(){
+  var maxCap = state.mode === "ai" ? 15 : (state.mode === "pyq" ? 50 : 60);
   var cfg = {
     mode: state.mode,
     exam: state.exam,
@@ -2594,27 +2484,45 @@ $("btnStart").addEventListener("click", function(){
     topic: $("inpTopic").value.trim(),
     language: state.language,
     difficulty: state.difficulty,
-    count: Math.min(15, Math.max(5, state.count)),
+    count: Math.min(maxCap, Math.max(5, state.count)),
     timeMin: parseInt($("selTime").value, 10) || 0,
     negMark: parseFloat($("selNeg").value) || 0
   };
   generateAndStart(cfg);
 });
 
-/* Test engine */
+/* Test engine with strict invalid/duplicate question filter */
 function beginTest(data, config){
   state.testTitle = data.testTitle || (config.exam + " — " + config.subject);
+  var seenQ = {};
   state.questions = data.questions.map(function(q){
     if(!q || typeof q !== "object") return null;
     var qText = String(q.q || q.question || "").trim();
+    if(!qText || qText.length < 6) return null;
+    var qKey = normSearchText(qText);
+    if(seenQ[qKey]) return null;
+
     var opts = extractOptions(q.options);
-    if(!qText || opts.length !== 4 || opts.some(function(o){ return !o; })) return null;
+    if(opts.length !== 4 || opts.some(function(o){ return !o; })) return null;
+    // Duplicate options filter
+    var optSet = {};
+    for(var oi = 0; oi < 4; oi++){
+      var ok = normSearchText(opts[oi]);
+      if(optSet[ok]) return null;
+      optSet[ok] = true;
+    }
+
+    var ansIdx = parseAnswerIndexStrict(q, opts);
+    if(ansIdx < 0 || ansIdx > 3) return null; // ग़लत ans इंडेक्स वाला प्रश्न हटा दें
+
     var rawExp = q.exp || q.explanation || q.explain || q.reason || q.description || q.solution || q["व्याख्या"] || "";
     var expText = cleanExplanation(rawExp);
+    seenQ[qKey] = true;
+
     return {
       q: qText,
       options: opts,
-      ans: parseAnswerIndex(q, opts),
+      ans: ansIdx,
       topic: String(q.topic || config.topic || config.subject).trim(),
       year: String(q.year || "").trim(),
       exp: expText || "सही विकल्प ऊपर दर्शाया गया है।"
@@ -2623,7 +2531,7 @@ function beginTest(data, config){
 
   if(!state.questions.length){
     showView("setup");
-    showSetupError("मिले हुए प्रश्न अधूरे थे। कृपया दोबारा टेस्ट बनाएँ।");
+    showSetupError("मिले हुए प्रश्न गुणवत्ता जाँच में अधूरे या अमान्य पाए गए। कृपया दोबारा टेस्ट बनाएँ।");
     return;
   }
 
@@ -2656,10 +2564,7 @@ function startTimer(){
   clearInterval(state.timerId);
   var box = $("timerBox");
   box.className = "timer-pill";
-  if(state.timeMin <= 0){
-    box.textContent = "∞ फ्री";
-    return;
-  }
+  if(state.timeMin <= 0){ box.textContent = "∞ फ्री"; return; }
   state.remainingSec = state.timeMin * 60;
   box.textContent = "⏱ " + formatTime(state.remainingSec);
   state.timerId = setInterval(function(){
@@ -2866,10 +2771,7 @@ $("cmOk").addEventListener("click", function(){
 });
 
 window.addEventListener("beforeunload", function(e){
-  if(state.inTest){
-    e.preventDefault();
-    e.returnValue = "";
-  }
+  if(state.inTest){ e.preventDefault(); e.returnValue = ""; }
 });
 
 /* Results & Analytics */
@@ -2889,13 +2791,9 @@ function finishTest(){
     var chosen = state.answers[i];
     if(!topicMap[q.topic]) topicMap[q.topic] = { total: 0, correct: 0, wrong: 0, skip: 0 };
     topicMap[q.topic].total++;
-    if(chosen === null){
-      skip++; topicMap[q.topic].skip++;
-    } else if(chosen === q.ans){
-      correct++; topicMap[q.topic].correct++;
-    } else {
-      wrong++; topicMap[q.topic].wrong++;
-    }
+    if(chosen === null){ skip++; topicMap[q.topic].skip++; }
+    else if(chosen === q.ans){ correct++; topicMap[q.topic].correct++; }
+    else { wrong++; topicMap[q.topic].wrong++; }
   });
 
   var effNeg = Math.abs(state.negMark - 0.3333) < 0.001 ? (1 / 3) : state.negMark;
@@ -2985,17 +2883,8 @@ function finishTest(){
     });
   }
 
-  lastResultSummary = {
-    title: state.testTitle,
-    scoreText: marksStr + " / " + n,
-    acc: acc
-  };
-  saveHistory({
-    title: state.testTitle,
-    scoreText: marksStr + "/" + n,
-    acc: acc,
-    date: new Date().toLocaleDateString("hi-IN")
-  });
+  lastResultSummary = { title: state.testTitle, scoreText: marksStr + " / " + n, acc: acc };
+  saveHistory({ title: state.testTitle, scoreText: marksStr + "/" + n, acc: acc, date: new Date().toLocaleDateString("hi-IN") });
 
   renderReview("all");
   showView("result");
@@ -3063,7 +2952,6 @@ $("btnShareWa").addEventListener("click", function(){
   window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
 });
 
-/* URL params support (e.g. ai-test.html?exam=BSTC&subject=हिन्दी) */
 function applyUrlParams(){
   try{
     var p = new URLSearchParams(location.search);
@@ -3072,10 +2960,7 @@ function applyUrlParams(){
       var foundEx = EXAMS.find(function(x){
         return x.id.toLowerCase().indexOf(ex.toLowerCase()) !== -1 || x.label.toLowerCase().indexOf(ex.toLowerCase()) !== -1;
       });
-      if(foundEx){
-        state.exam = foundEx.id;
-        state.subject = foundEx.subjects[0];
-      }
+      if(foundEx){ state.exam = foundEx.id; state.subject = foundEx.subjects[0]; }
     }
     if(sub){
       var curEx = getExamObj(state.exam);
@@ -3099,6 +2984,7 @@ function applyUrlParams(){
 }
 
 applyUrlParams();
+syncCountButtons();
 renderSelectedExamTrigger();
 renderExamGrid();
 renderSubjectGrid();
