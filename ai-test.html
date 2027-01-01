@@ -145,38 +145,48 @@
   --paper-sel-glow:rgba(249,115,22,0.18);
   --footer-bg:#ffffff;
 }
-/* UI 2 Unique Bento Layout: Compact Side-by-Side Exam & Subject Cards */
-.bento-pickers{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;width:100%;
-}
-.bento-mini-card{
-  min-width:0;width:100%;background:var(--card-bg);border:2px solid var(--card-border);
-  border-radius:16px;padding:.6rem .55rem;
-  contain:layout style;
-  box-shadow:var(--card-shadow);
-}
-.bento-mini-head{flex-wrap:wrap;margin-bottom:.4rem!important}
-.bento-mini-lbl{font-size:.74rem!important}
-@media(max-width:26rem){
-  .bento-mini-head .step-pill{display:none}
-}
+
+/* Guided 4-Step Flow Indicator */
 .step-flow{display:flex;align-items:flex-start;width:100%;margin:0 0 1rem}
-.step-flow-item{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:.3rem;min-width:0}
+.step-flow-item{
+  flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:.3rem;min-width:0;
+  cursor:pointer;user-select:none;transition:opacity .22s ease;
+}
 .step-flow-item::before{
-  content:"";position:absolute;top:1.05rem;left:-50%;width:100%;height:3px;background:#99e3e0;z-index:0;
+  content:"";position:absolute;top:1.05rem;left:-50%;width:100%;height:3px;background:#cbd5e1;z-index:0;
+  transition:background .3s ease;
 }
 .step-flow-item:first-child::before{display:none}
+.step-flow-item.done::before,.step-flow-item.active::before{background:#14b8a6}
 .step-flow-num{
   position:relative;z-index:1;width:2.1rem;height:2.1rem;border-radius:50%;
-  background:linear-gradient(135deg,#0ea5e9,#0d9488);color:#ffffff;border:2px solid #ffffff;
+  background:#e2e8f0;color:#64748b;border:2px solid #ffffff;
   display:grid;place-items:center;font:800 .92rem var(--head);
+  box-shadow:0 2px 0 #cbd5e1;
+  transition:all .26s cubic-bezier(.16,1,.3,1);
+}
+.step-flow-item.active .step-flow-num{
+  background:linear-gradient(135deg,#f97316,#f43f5e);color:#ffffff;
+  box-shadow:0 3px 0 #c2410c,0 0 0 4px rgba(249,115,22,0.2);
+  transform:scale(1.08);
+}
+.step-flow-item.done .step-flow-num{
+  background:linear-gradient(135deg,#0ea5e9,#0d9488);color:#ffffff;
   box-shadow:0 3px 0 #0c6e8e;
 }
-.step-flow-lbl{font:700 .68rem var(--sans);color:#0f766e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.bento-mini-head{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-bottom:.52rem}
-.bento-mini-lbl{font:800 .8rem var(--head);color:var(--heading-txt);display:flex;align-items:center;gap:.35rem}
+.step-flow-lbl{font:700 .68rem var(--sans);color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.step-flow-item.active .step-flow-lbl{color:#c2410c}
+.step-flow-item.done .step-flow-lbl{color:#0f766e}
+.step-flow-item.locked{opacity:.55;cursor:default}
+
 .hero-card.compact-hero{padding:.92rem 1rem;display:flex;flex-direction:column;gap:.18rem}
 
+/* Progressive Reveal Animation */
+.step-reveal{animation:stepSlideIn .44s cubic-bezier(.16,1,.3,1) both}
+@keyframes stepSlideIn{
+  0%{opacity:0;transform:translate3d(0,16px,0) scale(0.985)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
 
 *,*::before,*::after{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
@@ -199,7 +209,7 @@ button,a{touch-action:manipulation}
 :focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
 ::selection{background:var(--accent);color:var(--on-accent)}
 
-/* Lightweight 60fps Ambient Background (Zero filter:blur GPU lag on mobile) */
+/* Lightweight 60fps Ambient Background */
 .bg{
   position:fixed;inset:0;z-index:-1;overflow:hidden;
   background:
@@ -223,7 +233,6 @@ button,a{touch-action:manipulation}
   display:flex;align-items:center;justify-content:space-between;gap:.45rem;
   padding:.54rem .78rem;padding-top:calc(.54rem + env(safe-area-inset-top));
   background:var(--topbar-bg);
-
   border-bottom:1px solid var(--topbar-border);
   box-shadow:var(--topbar-shadow);
 }
@@ -271,7 +280,6 @@ button,a{touch-action:manipulation}
   position:relative;overflow:hidden;width:100%;max-width:100%;
   border-radius:var(--card-radius,22px);padding:1.05rem .98rem;margin-bottom:.86rem;
   background:var(--hero-bg);
-
   border:1px solid var(--hero-border);
   border-top:var(--hero-top-border);
   box-shadow:var(--hero-shadow);
@@ -311,11 +319,11 @@ button,a{touch-action:manipulation}
 }
 .step-title-wrap{display:flex;align-items:center;gap:.48rem;min-width:0}
 .step-num{
-  width:1.58rem;height:1.58rem;border-radius:8px;flex:none;
-  display:grid;place-items:center;font:800 .78rem var(--head);
+  width:1.65rem;height:1.65rem;border-radius:8px;flex:none;
+  display:grid;place-items:center;font:800 .8rem var(--head);
   background:var(--accent-grad);color:var(--on-accent);
 }
-.step-title{font:700 .91rem var(--head);color:var(--heading-txt)}
+.step-title{font:700 .94rem var(--head);color:var(--heading-txt)}
 .step-pill{
   font:600 .71rem var(--sans);padding:.16rem .56rem;border-radius:999px;
   background:var(--accent-soft);color:var(--accent-txt);
@@ -325,14 +333,13 @@ button,a{touch-action:manipulation}
   background:var(--muted-bg);color:var(--txt-muted);border-color:var(--line);
 }
 
-/* Compact Liquid Glass Picker Trigger (Exam & Subject) */
+/* Compact Picker Trigger (Exam & Subject) */
 .exam-picker-btn{
   position:relative;overflow:hidden;
   width:100%;max-width:100%;min-width:0;cursor:pointer;text-align:left;
-  display:flex;align-items:center;justify-content:space-between;gap:.35rem;
-  padding:.5rem .5rem;border-radius:var(--picker-radius,14px);
+  display:flex;align-items:center;justify-content:space-between;gap:.45rem;
+  padding:.68rem .72rem;border-radius:var(--picker-radius,14px);
   background:var(--picker-bg);
-
   border:1.5px solid var(--picker-border);
   color:var(--txt);
   box-shadow:var(--picker-shadow);
@@ -342,35 +349,33 @@ button,a{touch-action:manipulation}
 .exam-picker-btn:hover{border-color:var(--accent);background:var(--picker-hover)}
 .exam-picker-btn:active{transform:scale(.98)}
 .exam-picker-btn.pop-flash{animation:triggerFlipPop .82s cubic-bezier(.16,1,.3,1)}
-.exam-picker-btn.pop-flash::after{opacity:1;animation:liquidSweep 1.05s ease-out forwards}
 
-.ep-left{display:flex;align-items:center;gap:.4rem;min-width:0;flex:1}
+.ep-left{display:flex;align-items:center;gap:.55rem;min-width:0;flex:1}
 .ep-ico{
-  width:1.9rem;height:1.9rem;border-radius:10px;flex:none;
-  display:grid;place-items:center;font-size:1rem;
+  width:2.25rem;height:2.25rem;border-radius:11px;flex:none;
+  display:grid;place-items:center;font-size:1.15rem;
   background:var(--ico-box-bg);border:1px solid var(--ico-box-border);
   box-shadow:var(--ico-box-shadow);
 }
-.ep-txt{min-width:0;flex:1;line-height:1.2}
+.ep-txt{min-width:0;flex:1;line-height:1.25}
 .ep-name{
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-  font:700 .78rem/1.22 var(--head);color:var(--txt);
+  font:700 .9rem/1.25 var(--head);color:var(--txt);
 }
 .ep-sub{
-  display:block;font-size:.62rem;color:var(--txt-soft);margin-top:.04rem;
+  display:block;font-size:.72rem;color:var(--txt-soft);margin-top:.08rem;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .ep-change{
-  flex:none;display:inline-flex;align-items:center;gap:.14rem;
-  padding:.24rem .46rem;border-radius:999px;
+  flex:none;display:inline-flex;align-items:center;gap:.16rem;
+  padding:.34rem .72rem;border-radius:999px;
   background:var(--accent-grad);color:var(--on-accent);
-  font:700 .64rem var(--sans);white-space:nowrap;
+  font:700 .74rem var(--sans);white-space:nowrap;
   box-shadow:0 3px 8px var(--accent-glow);
 }
-@media(max-width:26rem){.ep-sub{display:none}.ep-change span{display:none}}
 
 /* =========================================================
-   BUTTERY-SMOOTH 60FPS LIQUID GLASS POPUPS (MOBILE OPTIMIZED)
+   BUTTERY-SMOOTH 60FPS POPUPS (MOBILE OPTIMIZED)
    ========================================================= */
 .picker-backdrop{
   position:fixed;inset:0;z-index:90;
@@ -465,7 +470,6 @@ button,a{touch-action:manipulation}
 }
 .exam-tile:active,.subj-btn:active{transform:scale(.97)}
 
-/* Silky GPU-Only Wave Swirl Animation (Zero Mobile Lag!) */
 .exam-sheet.open.anim-run .exam-tile,
 .exam-sheet.open.anim-run .subj-btn{
   animation:kineticTileIn .62s cubic-bezier(.16,1,.3,1) both;
@@ -503,15 +507,7 @@ button,a{touch-action:manipulation}
 .exam-tile[aria-pressed="true"] .ex-name{color:var(--on-accent)}
 .exam-tile[aria-pressed="true"] .ex-sub{color:var(--on-accent-sub);font-weight:600}
 
-/* Topic Zone */
-.topic-zone{
-  margin-top:.82rem;padding-top:.76rem;
-  border-top:1px dashed var(--line-strong);width:100%;min-width:0;
-}
-.topic-label-row{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-bottom:.38rem;flex-wrap:wrap}
-.topic-label-row label{font:700 .8rem var(--sans);color:var(--heading-txt)}
-.topic-hint{font-size:.7rem;color:var(--txt-muted)}
-
+/* Input & Topic Chips */
 .input-box{position:relative;width:100%;max-width:100%;min-width:0}
 .input-box input{
   display:block;width:100%;max-width:100%;min-width:0;
@@ -531,38 +527,38 @@ button,a{touch-action:manipulation}
 }
 .suggest-row{display:flex;flex-wrap:wrap;gap:.36rem;margin-top:.56rem;width:100%}
 
-.topic-card{
-  background:#f5f3ff;border:2px solid #c4b5fd;
-  box-shadow:0 4px 0 #c4b5fd;
-}
+/* Mix-color cards */
+.card-blue{background:#eff6ff;border:2px solid #93c5fd;box-shadow:0 4px 0 #93c5fd}
+.card-blue .step-num{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+.card-blue .step-title{color:#1d4ed8}
+.card-blue .step-pill{background:#dbeafe;color:#1d4ed8;border-color:#93c5fd}
+.card-blue .exam-picker-btn{background:#ffffff;border-color:#bfdbfe;box-shadow:0 3px 0 #93c5fd}
+.card-blue .ep-ico{background:#dbeafe;border-color:#93c5fd}
+.card-blue .ep-change{background:linear-gradient(135deg,#3b82f6,#1d4ed8);box-shadow:0 3px 8px rgba(37,99,235,.3)}
+
+.card-green{background:#f0fdf4;border:2px solid #86efac;box-shadow:0 4px 0 #86efac}
+.card-green .step-num{background:linear-gradient(135deg,#22c55e,#15803d)}
+.card-green .step-title{color:#15803d}
+.card-green .step-pill{background:#dcfce7;color:#15803d;border-color:#86efac}
+.card-green .exam-picker-btn{background:#ffffff;border-color:#bbf7d0;box-shadow:0 3px 0 #86efac}
+.card-green .ep-ico{background:#dcfce7;border-color:#86efac}
+.card-green .ep-change{background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 3px 8px rgba(21,128,61,.3)}
+
+.topic-card{background:#f5f3ff;border:2px solid #c4b5fd;box-shadow:0 4px 0 #c4b5fd}
 .topic-card .step-num{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
 .topic-card .step-title{color:#5b21b6}
 .topic-card .step-pill.muted{background:#ede9fe;color:#6d28d9;border-color:#c4b5fd}
-.topic-card .input-box input{
-  background:#ffffff;border-color:#c4b5fd;
-}
+.topic-card .input-box input{background:#ffffff;border-color:#c4b5fd}
 .topic-card .input-box input:focus{outline:none;border-color:#8b5cf6;box-shadow:0 0 0 3px #ede9fe}
 .topic-card .s-chip{background:#ffffff;border:1.5px solid #ddd6fe;color:#5b21b6;font-weight:600}
 .topic-card .s-chip:hover{border-color:#8b5cf6;background:#ede9fe}
 .topic-card .s-chip.active{background:linear-gradient(135deg,#8b5cf6,#6d28d9);border-color:#6d28d9;color:#ffffff}
 
-/* Mix-color cards: har section ka apna alag rang, bachon ko samajhne mein aasani */
-.card-blue{background:#eff6ff;border:2px solid #93c5fd;box-shadow:0 4px 0 #93c5fd}
-.card-blue .bento-mini-lbl{color:#1d4ed8}
-.card-blue .exam-picker-btn{background:#ffffff;border-color:#bfdbfe}
-.card-blue .ep-ico{background:#dbeafe;border-color:#93c5fd}
-.card-blue .ep-change{background:linear-gradient(135deg,#3b82f6,#1d4ed8);box-shadow:0 3px 8px rgba(37,99,235,.3)}
-
-.card-green{background:#f0fdf4;border:2px solid #86efac;box-shadow:0 4px 0 #86efac}
-.card-green .bento-mini-lbl{color:#15803d}
-.card-green .exam-picker-btn{background:#ffffff;border-color:#bbf7d0}
-.card-green .ep-ico{background:#dcfce7;border-color:#86efac}
-.card-green .ep-change{background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 3px 8px rgba(21,128,61,.3)}
-
 .card-orange{background:#fff7ed;border:2px solid #fdba74;box-shadow:0 4px 0 #fdba74}
 .card-orange .step-num{background:linear-gradient(135deg,#f97316,#c2410c)}
 .card-orange .step-title{color:#9a3412}
 .card-orange .step-pill.muted{background:#ffedd5;color:#c2410c;border-color:#fdba74}
+
 .s-chip{
   cursor:pointer;border:1px solid var(--chip-border);
   background:var(--chip-bg);color:var(--chip-txt);
@@ -577,7 +573,7 @@ button,a{touch-action:manipulation}
 }
 
 /* Settings Controls */
-.settings-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.1rem;width:100%}
+.settings-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;width:100%}
 .field{min-width:0;width:100%;max-width:100%}
 .field label{display:block;font:700 .8rem var(--sans);color:var(--heading-txt);margin-bottom:.34rem}
 
@@ -615,7 +611,7 @@ button,a{touch-action:manipulation}
   border-color:var(--accent);background:var(--accent-soft);color:var(--accent-txt);font-weight:700;
 }
 
-.count-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.44rem;width:100%}
+.count-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.2rem,1fr));gap:.44rem;width:100%}
 .cnt-btn{
   min-width:0;cursor:pointer;border:2px solid var(--input-border);border-radius:14px;
   padding:.7rem .3rem;background:var(--input-bg);color:var(--txt);
@@ -667,7 +663,6 @@ button,a{touch-action:manipulation}
   position:fixed;left:0;right:0;bottom:0;z-index:45;width:100%;max-width:100%;
   padding:.56rem .75rem calc(.62rem + env(safe-area-inset-bottom));
   background:var(--dock-bg);
-
   border-top:1px solid var(--dock-border);
   box-shadow:var(--dock-shadow);
 }
@@ -695,7 +690,6 @@ button,a{touch-action:manipulation}
 .history-card{
   width:100%;max-width:100%;min-width:0;margin-top:.95rem;padding:.9rem .84rem;
   border-radius:18px;background:var(--card-bg);border:1px solid var(--card-border);
-
 }
 .history-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
 .history-head h2{font:700 .88rem var(--head);color:var(--heading-txt)}
@@ -714,7 +708,6 @@ button,a{touch-action:manipulation}
 .loader-card{
   max-width:25rem;margin:1.8rem auto;text-align:center;padding:2rem 1.25rem;border-radius:24px;
   background:var(--card-bg);border:1px solid var(--card-border);
-
   box-shadow:var(--card-shadow);
 }
 .loader-orb{
@@ -740,7 +733,6 @@ button,a{touch-action:manipulation}
 .test-bar{
   position:sticky;top:3.2rem;z-index:35;width:100%;max-width:100%;
   background:var(--topbar-bg);border:1.5px solid var(--accent-border);
-
   border-radius:16px;padding:.54rem .68rem;margin-bottom:.52rem;
   box-shadow:var(--card-shadow);
 }
@@ -847,7 +839,7 @@ button,a{touch-action:manipulation}
 .dock-next{border:0;background:var(--cta-grad);color:var(--on-cta);box-shadow:0 6px 16px var(--cta-glow)}
 .dock-next.finish{background:linear-gradient(180deg,#4ade80,#16a34a);color:#042a12}
 
-/* Palette Sheet (60fps Mobile Drawer) */
+/* Palette Sheet */
 .sheet-backdrop{
   position:fixed;inset:0;z-index:75;background:var(--backdrop-bg);
   opacity:0;visibility:hidden;pointer-events:none;
@@ -966,7 +958,7 @@ button,a{touch-action:manipulation}
 .rev-opt.wrong{background:#fee2e2;border-color:#ef4444;font-weight:600;color:#7f1d1d}
 .rev-exp{padding:.58rem .74rem;border-radius:10px;background:var(--paper-topic-bg);border:1px solid var(--paper-key-border);font-size:.84rem;color:var(--paper-topic-txt);line-height:1.5;overflow-wrap:anywhere;word-break:break-word}
 
-/* Smooth 60fps Confirm Submit Modal */
+/* Confirm Submit Modal */
 .modal-bg{
   position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;padding:1rem;
   background:var(--backdrop-bg);
@@ -1015,71 +1007,45 @@ footer a:hover{text-decoration:underline}
 @media(min-width:44rem){.footer-dock-pad.setup-pad{padding-bottom:1rem}}
 @media(min-width:56rem){.footer-dock-pad.test-pad{padding-bottom:1rem}}
 
-/* =========================================================
-   60FPS GPU-ONLY KEYFRAMES (Silky Smooth on Every Phone!)
-   ========================================================= */
 @keyframes kineticTitleIn{
   0%{opacity:0;transform:translate3d(0,14px,0) rotate(-3.5deg) scale(0.88)}
   65%{opacity:1;transform:translate3d(0,-2px,0) rotate(0.7deg) scale(1.02)}
   100%{opacity:1;transform:translate3d(0,0,0) rotate(0deg) scale(1)}
 }
-
 @keyframes kineticTileIn{
   0%{opacity:0;transform:translate3d(0,18px,0) rotate(-3deg) scale(0.88)}
   68%{opacity:1;transform:translate3d(0,-2px,0) rotate(0.5deg) scale(1.02)}
   100%{opacity:1;transform:translate3d(0,0,0) rotate(0deg) scale(1)}
 }
-
 @keyframes iconSwirlIn{
   0%{opacity:0;transform:scale(0.45) rotate(-140deg)}
   68%{opacity:1;transform:scale(1.1) rotate(10deg)}
   100%{opacity:1;transform:scale(1) rotate(0deg)}
 }
-
-@keyframes glassSheen{
-  0%,66%{transform:translate3d(-115%,0,0)}
-  100%{transform:translate3d(155%,0,0)}
-}
-
-@keyframes liquidSweep{
-  0%{transform:translate3d(-125%,0,0);opacity:0}
-  24%{opacity:1}
-  100%{transform:translate3d(135%,0,0);opacity:0}
-}
-
 @keyframes triggerFlipPop{
   0%{transform:scale(0.96) rotate(-1deg)}
   60%{transform:scale(1.015) rotate(0.4deg)}
   100%{transform:scale(1) rotate(0deg)}
 }
-
 @keyframes chipPopIn{
   0%{opacity:0;transform:translate3d(0,10px,0) scale(0.88) rotate(-2deg)}
   70%{opacity:1;transform:translate3d(0,-1px,0) scale(1.02) rotate(0.4deg)}
   100%{opacity:1;transform:translate3d(0,0,0) scale(1) rotate(0deg)}
 }
-
 @keyframes qSwapIn{
   0%{opacity:.5;transform:translate3d(0,10px,0) scale(0.99)}
   100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
-}
-
-/* Keep idle infinite sheen off on mobile phones for zero background GPU drain */
-@media(max-width:48rem){
-  .hero-card::before,.btn-start::after{animation:none!important;display:none}
 }
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
-
 /* PYQ Mode & Year Badge */
 .q-year-pill{font:700 .72rem var(--head);padding:.2rem .58rem;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;white-space:nowrap}
 .mode-status{display:inline-flex;align-items:center;gap:.3rem;margin-top:.42rem;padding:.24rem .62rem;border-radius:999px;font:600 .72rem var(--sans);background:var(--muted-bg);color:var(--txt-soft);border:1px solid var(--line)}
 .mode-status.ready{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
 .mode-status.warn{background:#fffbeb;color:#b45309;border-color:#fde68a}
-
 </style>
 </head>
 <body>
@@ -1109,61 +1075,62 @@ footer a:hover{text-decoration:underline}
 </header>
 
 <main class="wrap">
-  <!-- VIEW 1: SETUP -->
+  <!-- VIEW 1: SETUP (4-STEP PROGRESSIVE GUIDED FLOW) -->
   <section id="viewSetup">
     <div class="hero-card compact-hero">
       <span class="hero-tag">✨ स्मार्ट प्रैक्टिस मोड · 100% फ्री</span>
       <h1>अपना स्मार्ट टेस्ट बनाएँ</h1>
-      <p>पहले परीक्षा और विषय चुनें — केवल उसी पेपर के असली टॉपिक और प्रश्न आएँगे।</p>
+      <p>1 से 4 तक आसान चरणों में अपनी परीक्षा, विषय और टेस्ट नियम चुनें।</p>
     </div>
 
-    <div class="step-flow" aria-hidden="true">
-      <div class="step-flow-item"><span class="step-flow-num">1</span><span class="step-flow-lbl">परीक्षा</span></div>
-      <div class="step-flow-item"><span class="step-flow-num">2</span><span class="step-flow-lbl">विषय</span></div>
-      <div class="step-flow-item"><span class="step-flow-num">3</span><span class="step-flow-lbl">टॉपिक</span></div>
-      <div class="step-flow-item"><span class="step-flow-num">4</span><span class="step-flow-lbl">सेटिंग</span></div>
+    <div class="step-flow" id="stepFlowBar" role="navigation" aria-label="टेस्ट बनाने के चरण">
+      <div class="step-flow-item active" data-step="1"><span class="step-flow-num">1</span><span class="step-flow-lbl">परीक्षा</span></div>
+      <div class="step-flow-item locked" data-step="2"><span class="step-flow-num">2</span><span class="step-flow-lbl">विषय</span></div>
+      <div class="step-flow-item locked" data-step="3"><span class="step-flow-num">3</span><span class="step-flow-lbl">टॉपिक</span></div>
+      <div class="step-flow-item locked" data-step="4"><span class="step-flow-num">4</span><span class="step-flow-lbl">सेटिंग</span></div>
     </div>
 
     <div class="step-stack">
-      <div class="bento-pickers">
-        <div class="bento-mini-card card-blue">
-          <div class="bento-mini-head">
-            <span class="bento-mini-lbl">🎯 1. परीक्षा</span>
-            <span class="step-pill muted">11 परीक्षाएँ</span>
-          </div>
-          <button type="button" id="btnOpenExamPicker" class="exam-picker-btn" aria-haspopup="dialog" aria-controls="examSheet">
-            <span class="ep-left">
-              <span class="ep-ico" id="epIco">👩‍🏫</span>
-              <span class="ep-txt">
-                <span class="ep-name" id="epName">REET Level 1</span>
-                <span class="ep-sub" id="epSub">कक्षा 1 से 5 · 6 विषय</span>
-              </span>
-            </span>
-            <span class="ep-change">चुनें ▾</span>
-          </button>
+      <!-- STEP 1: EXAM -->
+      <div class="step-card card-blue step-reveal" id="step1Card">
+        <div class="step-head">
+          <div class="step-title-wrap"><span class="step-num">1</span><span class="step-title">🎯 परीक्षा चुनें</span></div>
+          <span class="step-pill">11 परीक्षाएँ</span>
         </div>
-
-        <div class="bento-mini-card card-green">
-          <div class="bento-mini-head">
-            <span class="bento-mini-lbl">📚 2. विषय</span>
-            <span class="step-pill" id="subjectCountBadge">सिलेबस के 6 विषय</span>
-          </div>
-          <button type="button" id="btnOpenSubjectPicker" class="exam-picker-btn" aria-haspopup="dialog" aria-controls="subjectSheet">
-            <span class="ep-left">
-              <span class="ep-ico" id="spIco">🧠</span>
-              <span class="ep-txt">
-                <span class="ep-name" id="spName">बाल विकास एवं शिक्षाशास्त्र (CDP)</span>
-                <span class="ep-sub" id="spSub">REET Level 1 सिलेबस · 6 विषय</span>
-              </span>
+        <button type="button" id="btnOpenExamPicker" class="exam-picker-btn" aria-haspopup="dialog" aria-controls="examSheet">
+          <span class="ep-left">
+            <span class="ep-ico" id="epIco">🎯</span>
+            <span class="ep-txt">
+              <span class="ep-name" id="epName">अपनी परीक्षा चुनें...</span>
+              <span class="ep-sub" id="epSub">REET, BSTC, CET, पुलिस, पटवारी, VDO आदि</span>
             </span>
-            <span class="ep-change">चुनें ▾</span>
-          </button>
-        </div>
+          </span>
+          <span class="ep-change" id="epChangeLbl">चुनें ▾</span>
+        </button>
       </div>
 
-      <div class="step-card topic-card">
+      <!-- STEP 2: SUBJECT (Unlocks after Exam is chosen) -->
+      <div class="step-card card-green step-reveal" id="step2Card" hidden>
         <div class="step-head">
-          <div class="step-title-wrap"><span class="step-num">📌</span><span class="step-title">खास टॉपिक (वैकल्पिक)</span></div>
+          <div class="step-title-wrap"><span class="step-num">2</span><span class="step-title">📚 विषय चुनें</span></div>
+          <span class="step-pill" id="subjectCountBadge">सिलेबस के विषय</span>
+        </div>
+        <button type="button" id="btnOpenSubjectPicker" class="exam-picker-btn" aria-haspopup="dialog" aria-controls="subjectSheet">
+          <span class="ep-left">
+            <span class="ep-ico" id="spIco">📚</span>
+            <span class="ep-txt">
+              <span class="ep-name" id="spName">अपना विषय चुनें...</span>
+              <span class="ep-sub" id="spSub">चुनी हुई परीक्षा के असली विषय</span>
+            </span>
+          </span>
+          <span class="ep-change" id="spChangeLbl">चुनें ▾</span>
+        </button>
+      </div>
+
+      <!-- STEP 3: OPTIONAL TOPIC (Unlocks after Subject is chosen) -->
+      <div class="step-card topic-card step-reveal" id="step3Card" hidden>
+        <div class="step-head">
+          <div class="step-title-wrap"><span class="step-num">3</span><span class="step-title">📌 खास टॉपिक (वैकल्पिक)</span></div>
           <span class="step-pill muted">खाली = मिक्स्ड टेस्ट</span>
         </div>
         <div class="input-box">
@@ -1173,12 +1140,14 @@ footer a:hover{text-decoration:underline}
         <div class="suggest-row" id="topicSuggest"></div>
       </div>
 
-      <div class="step-card card-orange">
+      <!-- STEP 4: TEST MODE & SETTINGS (Unlocks after Subject is chosen) -->
+      <div class="step-card card-orange step-reveal" id="step4Card" hidden>
         <div class="step-head">
-          <div class="step-title-wrap"><span class="step-num">⚙</span><span class="step-title">टेस्ट नियम व सेटिंग्स</span></div>
-          <span class="step-pill muted">अधिकतम 15 प्रश्न</span>
+          <div class="step-title-wrap"><span class="step-num">4</span><span class="step-title">⚙ टेस्ट नियम व सेटिंग्स</span></div>
+          <span class="step-pill muted" id="countLimitBadge">अधिकतम 15 प्रश्न</span>
         </div>
-                <div class="field" style="margin-bottom:.85rem">
+
+        <div class="field" style="margin-bottom:.85rem">
           <label>टेस्ट मोड (प्रश्न स्रोत)</label>
           <div class="seg-track" data-group="mode">
             <button type="button" class="seg-btn" data-val="ai" aria-pressed="true">🤖 नए प्रश्न</button>
@@ -1187,8 +1156,18 @@ footer a:hover{text-decoration:underline}
           </div>
           <div class="mode-status" id="pyqStatusBadge">✨ नए प्रश्न मोड तैयार</div>
         </div>
+
         <div class="settings-grid">
           <div>
+            <div class="field" style="margin-bottom:.8rem">
+              <label>प्रश्नों की संख्या</label>
+              <div class="count-grid" data-group="count">
+                <button type="button" class="cnt-btn" data-val="5" aria-pressed="false"><b>5</b><span>तेज़</span></button>
+                <button type="button" class="cnt-btn" data-val="10" aria-pressed="false"><b>10</b><span>सही</span></button>
+                <button type="button" class="cnt-btn" data-val="15" aria-pressed="true"><b>15</b><span>बेस्ट</span></button>
+              </div>
+            </div>
+
             <div class="field" style="margin-bottom:.8rem">
               <label>माध्यम (Language)</label>
               <div class="seg-track" data-group="language">
@@ -1197,6 +1176,7 @@ footer a:hover{text-decoration:underline}
                 <button type="button" class="seg-btn" data-val="bilingual" aria-pressed="false">दोनों</button>
               </div>
             </div>
+
             <div class="field">
               <label>कठिनाई स्तर (Level)</label>
               <div class="diff-grid" data-group="difficulty">
@@ -1209,14 +1189,6 @@ footer a:hover{text-decoration:underline}
           </div>
 
           <div>
-            <div class="field" style="margin-bottom:.8rem">
-              <label>प्रश्नों की संख्या</label>
-              <div class="count-grid" data-group="count">
-                <button type="button" class="cnt-btn" data-val="5" aria-pressed="false"><b>5</b><span>तेज़</span></button>
-                <button type="button" class="cnt-btn" data-val="10" aria-pressed="false"><b>10</b><span>सही</span></button>
-                <button type="button" class="cnt-btn" data-val="15" aria-pressed="true"><b>15</b><span>बेस्ट</span></button>
-              </div>
-            </div>
             <div class="two-col-tight">
               <div class="field">
                 <label for="selTime">समय</label>
@@ -1228,6 +1200,8 @@ footer a:hover{text-decoration:underline}
                     <option value="20">20 मिनट</option>
                     <option value="25">25 मिनट</option>
                     <option value="30">30 मिनट</option>
+                    <option value="45">45 मिनट</option>
+                    <option value="60">60 मिनट</option>
                     <option value="0">बिना टाइमर</option>
                   </select>
                 </div>
@@ -1247,14 +1221,15 @@ footer a:hover{text-decoration:underline}
         </div>
       </div>
     </div>
+
     <div id="setupErr" class="error-box" hidden></div>
 
-    <div class="info-strip">
+    <div class="info-strip" id="infoStripWrap" hidden>
       <span>ℹ️</span>
       <span id="infoStripText">ये नवीनतम प्रश्न आपके अभ्यास के लिए बनाए जाते हैं। असली पुराने पेपर के लिए ऊपर 'असली PYQ' मोड चुनें।</span>
     </div>
 
-    <div class="start-dock">
+    <div class="start-dock step-reveal" id="startDockWrap" hidden>
       <div class="dock-inner">
         <div class="dock-summary" id="dockSummary"><b>REET Level 1</b> · बाल विकास एवं शिक्षाशास्त्र · 15 प्रश्न</div>
         <button type="button" id="btnStart" class="btn-start">🚀 टेस्ट बनाएँ और शुरू करें</button>
@@ -1402,7 +1377,7 @@ footer a:hover{text-decoration:underline}
   </section>
 </main>
 
-<!-- Exam Picker Liquid Glass Popup -->
+<!-- Exam Picker Popup -->
 <div id="examBackdrop" class="picker-backdrop" aria-hidden="true"></div>
 <div id="examSheet" class="exam-sheet" role="dialog" aria-modal="true" aria-labelledby="examSheetTitle" aria-hidden="true">
   <div class="sheet-handle" aria-hidden="true"></div>
@@ -1413,7 +1388,7 @@ footer a:hover{text-decoration:underline}
   <div class="exam-grid" id="examGrid" role="group" aria-label="परीक्षा सूची"></div>
 </div>
 
-<!-- Subject Picker Liquid Glass Popup -->
+<!-- Subject Picker Popup -->
 <div id="subjectBackdrop" class="picker-backdrop" aria-hidden="true"></div>
 <div id="subjectSheet" class="exam-sheet" role="dialog" aria-modal="true" aria-labelledby="subjectSheetTitle" aria-hidden="true">
   <div class="sheet-handle" aria-hidden="true"></div>
@@ -1427,7 +1402,7 @@ footer a:hover{text-decoration:underline}
 <!-- Palette Backdrop -->
 <div id="sheetBackdrop" class="sheet-backdrop" aria-hidden="true"></div>
 
-<!-- Confirm Submit Liquid Glass Modal -->
+<!-- Confirm Submit Modal -->
 <div id="confirmModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="cmTitle" aria-hidden="true">
   <div class="modal">
     <div class="modal-ico" aria-hidden="true">✅</div>
@@ -1453,7 +1428,7 @@ footer a:hover{text-decoration:underline}
 // Live Cloudflare Worker URL
 var WORKER_URL = "https://laser-ai-test.laserclassesjhalawar.workers.dev";
 
-/* मोड के अनुसार प्रश्न संख्या की लिमिट */
+/* मोड के अनुसार प्रश्न संख्या की लिमिट (PYQ में असली उपलब्ध गिनती अपने-आप आती है) */
 var MODE_LIMITS = {
   ai: [
     { val: 5, label: "तेज़" },
@@ -1474,7 +1449,6 @@ var MODE_LIMITS = {
 
 /* ================================================================
    STATIC PYQ JSON SOURCES (GitHub repo: pyq/ folder)
-   Current Affairs sab jagah se hata diya gaya hai
    ================================================================ */
 var PYQ_SOURCES = {
   "REET Level 1": {
@@ -1702,6 +1676,9 @@ var $ = function(id){ return document.getElementById(id); };
 var state = {
   exam: EXAMS[0].id,
   subject: EXAMS[0].subjects[0],
+  examPicked: false,
+  subjectPicked: false,
+  pyqAvailableTotal: 0,
   mode: "ai",
   language: "hindi",
   difficulty: "medium",
@@ -1724,6 +1701,7 @@ var state = {
   isLoading: false,
   inTest: false
 };
+var topicDebounceId = null;
 
 function el(tag, cls, txt){
   var node = document.createElement(tag);
@@ -1772,15 +1750,65 @@ function getPyqCandidates(primaryPath){
   return list;
 }
 
-/* मोड बदलने पर प्रश्न संख्या बटन (5/10/15, 20/35/50, 25/40/60) अपने-आप बदलें */
-function syncCountButtons(){
-  var group = document.querySelector('[data-group="count"]');
-  if(!group) return;
-  var opts = MODE_LIMITS[state.mode] || MODE_LIMITS.ai;
-  var allowed = opts.map(function(o){ return o.val; });
+/* 4-Step Progressive UI Controller */
+function updateStepVisibility(scrollTargetId){
+  var s2 = $("step2Card");
+  var s3 = $("step3Card");
+  var s4 = $("step4Card");
+  var dock = $("startDockWrap");
+  var info = $("infoStripWrap");
 
+  s2.hidden = !state.examPicked;
+  var showRest = state.examPicked && state.subjectPicked;
+  s3.hidden = !showRest;
+  s4.hidden = !showRest;
+  dock.hidden = !showRest;
+  info.hidden = !showRest;
+
+  var items = $("stepFlowBar").querySelectorAll(".step-flow-item");
+  items.forEach(function(it){
+    var n = parseInt(it.getAttribute("data-step"), 10);
+    it.classList.remove("active", "done", "locked");
+    if(n === 1){
+      it.classList.add(state.examPicked ? "done" : "active");
+    } else if(n === 2){
+      if(!state.examPicked) it.classList.add("locked");
+      else it.classList.add(state.subjectPicked ? "done" : "active");
+    } else if(n === 3){
+      if(!showRest) it.classList.add("locked");
+      else it.classList.add($("inpTopic").value.trim() ? "done" : "active");
+    } else if(n === 4){
+      if(!showRest) it.classList.add("locked");
+      else it.classList.add("active");
+    }
+  });
+
+  if(scrollTargetId){
+    var node = $(scrollTargetId);
+    if(node && !node.hidden){
+      setTimeout(function(){
+        node.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 90);
+    }
+  }
+}
+
+/* Clicking on top 1-2-3-4 progress items */
+$("stepFlowBar").addEventListener("click", function(e){
+  var item = e.target.closest(".step-flow-item");
+  if(!item || item.classList.contains("locked")) return;
+  var stepNum = parseInt(item.getAttribute("data-step"), 10);
+  if(stepNum === 1) openExamSheet();
+  else if(stepNum === 2) openSubjectSheet();
+  else if(stepNum === 3) $("step3Card").scrollIntoView({ behavior: "smooth", block: "center" });
+  else if(stepNum === 4) $("step4Card").scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+/* Dynamic Count Buttons: AI (5/10/15), Hybrid (25/40/60), PYQ (Exact available max!) */
+function renderCountGrid(group, opts){
+  var allowed = opts.map(function(o){ return o.val; });
   if(allowed.indexOf(state.count) === -1){
-    state.count = opts[opts.length - 1].val; // डिफ़ॉल्ट सबसे उपयुक्त/बड़ा विकल्प
+    state.count = opts[opts.length - 1].val;
   }
 
   group.innerHTML = "";
@@ -1794,12 +1822,11 @@ function syncCountButtons(){
     group.appendChild(b);
   });
 
-  // समय dropdown को भी सिंक रखें
   var tSel = $("selTime");
   if(tSel && tSel.value !== "0"){
     var targetVal = String(state.count);
     var exists = Array.from(tSel.options).some(function(op){ return op.value === targetVal; });
-    if(!exists && state.count >= 20){
+    if(!exists && state.count >= 5){
       var dynOpt = document.createElement("option");
       dynOpt.value = targetVal;
       dynOpt.textContent = targetVal + " मिनट";
@@ -1808,6 +1835,82 @@ function syncCountButtons(){
     if(Array.from(tSel.options).some(function(op){ return op.value === targetVal; })){
       tSel.value = targetVal;
     }
+  }
+}
+
+async function syncCountButtons(){
+  var group = document.querySelector('[data-group="count"]');
+  var badge = $("countLimitBadge");
+  if(!group) return;
+
+  if(state.mode !== "pyq"){
+    state.pyqAvailableTotal = 0;
+    var opts = MODE_LIMITS[state.mode] || MODE_LIMITS.ai;
+    if(badge){
+      badge.textContent = state.mode === "ai" ? "अधिकतम 15 प्रश्न" : "अधिकतम 60 प्रश्न";
+    }
+    renderCountGrid(group, opts);
+    updateDockSummaryText();
+    return;
+  }
+
+  // PYQ mode: load real count from JSON
+  var examSnap = state.exam;
+  var subjSnap = state.subject;
+  var topicSnap = $("inpTopic").value.trim();
+
+  group.innerHTML = '<div style="grid-column:1/-1;text-align:center;font-size:.8rem;color:var(--txt-muted);padding:.55rem">🔍 उपलब्ध PYQ गिने जा रहे हैं...</div>';
+  if(badge) badge.textContent = "PYQ गिनती जारी...";
+
+  try{
+    var allPyq = await fetchPyqQuestions(examSnap, subjSnap);
+    if(state.exam !== examSnap || state.subject !== subjSnap || state.mode !== "pyq") return;
+
+    var filtered = filterPyqByTopic(allPyq || [], topicSnap);
+    var total = filtered.length;
+    state.pyqAvailableTotal = total;
+
+    if(total === 0){
+      if(badge) badge.textContent = "0 PYQ उपलब्ध";
+      group.innerHTML = '<div style="grid-column:1/-1;text-align:center;font-size:.82rem;color:var(--err-txt);padding:.55rem">इस टॉपिक के PYQ उपलब्ध नहीं हैं — टॉपिक खाली छोड़ें या नए प्रश्न चुनें</div>';
+      state.count = 0;
+      updateDockSummaryText();
+      return;
+    }
+
+    if(badge) badge.textContent = "कुल " + total + " असली PYQ";
+
+    var dynamicOpts = [];
+    if(total <= 15){
+      dynamicOpts = [{ val: total, label: "सभी" }];
+    } else if(total <= 30){
+      dynamicOpts = [
+        { val: 10, label: "मिनी" },
+        { val: total, label: "सभी" }
+      ];
+    } else if(total <= 50){
+      dynamicOpts = [
+        { val: 15, label: "मिनी" },
+        { val: 30, label: "फुल" },
+        { val: total, label: "सभी" }
+      ];
+    } else {
+      dynamicOpts = [
+        { val: 20, label: "मिनी" },
+        { val: 50, label: "फुल" },
+        { val: total, label: "सभी" }
+      ];
+    }
+
+    renderCountGrid(group, dynamicOpts);
+    updateDockSummaryText();
+  }catch(e){
+    if(state.exam !== examSnap || state.subject !== subjSnap || state.mode !== "pyq") return;
+    state.pyqAvailableTotal = 0;
+    if(badge) badge.textContent = "PYQ उपलब्ध नहीं";
+    group.innerHTML = '<div style="grid-column:1/-1;text-align:center;font-size:.82rem;color:var(--err-txt);padding:.55rem">इस विषय के PYQ अभी अपलोड नहीं हुए हैं — तब तक नए प्रश्न चुनें</div>';
+    state.count = 0;
+    updateDockSummaryText();
   }
 }
 
@@ -1841,7 +1944,7 @@ async function checkPyqAvailability(examId, subject){
 
 async function fetchPyqQuestions(examId, subject){
   var primaryPath = getPyqPath(examId, subject);
-  if(!primaryPath) return null;
+  if(!primaryPath) throw new Error("PYQ path not mapped");
   if(pyqCache[primaryPath]) return pyqCache[primaryPath];
 
   var candidates = getPyqCandidates(primaryPath);
@@ -1890,7 +1993,7 @@ function applyModeBadge(avail){
     badge.className = "mode-status ready";
     if(state.mode === "pyq"){
       badge.textContent = hasTopic
-        ? "✅ असली PYQ उपलब्ध — इस खास टॉपिक के सभी अधिकतम प्रश्न आएँगे"
+        ? "✅ असली PYQ उपलब्ध — इस खास टॉपिक के सभी उपलब्ध प्रश्न नीचे दिख रहे हैं"
         : "✅ असली PYQ उपलब्ध — सीधे पुराने पेपर से टेस्ट";
     } else if(state.mode === "hybrid"){
       badge.textContent = "⚡ असली PYQ + नए प्रश्न (मिक्स मोड) सक्रिय";
@@ -1913,9 +2016,7 @@ function applyModeBadge(avail){
 
   if(infoTxt){
     if(state.mode === "pyq"){
-      infoTxt.textContent = hasTopic
-        ? "खास टॉपिक चुनने पर इस विषय की PYQ फ़ाइल में उस टॉपिक के जितने भी अधिकतम प्रश्न हैं, सभी शामिल होंगे।"
-        : "इस मोड में विगत परीक्षाओं के असली PYQ प्रश्न और उनकी व्याख्या सीधे आपकी लाइब्रेरी से लोड होती है।";
+      infoTxt.textContent = "असली PYQ मोड में विगत परीक्षाओं के जितने प्रश्न उपलब्ध हैं, ठीक वही अधिकतम संख्या ऊपर दिखती है।";
     } else if(state.mode === "hybrid"){
       infoTxt.textContent = "मिक्स मोड में पहले असली PYQ लिए जाते हैं और शेष नए प्रश्न बिना दोहराव व सख़्त जाँच के साथ जोड़े जाते हैं।";
     } else {
@@ -1978,7 +2079,7 @@ function parseAnswerIndexStrict(q, options){
   }
   var optIdx = options.indexOf(s);
   if(optIdx !== -1) return optIdx;
-  return -1; // अमान्य उत्तर होने पर प्रश्न को हटा दिया जाएगा (गलत 0 डिफ़ॉल्ट नहीं!)
+  return -1;
 }
 
 function cleanExplanation(raw){
@@ -2045,18 +2146,34 @@ $("btnCloseSubjectSheet").addEventListener("click", closeSubjectSheet);
 $("subjectBackdrop").addEventListener("click", closeSubjectSheet);
 
 function renderSelectedExamTrigger(){
+  if(!state.examPicked){
+    $("epIco").textContent = "🎯";
+    $("epName").textContent = "अपनी परीक्षा चुनें...";
+    $("epSub").textContent = "REET, BSTC, CET, पुलिस, पटवारी, VDO आदि";
+    $("epChangeLbl").textContent = "चुनें ▾";
+    return;
+  }
   var ex = getExamObj(state.exam);
   $("epIco").textContent = ex.ico;
   $("epName").textContent = ex.label;
   $("epSub").textContent = ex.sub + " · सिलेबस के " + ex.subjects.length + " विषय";
+  $("epChangeLbl").textContent = "बदलें ▾";
 }
 
 function renderSelectedSubjectTrigger(){
   var ex = getExamObj(state.exam);
+  $("subjectSheetTitle").textContent = "📚 विषय चुनें (" + ex.label + ")";
+  if(!state.subjectPicked){
+    $("spIco").textContent = "📚";
+    $("spName").textContent = ex.label + " का विषय चुनें...";
+    $("spSub").textContent = "कुल " + ex.subjects.length + " विषय उपलब्ध — टैप करें";
+    $("spChangeLbl").textContent = "चुनें ▾";
+    return;
+  }
   $("spIco").textContent = SUBJECT_ICONS[state.subject] || "📘";
   $("spName").textContent = state.subject;
   $("spSub").textContent = ex.label + " सिलेबस · " + ex.subjects.length + " में से चुना गया";
-  $("subjectSheetTitle").textContent = "📚 विषय चुनें (" + ex.label + ")";
+  $("spChangeLbl").textContent = "बदलें ▾";
 }
 
 function renderExamGrid(){
@@ -2066,29 +2183,34 @@ function renderExamGrid(){
     var btn = el("button", "exam-tile");
     btn.type = "button";
     btn.style.setProperty("--i", String(idx));
-    btn.setAttribute("aria-pressed", ex.id === state.exam ? "true" : "false");
+    btn.setAttribute("aria-pressed", (state.examPicked && ex.id === state.exam) ? "true" : "false");
     btn.appendChild(el("span", "ex-ico", ex.ico));
     var tx = el("span", "ex-txt");
     tx.appendChild(el("span", "ex-name", ex.label));
     tx.appendChild(el("span", "ex-sub", ex.sub + " · " + ex.subjects.length + " विषय"));
     btn.appendChild(tx);
     btn.addEventListener("click", function(){
-      if(state.exam !== ex.id){
-        state.exam = ex.id;
-        if(ex.subjects.indexOf(state.subject) === -1){
-          state.subject = ex.subjects[0];
-          $("inpTopic").value = "";
-        }
-        renderSelectedExamTrigger();
-        renderExamGrid();
-        renderSubjectGrid();
-        renderSelectedSubjectTrigger();
-        renderTopicSuggestions();
-        updateDockSummary();
-        replayAnimClass($("btnOpenExamPicker"), "pop-flash");
-        replayAnimClass($("btnOpenSubjectPicker"), "pop-flash");
+      var examChanged = (!state.examPicked || state.exam !== ex.id);
+      state.exam = ex.id;
+      state.examPicked = true;
+      if(examChanged){
+        state.subjectPicked = false;
+        state.subject = ex.subjects[0];
+        $("inpTopic").value = "";
       }
+      renderSelectedExamTrigger();
+      renderExamGrid();
+      renderSubjectGrid();
+      renderSelectedSubjectTrigger();
+      renderTopicSuggestions();
+      updateStepVisibility("step2Card");
+      updateDockSummary();
+      replayAnimClass($("btnOpenExamPicker"), "pop-flash");
       closeExamSheet();
+      // परीक्षा चुनते ही सीधे विषय की शीट खोलें ताकि बच्चा तुरंत आगे बढ़ सके
+      if(examChanged){
+        setTimeout(function(){ openSubjectSheet(); }, 220);
+      }
     });
     grid.appendChild(btn);
   });
@@ -2108,34 +2230,42 @@ function renderSubjectGrid(){
     var btn = el("button", "subj-btn");
     btn.type = "button";
     btn.style.setProperty("--i", String(idx));
-    btn.setAttribute("aria-pressed", subj === state.subject ? "true" : "false");
+    btn.setAttribute("aria-pressed", (state.subjectPicked && subj === state.subject) ? "true" : "false");
     btn.appendChild(el("span", "subj-ico", SUBJECT_ICONS[subj] || "📘"));
     btn.appendChild(el("span", "subj-lbl", subj));
     btn.addEventListener("click", function(){
-      if(state.subject !== subj){
-        state.subject = subj;
+      var subjChanged = (!state.subjectPicked || state.subject !== subj);
+      state.subject = subj;
+      state.subjectPicked = true;
+      if(subjChanged){
         $("inpTopic").value = "";
-        renderSubjectGrid();
-        renderSelectedSubjectTrigger();
-        renderTopicSuggestions();
-        updateDockSummary();
-        replayAnimClass($("btnOpenSubjectPicker"), "pop-flash");
       }
+      renderSubjectGrid();
+      renderSelectedSubjectTrigger();
+      renderTopicSuggestions();
+      updateStepVisibility("step3Card");
+      syncCountButtons();
+      updateDockSummary();
+      replayAnimClass($("btnOpenSubjectPicker"), "pop-flash");
       closeSubjectSheet();
     });
     grid.appendChild(btn);
   });
 }
 
-function updateDockSummary(){
+function updateDockSummaryText(){
   var ex = getExamObj(state.exam);
   var tp = $("inpTopic").value.trim();
   var modeLabel = state.mode === "pyq" ? "📜 PYQ" : (state.mode === "hybrid" ? "⚡ मिक्स" : "✨ नए प्रश्न");
-  var countTxt = (state.mode === "pyq" && tp) ? "सभी उपलब्ध प्रश्न" : (state.count + " प्रश्न");
+  var countTxt = state.count > 0 ? (state.count + " प्रश्न") : "0 प्रश्न";
   var box = $("dockSummary");
   box.innerHTML = "";
   box.appendChild(el("b", "", modeLabel + " · " + ex.label));
   box.appendChild(document.createTextNode(" · " + state.subject + (tp ? " (" + tp + ")" : "") + " · " + countTxt));
+}
+
+function updateDockSummary(){
+  updateDockSummaryText();
   updateModeUI();
 }
 
@@ -2156,6 +2286,8 @@ function renderTopicSuggestions(){
       syncTopicClear();
       box.querySelectorAll(".s-chip").forEach(function(c){ c.classList.remove("active"); });
       b.classList.add("active");
+      updateStepVisibility();
+      if(state.mode === "pyq") syncCountButtons();
       updateDockSummary();
     });
     box.appendChild(b);
@@ -2168,12 +2300,19 @@ $("inpTopic").addEventListener("input", function(){
   $("topicSuggest").querySelectorAll(".s-chip").forEach(function(c){
     c.classList.toggle("active", c.textContent === cur);
   });
+  updateStepVisibility();
   updateDockSummary();
+  if(state.mode === "pyq"){
+    clearTimeout(topicDebounceId);
+    topicDebounceId = setTimeout(function(){ syncCountButtons(); }, 250);
+  }
 });
 $("btnTopicClear").addEventListener("click", function(){
   $("inpTopic").value = "";
   syncTopicClear();
   $("topicSuggest").querySelectorAll(".s-chip").forEach(function(c){ c.classList.remove("active"); });
+  updateStepVisibility();
+  if(state.mode === "pyq") syncCountButtons();
   updateDockSummary();
   $("inpTopic").focus();
 });
@@ -2230,14 +2369,14 @@ document.querySelectorAll("[data-group]").forEach(function(group){
     var val = btn.getAttribute("data-val");
     if(gName === "count"){
       var parsed = parseInt(val, 10) || 15;
-      var maxCap = state.mode === "ai" ? 15 : (state.mode === "pyq" ? 50 : 60);
-      state.count = Math.min(maxCap, Math.max(5, parsed));
+      var maxCap = state.mode === "ai" ? 15 : (state.mode === "pyq" ? Math.max(state.pyqAvailableTotal || 500, parsed) : 60);
+      state.count = Math.min(maxCap, Math.max(1, parsed));
       var tSel = $("selTime");
       if(tSel && tSel.value !== "0"){
         var matchOpt = Array.from(tSel.options).find(function(o){ return o.value === String(state.count); });
         if(matchOpt) tSel.value = matchOpt.value;
       }
-      updateDockSummary();
+      updateDockSummaryText();
     } else if(gName === "language"){
       state.language = val;
     } else if(gName === "difficulty"){
@@ -2353,14 +2492,19 @@ async function generateAndStart(config){
     return;
   }
 
+  if(mode === "pyq" && config.count <= 0){
+    showSetupError("इस टॉपिक के PYQ उपलब्ध नहीं हैं। कृपया टॉपिक खाली छोड़ें या '🤖 नए प्रश्न' मोड चुनें।");
+    showView("setup");
+    return;
+  }
+
   state.isLoading = true;
   $("btnStart").disabled = true;
   clearInterval(state.timerId);
   state.inTest = false;
   state.lastConfig = config;
   var modeTag = mode === "pyq" ? "📜 PYQ · " : (mode === "hybrid" ? "⚡ मिक्स · " : "");
-  var countDisplay = (mode === "pyq" && config.topic) ? "सभी उपलब्ध" : (config.count + " प्रश्न");
-  $("loadingMeta").textContent = modeTag + config.exam + " · " + config.subject + (config.topic ? " (" + config.topic + ")" : "") + " · " + countDisplay;
+  $("loadingMeta").textContent = modeTag + config.exam + " · " + config.subject + (config.topic ? " (" + config.topic + ")" : "") + " · " + config.count + " प्रश्न";
   showView("loading");
 
   var steps = mode === "pyq"
@@ -2388,16 +2532,14 @@ async function generateAndStart(config){
   var timeoutId = setTimeout(function(){ controller.abort(); }, 45000);
 
   try{
-    // 1. ONLY PYQ MODE (खास टॉपिक चुना हो तो उस टॉपिक के सभी अधिकतम प्रश्न!)
+    // 1. ONLY PYQ MODE (उपलब्ध चुनी गई संख्या के अनुसार सभी या सीमित असली PYQ)
     if(mode === "pyq"){
       var allPyq = await fetchPyqQuestions(config.exam, config.subject);
       var filtered = filterPyqByTopic(allPyq || [], config.topic);
       if(!filtered.length){
         throw new Error("चुने गए टॉपिक '" + config.topic + "' के PYQ इस फ़ाइल में नहीं मिले। कृपया टॉपिक खाली छोड़ें या नीचे दिए चिप्स में से चुनें।");
       }
-      var pickedPyq = config.topic
-        ? shuffleArray(filtered) // टॉपिक चुनने पर अधिकतम सभी उपलब्ध प्रश्न
-        : shuffleArray(filtered).slice(0, config.count);
+      var pickedPyq = shuffleArray(filtered).slice(0, Math.min(config.count, filtered.length));
 
       stopLoadingTimers();
       beginTest({
@@ -2407,13 +2549,12 @@ async function generateAndStart(config){
       return;
     }
 
-    // 2. HYBRID MODE (Real PYQ + AI remaining up to 15 max AI call for quota safety)
+    // 2. HYBRID MODE (Real PYQ + AI remaining up to 15 max AI call)
     if(mode === "hybrid" && hasPyq){
       var hybridPyq = [];
       try{
         var pyqPool = await fetchPyqQuestions(config.exam, config.subject);
         var pyqMatches = filterPyqByTopic(pyqPool || [], config.topic);
-        // मिक्स मोड में ज़्यादा से ज़्यादा PYQ उठाएँगे ताकि AI पर लोड कम पड़े
         var wantPyq = Math.min(Math.max(config.count - 15, Math.ceil(config.count * 0.65)), pyqMatches.length);
         hybridPyq = shuffleArray(pyqMatches).slice(0, wantPyq);
       }catch(pyqErr){
@@ -2476,7 +2617,14 @@ async function generateAndStart(config){
 }
 
 $("btnStart").addEventListener("click", function(){
-  var maxCap = state.mode === "ai" ? 15 : (state.mode === "pyq" ? 50 : 60);
+  if(!state.examPicked){ openExamSheet(); return; }
+  if(!state.subjectPicked){ openSubjectSheet(); return; }
+
+  var finalCount = state.count;
+  if(state.mode === "ai") finalCount = Math.min(15, Math.max(5, state.count));
+  else if(state.mode === "hybrid") finalCount = Math.min(60, Math.max(5, state.count));
+  else if(state.mode === "pyq") finalCount = Math.max(0, state.count);
+
   var cfg = {
     mode: state.mode,
     exam: state.exam,
@@ -2484,7 +2632,7 @@ $("btnStart").addEventListener("click", function(){
     topic: $("inpTopic").value.trim(),
     language: state.language,
     difficulty: state.difficulty,
-    count: Math.min(maxCap, Math.max(5, state.count)),
+    count: finalCount,
     timeMin: parseInt($("selTime").value, 10) || 0,
     negMark: parseFloat($("selNeg").value) || 0
   };
@@ -2504,7 +2652,6 @@ function beginTest(data, config){
 
     var opts = extractOptions(q.options);
     if(opts.length !== 4 || opts.some(function(o){ return !o; })) return null;
-    // Duplicate options filter
     var optSet = {};
     for(var oi = 0; oi < 4; oi++){
       var ok = normSearchText(opts[oi]);
@@ -2513,7 +2660,7 @@ function beginTest(data, config){
     }
 
     var ansIdx = parseAnswerIndexStrict(q, opts);
-    if(ansIdx < 0 || ansIdx > 3) return null; // ग़लत ans इंडेक्स वाला प्रश्न हटा दें
+    if(ansIdx < 0 || ansIdx > 3) return null;
 
     var rawExp = q.exp || q.explanation || q.explain || q.reason || q.description || q.solution || q["व्याख्या"] || "";
     var expText = cleanExplanation(rawExp);
@@ -2960,14 +3107,22 @@ function applyUrlParams(){
       var foundEx = EXAMS.find(function(x){
         return x.id.toLowerCase().indexOf(ex.toLowerCase()) !== -1 || x.label.toLowerCase().indexOf(ex.toLowerCase()) !== -1;
       });
-      if(foundEx){ state.exam = foundEx.id; state.subject = foundEx.subjects[0]; }
+      if(foundEx){
+        state.exam = foundEx.id;
+        state.subject = foundEx.subjects[0];
+        state.examPicked = true;
+      }
     }
     if(sub){
       var curEx = getExamObj(state.exam);
       var foundSub = curEx.subjects.find(function(s){
         return s.toLowerCase().indexOf(sub.toLowerCase()) !== -1;
       });
-      if(foundSub) state.subject = foundSub;
+      if(foundSub){
+        state.subject = foundSub;
+        state.examPicked = true;
+        state.subjectPicked = true;
+      }
     }
     if(tp) $("inpTopic").value = tp;
     var md = (p.get("mode") || "").toLowerCase();
@@ -2984,12 +3139,13 @@ function applyUrlParams(){
 }
 
 applyUrlParams();
-syncCountButtons();
 renderSelectedExamTrigger();
 renderExamGrid();
 renderSubjectGrid();
 renderSelectedSubjectTrigger();
 renderTopicSuggestions();
+updateStepVisibility();
+syncCountButtons();
 updateDockSummary();
 renderHistory();
 </script>
